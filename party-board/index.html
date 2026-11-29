@@ -273,8 +273,7 @@ function render(){
   let h=`<header><div><div class="eyebrow">日本こども色彩協会</div><h1><span class="h-a">12th</span>パーティ<span class="h-b">準備ボード</span></h1></div>
    <div><div class="count"><span>開催まで</span><b>${days>0?days:0}</b><span>日</span></div><div class="sub">2027年4月25日（日）福井県民ホール</div></div></header>`;
   h+=`<section class="panel overall"><div class="row"><span class="big">${all.done} / ${all.total}</span><span class="note">完了（${all.pct}%）</span>
-     ${all.over?`<span class="pill bad">期限切れ ${all.over}件</span>`:`<span class="pill ok">期限切れなし</span>`}
-     <span class="pill ${all.noOwner?"":"ok"}">担当者未定 ${all.noOwner}件</span></div>
+     ${all.over?`<span class="pill bad">期限切れ ${all.over}件</span>`:`<span class="pill ok">期限切れなし</span>`}</div>
      <div class="bar" role="img" aria-label="全体の進捗 ${all.pct}%"><i style="width:${all.pct}%"></i></div></section>`;
   if(nextT.length){
     h+=`<section class="panel next"><h2>直近の期限</h2><ul>${nextT.map(t=>`<li><span class="d ${diff(t.due)<0?"bad":""}">${fmt(t.due)}</span><span class="t">${esc(t.title)}</span></li>`).join("")}</ul></section>`;
@@ -302,14 +301,14 @@ function renderTasks(nowPhase){
     h+=`<button class="cat-card c${i+1}" data-act="cat" data-v="${esc(c.n)}" aria-pressed="${ui.cat===c.n}">
       <div class="nm"><i class="dot"></i><span>${esc(c.n)}</span></div>
       <div class="fr">${s.done}<small> / ${s.total}</small></div><div class="bar"><i style="width:${s.pct}%"></i></div>
-      <div class="ft">${s.noOwner?`<span>担当未定 ${s.noOwner}</span>`:`<span>担当そろい</span>`}${s.over?`<span class="w">期限切れ ${s.over}</span>`:""}</div></button>`;
+      ${s.over?`<div class="ft"><span class="w">期限切れ ${s.over}</span></div>`:""}</button>`;
   });
   h+=`</div>`;
   h+=`<div class="toolbar"><div class="tb-r"><div class="seg" role="group" aria-label="まとめ方">
      <button data-act="group" data-v="phase" aria-pressed="${ui.group==="phase"}">時期別</button>
      <button data-act="group" data-v="cat" aria-pressed="${ui.group==="cat"}">項目別</button></div>
      <label class="chk-l"><input type="checkbox" id="hideDone" data-act="hide" ${ui.hideDone?"checked":""}>完了を隠す</label>
-     <label class="chk-l">担当者で見る<select id="who" style="width:auto"><option value="all" ${ui.who==="all"?"selected":""}>みんな</option><option value="__none" ${ui.who==="__none"?"selected":""}>担当未定</option>${ownerNames().map(n=>`<option value="${esc(n)}" ${ui.who===n?"selected":""}>${esc(n)}</option>`).join("")}</select></label></div>
+     <label class="chk-l">人員で見る<select id="who" style="width:auto"><option value="all" ${ui.who==="all"?"selected":""}>みんな</option>${ownerNames().map(n=>`<option value="${esc(n)}" ${ui.who===n?"selected":""}>${esc(n)}</option>`).join("")}</select></label></div>
      <button class="btn" data-act="addToggle" ${canWrite?"":"disabled"}>${ui.adding?"閉じる":"＋ タスクを追加"}</button></div>`;
   if(ui.adding)h+=addForm();
   let list=tasks.filter(t=>ui.cat==="all"||t.cat===ui.cat);
@@ -317,7 +316,7 @@ function renderTasks(nowPhase){
   if(ui.who!=="all")list=list.filter(t=>mineOf(t,ui.who));
   list.sort(sortT);
   if(ui.who!=="all"&&loaded.tasks){const mine=tasks.filter(t=>mineOf(t,ui.who)),op=mine.filter(isOpenTask).length;
-    h+=`<div class="banner">${ui.who==="__none"?"担当が決まっていないタスク":esc(ui.who)+"さんのタスク"}：全${mine.length}件（これからやるのは ${op}件）　<button class="btn ghost" data-act="whoAll" style="padding:2px 12px">みんなに戻す</button></div>`}
+    h+=`<div class="banner">${esc(ui.who)}さんのタスク：全${mine.length}件（これからやるのは ${op}件）　<button class="btn ghost" data-act="whoAll" style="padding:2px 12px">みんなに戻す</button></div>`}
   if(!loaded.tasks){h+=`<div class="empty">読み込み中…</div>`;return h}
   if(!tasks.length){h+=`<div class="empty">まだタスクがありません。「＋ タスクを追加」から入力してください。</div>`;return h}
   if(!list.length){h+=`<div class="empty">表示するタスクがありません。</div>`;return h}
@@ -341,11 +340,10 @@ function addForm(){
    <label class="wide">タスク名<input type="text" id="add-title" placeholder="例：合唱団のリハーサル日程を決める"></label>
    <label>項目<select id="add-cat">${CATS.map(c=>`<option ${ui.cat===c.n?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
    <label>期限<input type="date" id="add-due" value="${dflt}"></label>
-   <label>担当者<input type="text" id="add-owner" list="memberlist"></label>
    <div class="wide"><button class="btn" data-act="addSubmit">追加する</button></div></div>`;
 }
-const ownerNames=()=>{const set=new Set(members.map(m=>m.name));tasks.forEach(t=>(t.owner||"").split(/[、,，・\/]+/).forEach(x=>{if(x.trim())set.add(x.trim())}));return [...set]};
-const mineOf=(t,w)=>w==="__none"?!(t.owner||"").trim():(t.owner||"").includes(w);
+const ownerNames=()=>members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
+const mineOf=(t,w)=>catMembers(t.cat).includes(w);
 const catMembers=c=>members.filter(m=>(m.cats||[]).includes(c)).sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
 const mCats=m=>ui.mdraft[m.id]||new Set(m.cats||[]);
 const mDirty=m=>{const d=ui.mdraft[m.id];if(!d)return false;const o=new Set(m.cats||[]);return d.size!==o.size||[...d].some(x=>!o.has(x))};
@@ -359,8 +357,7 @@ function taskHtml(t,showCat){
      <div class="ttitle">${t.key?`<span class="star" title="重要">★</span>`:""}${esc(t.title)}</div>
      <div class="tmeta">${dueHtml(t)}
        ${showCat?`<span class="cat"><i class="dot"></i>${esc(t.cat)}</span>`:""}
-       ${owner?`<span>担当：${esc(owner)}</span>`:(isOpenTask(t)?`<span class="none">担当未定</span>`:"")}
-       ${catMembers(t.cat).length?`<span>項目メンバー：${esc(catMembers(t.cat).join("・"))}</span>`:""}
+       ${catMembers(t.cat).map(n=>`<span class="chip">${esc(n)}</span>`).join("")}
        ${t.status==="進行中"||t.status==="保留"?`<span class="pill st-${t.status}">${t.status}</span>`:""}
        ${ui.draft[t.id]&&Object.keys(ui.draft[t.id]).length?`<span class="pill bad">未保存の変更あり</span>`:""}</div></div>`;
   if(open){
@@ -368,7 +365,6 @@ function taskHtml(t,showCat){
     const v=f=>f in dr?dr[f]:(f==="key"?!!t.key:(t[f]??""));
     h+=`<div class="edit">
      <label class="wide">タスク名<input type="text" id="ti-${t.id}" value="${esc(v("title"))}" data-f="title" data-id="${t.id}" ${dis}></label>
-     <label>担当者<input type="text" id="o-${t.id}" list="memberlist" value="${esc(v("owner"))}" data-f="owner" data-id="${t.id}" ${dis}></label>
      <label>進捗<select data-f="status" data-id="${t.id}" ${dis}>${STATUS.map(s=>`<option ${v("status")===s?"selected":""}>${s}</option>`).join("")}</select></label>
      <label>期限<input type="date" data-f="due" data-id="${t.id}" value="${esc(v("due"))}" ${dis}></label>
      <label>項目<select data-f="cat" data-id="${t.id}" ${dis}>${CATS.map(c=>`<option ${v("cat")===c.n?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
@@ -393,17 +389,17 @@ function renderPeople(){
         <button data-act="tgt" data-c="${esc(c.n)}" data-d="1" aria-label="目安を増やす" ${canWrite?"":"disabled"}>＋</button>
         <span class="pill ${gap>0?"bad":"ok"}">${gap>0?"あと"+gap+"人":"足りています"}</span></div></div>`;
   });
-  h+=`</div><p class="note" style="margin:10px 0 0">目安人数は10thの体制を参考にした仮の数字です。− ＋で変えられます。複数の項目を兼ねる人は、それぞれで1人と数えます。項目を選んだら「保存」を押してください。保存すると、タスクの「項目メンバー」にも反映されます。</p></section>`;
+  h+=`</div><p class="note" style="margin:10px 0 0">目安人数は10thの体制を参考にした仮の数字です。− ＋で変えられます。複数の項目を兼ねる人は、それぞれで1人と数えます。項目を選んだら「保存」を押してください。保存すると、その項目のタスクに名前が表示されます。</p></section>`;
   h+=`<section class="panel"><h2 class="sec-h">メンバー（${members.length}人）</h2>`;
   if(!members.length)h+=`<div class="empty" style="padding:14px">メンバーを追加して、担当する項目を選んでください。</div>`;
   members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).forEach(m=>{
-    const cnt=tasks.filter(t=>(t.owner||"").includes(m.name)&&isOpenTask(t)).length;
-    h+=`<div class="mem"><div class="who">${esc(m.name)}<small>担当中のタスク ${cnt}件${mDirty(m)?" ・ <b style=\"color:var(--bad)\">未保存</b>":""}</small></div>
+    const cnt=tasks.filter(t=>mCats(m).has(t.cat)&&isOpenTask(t)).length;
+    h+=`<div class="mem"><div class="who">${esc(m.name)}<small>これからやるタスク ${cnt}件${mDirty(m)?" ・ <b style=\"color:var(--bad)\">未保存</b>":""}</small></div>
       <div class="tg">${CATS.map((c,i)=>`<button class="c${i+1}" data-act="mtog" data-id="${m.id}" data-c="${esc(c.n)}" aria-pressed="${mCats(m).has(c.n)}" ${canWrite?"":"disabled"}><i class="dot"></i>${esc(c.n)}</button>`).join("")}</div>
       <div>${mDirty(m)?`<span class="saveacts"><button class="btn" data-act="msave" data-id="${m.id}" ${canWrite?"":"disabled"}>保存</button><button class="btn ghost" data-act="mcancel" data-id="${m.id}">キャンセル</button></span>`:ui.delAsk===m.id?`<button class="btn danger" data-act="mdelGo" data-id="${m.id}">本当に削除</button> <button class="btn ghost" data-act="delNo">やめる</button>`:`<button class="btn ghost" data-act="mdelAsk" data-id="${m.id}" ${canWrite?"":"disabled"}>削除</button>`}</div></div>`;
   });
   h+=`<div class="addmem"><input type="text" id="newMember" placeholder="名前を入力" ${canWrite?"":"disabled"}><button class="btn" data-act="madd" ${canWrite?"":"disabled"}>メンバーを追加</button></div>
-   <p class="note" style="margin:8px 0 0">ここに入れた名前は、タスクの担当者欄で候補として表示されます。</p></section>`;
+   <p class="note" style="margin:8px 0 0">ここで選んだ項目のタスクに、名前が表示されます。</p></section>`;
   return h;
 }
 
@@ -487,7 +483,7 @@ app.addEventListener("click",e=>{
     if(!title){toast("タスク名を入れてください");return}
     if(!due){toast("期限を選んでください");return}
     const nid="u"+Date.now().toString(36);
-    safe(db.doc("tasks/"+nid).set({title,cat:document.getElementById("add-cat").value,due,phase:phaseFor(due),owner:document.getElementById("add-owner").value.trim(),status:"未着手",key:false,memo:"",n:1000+Date.now()%1e9}).then(()=>{ui.adding=false;ui.open=nid;toast("追加しました")}));
+    safe(db.doc("tasks/"+nid).set({title,cat:document.getElementById("add-cat").value,due,phase:phaseFor(due),owner:"",status:"未着手",key:false,memo:"",n:1000+Date.now()%1e9}).then(()=>{ui.adding=false;ui.open=nid;toast("追加しました")}));
   }
   else if(a==="delAsk"){ui.delAsk=id;render()}
   else if(a==="delNo"){ui.delAsk=null;render()}
