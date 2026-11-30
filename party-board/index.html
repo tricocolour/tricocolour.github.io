@@ -8,32 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>/* Layout: cheerful pastel board (coral / purple / sunny yellow / sky blue on warm white), rounded shapes, seven colour-coded category cards as filters, grouped task list, headcount tab. */
-:root{
-  --bg:#FFF7F5; --surface:#FFFFFF; --ink:#5A3A32; --ink2:#8A6B63; --line:#F7DAD6; --soft:#FFEEEA;
-  --accent:#DC4553; --on-accent:#FFFFFF; --coral:#F0626A; --purple:#B266E0; --pink:#FFB9C6;
-  --ok:#1C9E7A; --warn:#B8650A; --bad:#D63C50; --bad-bg:#FFE3E6; --ok-bg:#DDF5EC; --info:#7448CC; --info-bg:#F0E6FF;
-  --c1:#F0626A; --c2:#FF9A3D; --c3:#F2C200; --c4:#38BFA0; --c5:#4BA3EA; --c6:#B266E0; --c7:#F277B7;
-  --d1:rgba(255,185,198,.55); --d2:rgba(255,226,122,.6); --d3:rgba(140,200,242,.5);
-  --shadow:0 4px 14px rgba(220,69,83,.08);
+:root{color-scheme:light;
+  --bg:#F8F0E2; --surface:#FFFCF6; --ink:#4A3228; --ink2:#7A6558; --line:#E8D9C3; --soft:#F3E7D3;
+  --accent:#AA2E2E; --on-accent:#FFFFFF; --coral:#AA2E2E; --purple:#D96500; --pink:#F0CDA4;
+  --ok:#3E7C4F; --warn:#B8650A; --bad:#B3261E; --bad-bg:#FBE3DD; --ok-bg:#E1F0E4; --info:#2F6F8A; --info-bg:#E0EFF5;
+  --c1:#AA2E2E; --c2:#EE7700; --c3:#F8B50F; --c4:#7C8F4E; --c5:#4F8FA8; --c6:#8B5A8C; --c7:#C9707A;
+  --d1:rgba(170,46,46,.10); --d2:rgba(248,181,15,.32); --d3:rgba(238,119,0,.16);
+  --shadow:0 4px 14px rgba(120,70,30,.10);
   --f-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#241A1F; --surface:#30232A; --ink:#FBEBE8; --ink2:#CBABA5; --line:#4B3439; --soft:#3C2B32;
-  --accent:#FF8E96; --on-accent:#2A1519; --coral:#FF8E96; --purple:#C79BF2; --pink:#7A4650;
-  --ok:#5FD3AE; --warn:#F0B35A; --bad:#FF9AA6; --bad-bg:#47252B; --ok-bg:#1E3A33; --info:#C9A4FF; --info-bg:#3A2C52;
-  --c1:#FF8E96; --c2:#FFB067; --c3:#F5D55C; --c4:#5FD3AE; --c5:#7CC0F5; --c6:#C79BF2; --c7:#F59AC8;
-  --d1:rgba(255,142,150,.16); --d2:rgba(245,213,92,.14); --d3:rgba(124,192,245,.14);
-  --shadow:none;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#241A1F; --surface:#30232A; --ink:#FBEBE8; --ink2:#CBABA5; --line:#4B3439; --soft:#3C2B32;
-  --accent:#FF8E96; --on-accent:#2A1519; --coral:#FF8E96; --purple:#C79BF2; --pink:#7A4650;
-  --ok:#5FD3AE; --warn:#F0B35A; --bad:#FF9AA6; --bad-bg:#47252B; --ok-bg:#1E3A33; --info:#C9A4FF; --info-bg:#3A2C52;
-  --c1:#FF8E96; --c2:#FFB067; --c3:#F5D55C; --c4:#5FD3AE; --c5:#7CC0F5; --c6:#C79BF2; --c7:#F59AC8;
-  --d1:rgba(255,142,150,.16); --d2:rgba(245,213,92,.14); --d3:rgba(124,192,245,.14);
-  --shadow:none;
-  color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;
   padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -173,7 +157,7 @@ h1{font-size:32px;line-height:1.25}
 .panel{border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .overall .big{color:var(--coral);font-size:26px}
 .bar{height:10px;border-radius:999px;background:var(--soft)}
-.bar>i{border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c7),var(--c6))}
+.bar>i{border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
 .next h2,.sec-h{color:var(--ink);font-family:var(--f-display);font-size:14px}
 .next .d{color:var(--ink2);font-weight:700}
 .tabs{border-bottom:0;gap:8px}
@@ -204,7 +188,7 @@ input[type=text],input[type=date],select,textarea{border:2px solid var(--line);b
 .edit .chk-l{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
 .cats{grid-template-columns:repeat(2,1fr)}
 @media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
-.ttitle .star{color:#E8A200}
+.ttitle .star{color:#E09A00}
 .chip.own{background:color-mix(in srgb,var(--coral) 14%,var(--surface));border-color:var(--coral)}
 .chip.sup{background:color-mix(in srgb,var(--c5) 18%,var(--surface));border-color:var(--c5)}
 .sup-l{font-size:11px;font-weight:700;color:var(--c5);margin-left:4px}
