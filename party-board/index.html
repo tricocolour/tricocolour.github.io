@@ -238,7 +238,7 @@ const syncTxt=()=>syncedAt?"最終更新 "+hm(syncedAt):"";
 const updSync=()=>{const e=document.getElementById("sync");if(e)e.textContent=syncTxt()};
 let db=null,canWrite=true,tasks=[],members=[],targets={},mtgApplied=null;
 let loaded={tasks:false,members:false};
-const ui={tab:"tasks",cat:"all",group:"phase",hideDone:false,open:null,adding:false,delAsk:null,draft:{},mdraft:{},mtgAsk:false,mtgBusy:false,who:"all"};
+const ui={tab:"tasks",cat:"all",group:"phase",hideDone:false,open:null,adding:false,delAsk:null,draft:{},mdraft:{},mtgAsk:false,mtgBusy:false,who:"all",addSup:[],addDraft:{}};
 try{const t=localStorage.getItem("p12ui");if(t){const o=JSON.parse(t);Object.assign(ui,{tab:o.tab||"tasks",group:o.group||"phase",hideDone:!!o.hideDone,who:o.who||"all"})}}catch(e){}
 const saveUi=()=>{try{localStorage.setItem("p12ui",JSON.stringify({tab:ui.tab,group:ui.group,hideDone:ui.hideDone,who:ui.who}))}catch(e){}};
 
@@ -336,10 +336,16 @@ function renderTasks(nowPhase){
 }
 function addForm(){
   const dflt=iso(todayD)>"2026-11-30"?iso(todayD):"2026-11-30";
+  const ad=ui.addDraft||{}, selCat=ad.cat||(ui.cat==="all"?CATS[0].n:ui.cat);
   return `<div class="panel addform">
-   <label class="wide">タスク名<input type="text" id="add-title" placeholder="例：合唱団のリハーサル日程を決める"></label>
-   <label>項目<select id="add-cat">${CATS.map(c=>`<option ${ui.cat===c.n?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
-   <label>期限<input type="date" id="add-due" value="${dflt}"></label>
+   <label class="wide">タスク名<input type="text" id="add-title" value="${esc(ad.title||"")}" placeholder="例：合唱団のリハーサル日程を決める"></label>
+   <label>項目<select id="add-cat">${CATS.map(c=>`<option ${selCat===c.n?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
+   <label>期限<input type="date" id="add-due" value="${esc(ad.due||dflt)}"></label>
+   <div class="wide note">責任者は、選んだ項目の「人員」の人が自動で表示されます（企画・運営は全員で）。</div>
+   <div class="wide sup-box"><div class="note" style="color:var(--ink);font-weight:700">サポートに入ってくれる人（何人でも）</div>
+     <div class="tg">${ui.addSup.length?ui.addSup.map((n,i)=>`<span class="chip sup">${esc(n)}<button data-act="asDel" data-i="${i}" aria-label="${esc(n)}を外す">×</button></span>`).join(""):`<span class="note">まだいません</span>`}</div>
+     <div class="row"><select id="as-sel"><option value="">名前を選ぶ</option>${members.filter(m=>!ui.addSup.includes(m.name)).map(m=>`<option>${esc(m.name)}</option>`).join("")}</select><button class="btn ghost" data-act="asAdd">追加</button></div>
+     <div class="row"><input type="text" id="as-new" placeholder="リストにない名前を入れて追加"><button class="btn ghost" data-act="asNew">名前を作って追加</button></div></div>
    <div class="wide"><button class="btn" data-act="addSubmit">追加する</button></div></div>`;
 }
 const ownerNames=()=>members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
@@ -471,14 +477,14 @@ app.addEventListener("click",e=>{
   else if(a==="cat"){ui.cat=v;ui.open=null;render()}
   else if(a==="group"){ui.group=v;saveUi();render()}
   else if(a==="open"){ui.open=ui.open===id?null:id;ui.delAsk=null;render()}
-  else if(a==="addToggle"){ui.adding=!ui.adding;render();if(ui.adding)document.getElementById("add-title")?.focus()}
+  else if(a==="addToggle"){ui.adding=!ui.adding;if(!ui.adding){ui.addSup=[];ui.addDraft={}}render();if(ui.adding)document.getElementById("add-title")?.focus()}
   else if(a==="toggle"&&canWrite){const t=T(id);if(ui.draft[id])delete ui.draft[id].status;if(t)safe(db.doc("tasks/"+id).update({status:t.status==="完了"?"未着手":"完了"}))}
   else if(a==="addSubmit"&&canWrite){
     const title=document.getElementById("add-title").value.trim(), due=document.getElementById("add-due").value;
     if(!title){toast("タスク名を入れてください");return}
     if(!due){toast("期限を選んでください");return}
     const nid="u"+Date.now().toString(36);
-    safe(db.doc("tasks/"+nid).set({title,cat:document.getElementById("add-cat").value,due,phase:phaseFor(due),owner:"",status:"未着手",key:false,memo:"",n:1000+Date.now()%1e9}).then(()=>{ui.adding=false;ui.open=nid;toast("追加しました")}));
+    safe(db.doc("tasks/"+nid).set({title,cat:document.getElementById("add-cat").value,due,phase:phaseFor(due),owner:"",status:"未着手",key:false,memo:"",support:[...ui.addSup],n:1000+Date.now()%1e9}).then(()=>{ui.adding=false;ui.addSup=[];ui.addDraft={};ui.open=nid;toast("追加しました")}));
   }
   else if(a==="delAsk"){ui.delAsk=id;render()}
   else if(a==="delNo"){ui.delAsk=null;render()}
@@ -513,6 +519,12 @@ app.addEventListener("click",e=>{
   else if(a==="supDel"&&canWrite){const t=T(id);if(!t)return;const dr=(ui.draft[id]=ui.draft[id]||{});const l=[...supOf(t)];l.splice(Number(el.dataset.i),1);dr.support=l;render()}
   else if(a==="reload"){el.disabled=true;toast("更新しています…");
     db.refresh().then(()=>{toast("最新の情報にしました（"+hm(new Date())+"）")}).catch(()=>{toast("更新できませんでした。電波を確認して、もう一度お試しください")}).finally(()=>{el.disabled=false})}
+  else if(a==="asAdd"){const n=document.getElementById("as-sel").value;if(!n)return;ui.addSup=[...ui.addSup,n];render()}
+  else if(a==="asNew"&&canWrite){const n=document.getElementById("as-new").value.trim();if(!n){toast("名前を入れてください");return}
+    if(!ui.addSup.includes(n))ui.addSup=[...ui.addSup,n];
+    if(!members.some(m=>m.name===n))safe(db.doc("members/m"+Date.now().toString(36)).set({name:n,cats:[],order:Date.now()%1e9}));
+    render()}
+  else if(a==="asDel"){const l=[...ui.addSup];l.splice(Number(el.dataset.i),1);ui.addSup=l;render()}
   else if(a==="mtgAsk"){ui.mtgAsk=true;render()}
   else if(a==="mtgNo"){ui.mtgAsk=false;render()}
   else if(a==="mtgGo"&&canWrite){applyMtg()}
@@ -537,12 +549,14 @@ app.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&/^sup-new-/.test(e.target.id||"")){e.preventDefault();app.querySelector('[data-act="supNew"][data-id="'+e.target.id.slice(8)+'"]').click()}
   if(e.key==="Enter"&&e.target.id==="newMember")document.querySelector('[data-act="madd"]').click();
   if(e.key==="Enter"&&e.target.matches("input[data-f]")&&e.target.type!=="checkbox"){e.preventDefault();const b=app.querySelector('[data-act="save"][data-id="'+e.target.dataset.id+'"]');if(b)b.click()}
+  if(e.key==="Enter"&&e.target.id==="as-new"){e.preventDefault();document.querySelector('[data-act="asNew"]').click();return}
   if(e.key==="Enter"&&e.target.id==="add-title")document.querySelector('[data-act="addSubmit"]').click();
 });
 app.addEventListener("change",e=>{
   const el=e.target;
   if(el.id==="hideDone"){ui.hideDone=el.checked;saveUi();render();return}
   if(el.id==="who"){ui.who=el.value;saveUi();render();return}
+  if(["add-title","add-cat","add-due"].includes(el.id)){ui.addDraft[el.id.slice(4)]=el.value;return}
   const f=el.dataset.f; if(!f||!canWrite)return;
   const id=el.dataset.id;
   (ui.draft[id]=ui.draft[id]||{})[f]=el.type==="checkbox"?el.checked:el.value;
