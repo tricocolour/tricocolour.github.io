@@ -189,10 +189,14 @@ input[type=text],input[type=date],select,textarea{border:2px solid var(--line);b
 .cats{grid-template-columns:repeat(2,1fr)}
 @media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
 .ttitle .star{color:#E09A00}
-.chip.own{background:color-mix(in srgb,var(--coral) 14%,var(--surface));border-color:var(--coral)}
-.chip.sup{background:color-mix(in srgb,var(--c5) 18%,var(--surface));border-color:var(--c5)}
-.sup-l{font-size:11px;font-weight:700;color:var(--c5);margin-left:4px}
-.sup-box{border:2px dashed color-mix(in srgb,var(--c5) 55%,var(--line));border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--c5) 6%,var(--surface))}
+.chip.own{background:color-mix(in srgb,var(--cc) 14%,var(--surface));border-color:var(--cc);font-weight:700}
+.chip.all{background:var(--soft);border-color:var(--line);color:var(--ink2)}
+.task{border-left:8px solid var(--cc)}
+.ctag{display:inline-block;background:var(--cc);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:0 10px;margin-bottom:3px}
+.task.c2 .ctag,.task.c3 .ctag{color:#4A3228}
+.chip.sup{background:var(--surface);border:2px dashed var(--ink2)}
+.sup-l{font-size:11px;font-weight:700;color:var(--ink2);margin-left:4px}
+.sup-box{border:2px dashed var(--ink2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .sup-box .row{display:flex;gap:8px;align-items:center}
 .sup-box .row select,.sup-box .row input{flex:1}
 .chip button{border:0;background:none;padding:0 0 0 2px;font-size:14px;line-height:1;color:var(--ink2)}
@@ -339,7 +343,7 @@ function addForm(){
    <div class="wide"><button class="btn" data-act="addSubmit">追加する</button></div></div>`;
 }
 const ownerNames=()=>members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
-const mineOf=(t,w)=>catMembers(t.cat).includes(w)||(t.support||[]).includes(w);
+const mineOf=(t,w)=>t.cat==="企画・運営"||catMembers(t.cat).includes(w)||(t.support||[]).includes(w);
 const supOf=t=>{const d=ui.draft[t.id];return d&&"support" in d?d.support:(t.support||[])};
 const catMembers=c=>members.filter(m=>(m.cats||[]).includes(c)).sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
 const mCats=m=>ui.mdraft[m.id]||new Set(m.cats||[]);
@@ -351,10 +355,10 @@ function taskHtml(t,showCat){
    <button class="chk" data-act="toggle" data-id="${t.id}" aria-label="${done?"未着手に戻す":"完了にする"}" ${canWrite?"":"disabled"}>
      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
    <div class="tmain" role="button" tabindex="0" aria-expanded="${open}" data-act="open" data-id="${t.id}">
+     <div class="ctag">${esc(t.cat)}</div>
      <div class="ttitle">${t.key?`<span class="star" title="重要">★</span>`:""}${esc(t.title)}</div>
      <div class="tmeta">${dueHtml(t)}
-       ${showCat?`<span class="cat"><i class="dot"></i>${esc(t.cat)}</span>`:""}
-       ${catMembers(t.cat).map(n=>`<span class="chip own">${esc(n)}</span>`).join("")}
+       ${t.cat==="企画・運営"?`<span class="chip all">全員で</span>`:catMembers(t.cat).map(n=>`<span class="chip own">${esc(n)}</span>`).join("")}
        ${(t.support||[]).length?`<span class="sup-l">サポート</span>`+(t.support||[]).map(n=>`<span class="chip sup">${esc(n)}</span>`).join(""):""}
        ${t.status==="進行中"||t.status==="保留"?`<span class="pill st-${t.status}">${t.status}</span>`:""}
        ${ui.draft[t.id]&&Object.keys(ui.draft[t.id]).length?`<span class="pill bad">未保存の変更あり</span>`:""}</div></div>`;
@@ -387,7 +391,7 @@ function renderPeople(){
   members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).forEach(m=>{
     const cnt=tasks.filter(t=>mCats(m).has(t.cat)&&isOpenTask(t)).length;
     h+=`<div class="mem"><div class="who">${esc(m.name)}<small>これからやるタスク ${cnt}件${mDirty(m)?" ・ <b style=\"color:var(--bad)\">未保存</b>":""}</small></div>
-      <div class="tg">${CATS.map((c,i)=>`<button class="c${i+1}" data-act="mtog" data-id="${m.id}" data-c="${esc(c.n)}" aria-pressed="${mCats(m).has(c.n)}" ${canWrite?"":"disabled"}><i class="dot"></i>${esc(c.n)}</button>`).join("")}</div>
+      <div class="tg">${CATS.map((c,i)=>c.n==="企画・運営"?"":`<button class="c${i+1}" data-act="mtog" data-id="${m.id}" data-c="${esc(c.n)}" aria-pressed="${mCats(m).has(c.n)}" ${canWrite?"":"disabled"}><i class="dot"></i>${esc(c.n)}</button>`).join("")}</div>
       <div>${mDirty(m)?`<span class="saveacts"><button class="btn" data-act="msave" data-id="${m.id}" ${canWrite?"":"disabled"}>保存</button><button class="btn ghost" data-act="mcancel" data-id="${m.id}">キャンセル</button></span>`:ui.delAsk===m.id?`<button class="btn danger" data-act="mdelGo" data-id="${m.id}">本当に削除</button> <button class="btn ghost" data-act="delNo">やめる</button>`:`<button class="btn ghost" data-act="mdelAsk" data-id="${m.id}" ${canWrite?"":"disabled"}>削除</button>`}</div></div>`;
   });
   h+=`<div class="addmem"><input type="text" id="newMember" placeholder="名前を入力" ${canWrite?"":"disabled"}><button class="btn" data-act="madd" ${canWrite?"":"disabled"}>メンバーを追加</button></div></section>`;
