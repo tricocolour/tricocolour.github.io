@@ -189,6 +189,9 @@ input[type=text],input[type=date],select,textarea{border:2px solid var(--line);b
 .cats{grid-template-columns:repeat(2,1fr)}
 @media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
 .ttitle .star{color:#E09A00}
+.today{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:18px}
+.today span{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:1px 14px;font-size:13px;font-weight:700}
+.today b{font-weight:700;color:var(--ink)}
 .chip.own{background:color-mix(in srgb,var(--cc) 14%,var(--surface));border-color:var(--cc);font-weight:700}
 .chip.all{background:var(--soft);border-color:var(--line);color:var(--ink2)}
 .task{border-left:8px solid var(--cc)}
@@ -275,6 +278,7 @@ function render(){
   h+=`<section class="panel overall"><div class="row"><span class="big">${all.done} / ${all.total}</span><span class="note">完了（${all.pct}%）</span>
      ${all.over?`<span class="pill bad">期限切れ ${all.over}件</span>`:`<span class="pill ok">期限切れなし</span>`}</div>
      <div class="bar" role="img" aria-label="全体の進捗 ${all.pct}%"><i style="width:${all.pct}%"></i></div></section>`;
+  h+=`<div class="today"><span>今日</span><b>${todayD.getFullYear()}年${todayD.getMonth()+1}月${todayD.getDate()}日（${WD[todayD.getDay()]}）</b></div>`;
   if(nextT.length){
     h+=`<section class="panel next"><h2>直近の期限</h2><ul>${nextT.map(t=>`<li><span class="d ${diff(t.due)<0?"bad":""}">${fmt(t.due)}</span><span class="t">${esc(t.title)}</span></li>`).join("")}</ul></section>`;
   }
