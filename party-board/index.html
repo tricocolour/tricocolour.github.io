@@ -380,19 +380,9 @@ function taskHtml(t,showCat){
 }
 
 function renderPeople(){
-  let h=`<section class="panel"><h2 class="sec-h">項目ごとの人数（現在 / 目安）</h2><div class="hc">`;
-  CATS.forEach((c,i)=>{
-    const ppl=members.filter(m=>(m.cats||[]).includes(c.n));
-    const tg=targetOf(c), cur=ppl.length, gap=tg-cur;
-    h+=`<div class="hc-row c${i+1}"><div class="nm"><i class="dot"></i>${esc(c.n)}</div>
-      <div class="hc-ppl">${ppl.length?ppl.map(m=>`<span class="chip">${esc(m.name)}</span>`).join(""):`<span class="note">まだいません</span>`}</div>
-      <div class="stepper"><span class="cnt">${cur}</span>/
-        <button data-act="tgt" data-c="${esc(c.n)}" data-d="-1" aria-label="目安を減らす" ${canWrite?"":"disabled"}>−</button><b>${tg}</b>
-        <button data-act="tgt" data-c="${esc(c.n)}" data-d="1" aria-label="目安を増やす" ${canWrite?"":"disabled"}>＋</button>
-        <span class="pill ${gap>0?"bad":"ok"}">${gap>0?"あと"+gap+"人":"足りています"}</span></div></div>`;
-  });
-  h+=`</div><p class="note" style="margin:10px 0 0">目安人数は10thの体制を参考にした仮の数字です。− ＋で変えられます。複数の項目を兼ねる人は、それぞれで1人と数えます。項目を選んだら「保存」を押してください。保存すると、その項目のタスクに名前が表示されます。</p></section>`;
+  let h="";
   h+=`<section class="panel"><h2 class="sec-h">メンバー（${members.length}人）</h2>`;
+  h+=`<p class="note" style="margin:0 0 6px">名前の下で項目を選んだら、「保存」を押してください。保存すると、その項目のタスクに名前が表示されます。</p>`;
   if(!members.length)h+=`<div class="empty" style="padding:14px">メンバーを追加して、担当する項目を選んでください。</div>`;
   members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).forEach(m=>{
     const cnt=tasks.filter(t=>mCats(m).has(t.cat)&&isOpenTask(t)).length;
@@ -400,8 +390,7 @@ function renderPeople(){
       <div class="tg">${CATS.map((c,i)=>`<button class="c${i+1}" data-act="mtog" data-id="${m.id}" data-c="${esc(c.n)}" aria-pressed="${mCats(m).has(c.n)}" ${canWrite?"":"disabled"}><i class="dot"></i>${esc(c.n)}</button>`).join("")}</div>
       <div>${mDirty(m)?`<span class="saveacts"><button class="btn" data-act="msave" data-id="${m.id}" ${canWrite?"":"disabled"}>保存</button><button class="btn ghost" data-act="mcancel" data-id="${m.id}">キャンセル</button></span>`:ui.delAsk===m.id?`<button class="btn danger" data-act="mdelGo" data-id="${m.id}">本当に削除</button> <button class="btn ghost" data-act="delNo">やめる</button>`:`<button class="btn ghost" data-act="mdelAsk" data-id="${m.id}" ${canWrite?"":"disabled"}>削除</button>`}</div></div>`;
   });
-  h+=`<div class="addmem"><input type="text" id="newMember" placeholder="名前を入力" ${canWrite?"":"disabled"}><button class="btn" data-act="madd" ${canWrite?"":"disabled"}>メンバーを追加</button></div>
-   <p class="note" style="margin:8px 0 0">ここで選んだ項目のタスクに、名前が表示されます。</p></section>`;
+  h+=`<div class="addmem"><input type="text" id="newMember" placeholder="名前を入力" ${canWrite?"":"disabled"}><button class="btn" data-act="madd" ${canWrite?"":"disabled"}>メンバーを追加</button></div></section>`;
   return h;
 }
 
