@@ -205,6 +205,13 @@ input[type=text],input[type=date],select,textarea{border:2px solid var(--line);b
 .cats{grid-template-columns:repeat(2,1fr)}
 @media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
 .ttitle .star{color:#E8A200}
+.chip.own{background:color-mix(in srgb,var(--coral) 14%,var(--surface));border-color:var(--coral)}
+.chip.sup{background:color-mix(in srgb,var(--c5) 18%,var(--surface));border-color:var(--c5)}
+.sup-l{font-size:11px;font-weight:700;color:var(--c5);margin-left:4px}
+.sup-box{border:2px dashed color-mix(in srgb,var(--c5) 55%,var(--line));border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--c5) 6%,var(--surface))}
+.sup-box .row{display:flex;gap:8px;align-items:center}
+.sup-box .row select,.sup-box .row input{flex:1}
+.chip button{border:0;background:none;padding:0 0 0 2px;font-size:14px;line-height:1;color:var(--ink2)}
 @media (max-width:560px){h1{font-size:26px}.count b{font-size:38px}}
 </style>
 
@@ -343,7 +350,8 @@ function addForm(){
    <div class="wide"><button class="btn" data-act="addSubmit">追加する</button></div></div>`;
 }
 const ownerNames=()=>members.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
-const mineOf=(t,w)=>catMembers(t.cat).includes(w);
+const mineOf=(t,w)=>catMembers(t.cat).includes(w)||(t.support||[]).includes(w);
+const supOf=t=>{const d=ui.draft[t.id];return d&&"support" in d?d.support:(t.support||[])};
 const catMembers=c=>members.filter(m=>(m.cats||[]).includes(c)).sort((a,b)=>(a.order||0)-(b.order||0)).map(m=>m.name);
 const mCats=m=>ui.mdraft[m.id]||new Set(m.cats||[]);
 const mDirty=m=>{const d=ui.mdraft[m.id];if(!d)return false;const o=new Set(m.cats||[]);return d.size!==o.size||[...d].some(x=>!o.has(x))};
@@ -357,7 +365,8 @@ function taskHtml(t,showCat){
      <div class="ttitle">${t.key?`<span class="star" title="重要">★</span>`:""}${esc(t.title)}</div>
      <div class="tmeta">${dueHtml(t)}
        ${showCat?`<span class="cat"><i class="dot"></i>${esc(t.cat)}</span>`:""}
-       ${catMembers(t.cat).map(n=>`<span class="chip">${esc(n)}</span>`).join("")}
+       ${catMembers(t.cat).map(n=>`<span class="chip own">${esc(n)}</span>`).join("")}
+       ${(t.support||[]).length?`<span class="sup-l">サポート</span>`+(t.support||[]).map(n=>`<span class="chip sup">${esc(n)}</span>`).join(""):""}
        ${t.status==="進行中"||t.status==="保留"?`<span class="pill st-${t.status}">${t.status}</span>`:""}
        ${ui.draft[t.id]&&Object.keys(ui.draft[t.id]).length?`<span class="pill bad">未保存の変更あり</span>`:""}</div></div>`;
   if(open){
@@ -369,6 +378,10 @@ function taskHtml(t,showCat){
      <label>期限<input type="date" data-f="due" data-id="${t.id}" value="${esc(v("due"))}" ${dis}></label>
      <label>項目<select data-f="cat" data-id="${t.id}" ${dis}>${CATS.map(c=>`<option ${v("cat")===c.n?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
      <label class="wide">メモ<textarea rows="2" data-f="memo" data-id="${t.id}" ${dis}>${esc(v("memo"))}</textarea></label>
+     <div class="wide sup-box"><div class="note" style="color:var(--ink);font-weight:700">サポートに入ってくれる人</div>
+       <div class="tg">${supOf(t).length?supOf(t).map((n,i)=>`<span class="chip sup">${esc(n)}<button data-act="supDel" data-id="${t.id}" data-i="${i}" aria-label="${esc(n)}を外す" ${dis}>×</button></span>`).join(""):`<span class="note">まだいません</span>`}</div>
+       <div class="row"><select id="sup-sel-${t.id}" ${dis}><option value="">名前を選ぶ</option>${members.filter(m=>!supOf(t).includes(m.name)).map(m=>`<option>${esc(m.name)}</option>`).join("")}</select><button class="btn ghost" data-act="supAdd" data-id="${t.id}" ${dis}>追加</button></div>
+       <div class="row"><input type="text" id="sup-new-${t.id}" placeholder="リストにない名前を入れて追加" ${dis}><button class="btn ghost" data-act="supNew" data-id="${t.id}" ${dis}>名前を作って追加</button></div></div>
      <label class="chk-l wide"><input type="checkbox" data-f="key" data-id="${t.id}" ${v("key")?"checked":""} ${dis}>重要（★）</label>
      <div class="wide acts"><span class="saveacts"><button class="btn" data-act="save" data-id="${t.id}" ${dis}>保存</button><button class="btn ghost" data-act="cancel" data-id="${t.id}">キャンセル</button></span>
        ${ui.delAsk===t.id?`<span><button class="btn danger" data-act="delGo" data-id="${t.id}">本当に削除する</button> <button class="btn ghost" data-act="delNo">やめる</button></span>`
@@ -494,6 +507,7 @@ app.addEventListener("click",e=>{
     const patch={};
     Object.keys(dr).forEach(k=>{
       let v=dr[k]; if(typeof v==="string"&&(k==="owner"||k==="memo"||k==="title"))v=v.trim();
+      if(k==="support"){if(JSON.stringify(t.support||[])!==JSON.stringify(v))patch.support=v;return}
       const cur=k==="key"?!!t.key:(t[k]??"");
       if(cur!==v)patch[k]=v;
     });
@@ -508,6 +522,13 @@ app.addEventListener("click",e=>{
   }
   else if(a==="cancel"){delete ui.draft[id];ui.open=null;render()}
   else if(a==="whoAll"){ui.who="all";saveUi();render()}
+  else if(a==="supAdd"&&canWrite){const t=T(id);if(!t)return;const sel=document.getElementById("sup-sel-"+id),n=sel&&sel.value;if(!n)return;
+    const dr=(ui.draft[id]=ui.draft[id]||{});dr.support=[...supOf(t),n];render()}
+  else if(a==="supNew"&&canWrite){const t=T(id);if(!t)return;const inp=document.getElementById("sup-new-"+id),n=(inp&&inp.value||"").trim();if(!n){toast("名前を入れてください");return}
+    if(!supOf(t).includes(n)){const dr=(ui.draft[id]=ui.draft[id]||{});dr.support=[...supOf(t),n]}
+    if(!members.some(m=>m.name===n))safe(db.doc("members/m"+Date.now().toString(36)).set({name:n,cats:[],order:Date.now()%1e9}));
+    render()}
+  else if(a==="supDel"&&canWrite){const t=T(id);if(!t)return;const dr=(ui.draft[id]=ui.draft[id]||{});const l=[...supOf(t)];l.splice(Number(el.dataset.i),1);dr.support=l;render()}
   else if(a==="mtgAsk"){ui.mtgAsk=true;render()}
   else if(a==="mtgNo"){ui.mtgAsk=false;render()}
   else if(a==="mtgGo"&&canWrite){applyMtg()}
@@ -529,6 +550,7 @@ app.addEventListener("click",e=>{
 });
 app.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches('[data-act="open"]')){e.preventDefault();e.target.click()}
+  if(e.key==="Enter"&&/^sup-new-/.test(e.target.id||"")){e.preventDefault();app.querySelector('[data-act="supNew"][data-id="'+e.target.id.slice(8)+'"]').click()}
   if(e.key==="Enter"&&e.target.id==="newMember")document.querySelector('[data-act="madd"]').click();
   if(e.key==="Enter"&&e.target.matches("input[data-f]")&&e.target.type!=="checkbox"){e.preventDefault();const b=app.querySelector('[data-act="save"][data-id="'+e.target.dataset.id+'"]');if(b)b.click()}
   if(e.key==="Enter"&&e.target.id==="add-title")document.querySelector('[data-act="addSubmit"]').click();
