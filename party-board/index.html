@@ -189,7 +189,9 @@ input[type=text],input[type=date],select,textarea{border:2px solid var(--line);b
 .cats{grid-template-columns:repeat(2,1fr)}
 @media (min-width:760px){.cats{grid-template-columns:repeat(4,1fr)}}
 .ttitle .star{color:#E09A00}
-.today{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:18px}
+.today{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-family:var(--f-display);font-size:18px}
+.linkbtn{margin-left:auto;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 16px;background:var(--surface);color:var(--accent);border:2px solid var(--accent);font-family:var(--f-body)}
+.linkbtn::before{content:"";width:14px;height:16px;border:2px solid currentColor;border-radius:3px;background:linear-gradient(currentColor,currentColor) 2px 4px/6px 2px no-repeat,linear-gradient(currentColor,currentColor) 2px 8px/6px 2px no-repeat}
 .today span{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:1px 14px;font-size:13px;font-weight:700}
 .today b{font-weight:700;color:var(--ink)}
 .chip.own{background:color-mix(in srgb,var(--cc) 14%,var(--surface));border-color:var(--cc);font-weight:700}
@@ -233,6 +235,7 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const fmt=s=>{const d=parse(s);return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）"};
 const diff=s=>Math.round((parse(s)-todayD)/864e5);
 const EVENT="2027-04-25";
+const MINUTES_URL="https://docs.google.com/document/d/121jng3ygnySQdM30UjZPN5NVOU7jILAZ8yBiKqqTHHM/edit?usp=sharing";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let syncedAt=null;
@@ -278,7 +281,8 @@ function render(){
   h+=`<section class="panel overall"><div class="row"><span class="big">${all.done} / ${all.total}</span><span class="note">完了（${all.pct}%）</span>
      ${all.over?`<span class="pill bad">期限切れ ${all.over}件</span>`:`<span class="pill ok">期限切れなし</span>`}</div>
      <div class="bar" role="img" aria-label="全体の進捗 ${all.pct}%"><i style="width:${all.pct}%"></i></div></section>`;
-  h+=`<div class="today"><span>今日</span><b>${todayD.getFullYear()}年${todayD.getMonth()+1}月${todayD.getDate()}日（${WD[todayD.getDay()]}）</b></div>`;
+  h+=`<div class="today"><span>今日</span><b>${todayD.getFullYear()}年${todayD.getMonth()+1}月${todayD.getDate()}日（${WD[todayD.getDay()]}）</b>
+    <a class="btn linkbtn" href="${MINUTES_URL}" target="_blank" rel="noopener noreferrer">議事録を見る</a></div>`;
   if(nextT.length){
     h+=`<section class="panel next"><h2>直近の期限</h2><ul>${nextT.map(t=>`<li><span class="d ${diff(t.due)<0?"bad":""}">${fmt(t.due)}</span><span class="t">${esc(t.title)}</span></li>`).join("")}</ul></section>`;
   }
