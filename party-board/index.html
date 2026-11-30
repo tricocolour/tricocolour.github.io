@@ -244,6 +244,10 @@ const diff=s=>Math.round((parse(s)-todayD)/864e5);
 const EVENT="2027-04-25";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+let syncedAt=null;
+const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+const syncTxt=()=>syncedAt?"最終更新 "+hm(syncedAt):"";
+const updSync=()=>{const e=document.getElementById("sync");if(e)e.textContent=syncTxt()};
 let db=null,canWrite=true,tasks=[],members=[],targets={},mtgApplied=null;
 let loaded={tasks:false,members:false};
 const ui={tab:"tasks",cat:"all",group:"phase",hideDone:false,open:null,adding:false,delAsk:null,draft:{},mdraft:{},mtgAsk:false,mtgBusy:false,who:"all"};
@@ -278,7 +282,8 @@ function render(){
   const days=diff(EVENT);
   const nextT=tasks.filter(isOpenTask).sort(sortT).slice(0,3);
   let h=`<header><div><div class="eyebrow">日本こども色彩協会</div><h1><span class="h-a">12th</span>パーティ<span class="h-b">準備ボード</span></h1></div>
-   <div><div class="count"><span>開催まで</span><b>${days>0?days:0}</b><span>日</span></div><div class="sub">2027年4月25日（日）福井県民ホール</div></div></header>`;
+   <div><div class="count"><span>開催まで</span><b>${days>0?days:0}</b><span>日</span></div><div class="sub">2027年4月25日（日）福井県民ホール</div>
+   <div class="sub" style="margin-top:6px"><button class="btn ghost" data-act="reload" aria-label="最新の情報に更新" style="padding:3px 12px;font-size:12px">↻ 最新にする</button> <span id="sync">${syncTxt()}</span></div></div></header>`;
   h+=`<section class="panel overall"><div class="row"><span class="big">${all.done} / ${all.total}</span><span class="note">完了（${all.pct}%）</span>
      ${all.over?`<span class="pill bad">期限切れ ${all.over}件</span>`:`<span class="pill ok">期限切れなし</span>`}</div>
      <div class="bar" role="img" aria-label="全体の進捗 ${all.pct}%"><i style="width:${all.pct}%"></i></div></section>`;
@@ -529,6 +534,8 @@ app.addEventListener("click",e=>{
     if(!members.some(m=>m.name===n))safe(db.doc("members/m"+Date.now().toString(36)).set({name:n,cats:[],order:Date.now()%1e9}));
     render()}
   else if(a==="supDel"&&canWrite){const t=T(id);if(!t)return;const dr=(ui.draft[id]=ui.draft[id]||{});const l=[...supOf(t)];l.splice(Number(el.dataset.i),1);dr.support=l;render()}
+  else if(a==="reload"){el.disabled=true;toast("更新しています…");
+    db.refresh().then(()=>{toast("最新の情報にしました（"+hm(new Date())+"）")}).catch(()=>{toast("更新できませんでした。電波を確認して、もう一度お試しください")}).finally(()=>{el.disabled=false})}
   else if(a==="mtgAsk"){ui.mtgAsk=true;render()}
   else if(a==="mtgNo"){ui.mtgAsk=false;render()}
   else if(a==="mtgGo"&&canWrite){applyMtg()}
@@ -580,7 +587,7 @@ function makeDb(){
   const docSnap=p=>({id:p.split("/")[1],exists:cache.has(p),data:()=>cache.get(p)});
   const colDocs=c=>{const o=[];for(const [p,d] of cache)if(p.startsWith(c+"/"))o.push({id:p.slice(c.length+1),exists:true,data:()=>d});return o};
   async function pull(){
-    const txt=await run("getAll"); if(ready&&txt===last)return; last=txt;
+    const txt=await run("getAll"); syncedAt=new Date(); updSync(); if(ready&&txt===last)return; last=txt;
     const j=JSON.parse(txt); cache.clear(); for(const [p,d] of Object.entries(j))cache.set(p,d);
     ready=true; notify();
   }
@@ -590,6 +597,7 @@ function makeDb(){
   }
   const subscribe=f=>{listeners.add(f);if(ready)f();return()=>listeners.delete(f)};
   return {
+    refresh:async()=>{last="";await pull()},
     start:async()=>{await pull();
       setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},20000);
       document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull().catch(()=>{})})},
