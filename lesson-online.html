@@ -7,14 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
   <!-- OGP設定 -->
 <meta property="og:title" content="おうちで育む「生きる力」〜体験レッスン：色の仲間でつくるカラフルフラワー〜" />
-<meta property="og:description" content="繊細なお子さんの感性を、色でそっと引き出す。脳科学ベースのkashiko®メソッドで親子で楽しむ60分の体験レッスン。¥1,100（税込）6/25(木)オンライン開催。" />
+<meta property="og:description" content="繊細なお子さんの感性を、色でそっと引き出す。脳科学ベースのkashiko®メソッドで不登校のお子さんと親子で楽しむ、オンライン60分の体験レッスン。¥1,100（税込）。日程は個別にご案内します。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://tricocolour.github.io/lesson-online.html" />
 <meta property="og:image" content="https://tricocolour.github.io/images/ogp.png" />
 <meta property="og:site_name" content="kashiko™︎メソッド 藤本れもん" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="おうちで育む「生きる力」〜体験レッスン：色の仲間でつくるカラフルフラワー〜" />
-<meta name="twitter:description" content="繊細なお子さんの感性を、色でそっと引き出す。脳科学ベースのkashiko®メソッドで親子で楽しむ60分の体験レッスン。¥1,100（税込）6/25(木)オンライン開催。" />
+<meta name="twitter:description" content="繊細なお子さんの感性を、色でそっと引き出す。脳科学ベースのkashiko®メソッドで不登校のお子さんと親子で楽しむ、オンライン60分の体験レッスン。¥1,100（税込）。日程は個別にご案内します。" />
 <meta name="twitter:image" content="https://tricocolour.github.io/images/ogp.png" />
 <style>
 :root {
@@ -197,6 +197,34 @@ section { padding: 72px 24px; }
 }
 .btn-cta-white:hover { transform: translateY(-3px); }
 .btn-cta-white small { display: block; font-size: 12px; color: var(--mid); margin-top: 4px; }
+.compare-section { background: var(--cream); }
+.compare-intro { text-align: center; font-size: 15px; color: var(--mid); line-height: 1.8; margin: -16px auto 32px; max-width: 640px; }
+.compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.compare-table { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.compare-table th, .compare-table td { padding: 14px 14px; font-size: 14px; line-height: 1.6; border-bottom: 1px solid #f0f0f0; vertical-align: top; text-align: left; }
+.compare-table th { background: #f6f6f6; font-weight: 900; text-align: center; font-size: 15px; }
+.compare-table th span { font-size: 12px; font-weight: 500; color: var(--mid); }
+.compare-table td:first-child { font-weight: 700; font-size: 13px; color: var(--teal); white-space: nowrap; width: 90px; }
+.compare-table .is-trial { background: var(--soft-red); }
+.compare-table th.is-trial { background: var(--red); color: #fff; }
+.compare-table th.is-trial span { color: #fff; opacity: 0.9; }
+.compare-hint { display: none; text-align: center; font-size: 12px; color: var(--mid); margin-bottom: 8px; }
+@media (max-width: 600px) { .compare-hint { display: block; } .fv-catch { font-size: 21px; } }
+.compare-note { text-align: center; font-size: 15px; line-height: 1.8; margin-top: 28px; font-weight: 500; }
+.next-section { background: #fff; }
+.next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.next-card { background: linear-gradient(135deg, #FFF8E0 0%, #FFF0F0 100%); border-radius: 20px; padding: 28px 24px; }
+.next-card:nth-child(2) { background: linear-gradient(135deg, #F0FAFA 0%, #FFF8E0 100%); }
+.next-tag { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 100px; margin-bottom: 12px; }
+.next-tag.is-teal { background: var(--teal); }
+.next-card h3 { font-size: 18px; font-weight: 900; line-height: 1.5; margin-bottom: 14px; }
+.next-card h3 span { font-size: 13px; font-weight: 500; color: var(--mid); }
+.next-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.next-card li { font-size: 14px; line-height: 1.6; padding-left: 1.2em; position: relative; }
+.next-card li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
+.next-note { font-size: 13px; color: var(--mid); line-height: 1.7; margin-top: 6px; }
+.next-link { display: inline-block; margin-top: 4px; background: var(--teal); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 100px; text-decoration: none; }
+.next-link:hover { opacity: 0.85; }
 footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 12px; }
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -218,19 +246,22 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <div class="fv-badge">体験レッスン ¥1,100（税込）</div>
     <img class="fv-logo" src="images/logo.png" alt="kashikoロゴ">
     <h1 class="fv-catch">
-      おうちで育む、<span class="accent-teal">「生きる力」</span>。
+      学校に行けない日々。<br>
+      <span style="white-space:nowrap;"><span class="accent-red">「このままでいいのかな」</span>と、</span><br>
+      ひとりで抱えていませんか？
     </h1>
     <p class="fv-sub">
-      繊細なお子さんの感性を、色でそっと引き出す。<br>
-      親子で楽しむ60分の体験レッスンです。
+      おうちで育む、<span style="color:var(--teal);font-weight:700;">「生きる力」</span>。<br>
+      繊細なお子さんの感性を、<br>色でそっと引き出す。<br>
+      親子で楽しむ、60分の<br>オンライン体験レッスンです。
     </p>
     <div class="fv-photo">
       <img src="images/flower.jpg" alt="カラフルフラワーワークの様子">
     </div>
     <div class="fv-lesson-badge">体験レッスン：色の仲間でつくるカラフルフラワー</div>
     <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">
-  6/25(木) 参加する
-  <small>オンライン・¥1,100（税込）</small>
+  体験レッスンに申し込む
+  <small>オンライン・¥1,100（税込）・日程は個別にご案内</small>
 </a>
   </div>
 </section>
@@ -240,8 +271,8 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <p class="section-label">For Mamas</p>
     <h2 class="section-title">こんなこと、<br>心のどこかで感じていませんか？</h2>
     <p class="pain-intro">
-      わが子が学校に行けない日々。<br>
-      「このままでいいのか」と、漠然とした不安に押しつぶされそうになることはありませんか？
+      わが子が学校に行けない毎日のなかで、<br>
+      ふと、こんな気持ちになることはありませんか？
     </p>
     <ul class="pain-list reveal">
       <li>このまま社会から孤立してしまわないか不安でたまらない</li>
@@ -340,12 +371,66 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <div class="reveal">
       <h3 style="font-size:18px;font-weight:900;margin-bottom:16px;text-align:center;">📋 開催概要</h3>
       <table class="overview-table">
-        <tr><td>日時</td><td>2025年6月25日（木）10:30〜11:30</td></tr>
-        <tr><td>受講方法</td><td>オンライン（Google Meets）</td></tr>
+        <tr><td>日時</td><td>平日の午前中・60分<br><span style="font-size:13px;color:var(--mid);">日程はお申し込み後に個別にご案内します</span></td></tr>
+        <tr><td>受講方法</td><td>オンライン（Google Meet）</td></tr>
         <tr><td>対象</td><td>不登校・ホームスクーリングを選択しているお子さんと保護者</td></tr>
         <tr><td>料金</td><td><strong>¥1,100（税込）</strong></td></tr>
       </table>
     </div>
+  </div>
+</section>
+
+<section class="compare-section">
+  <div class="section-inner">
+    <p class="section-label">Compare</p>
+    <h2 class="section-title">無料の発信・体験レッスン・教室<br>それぞれの違い</h2>
+    <p class="compare-intro">
+      「まずは様子を見たい」も、「一度やってみたい」も、どちらも大切な一歩。<br>
+      いまの気持ちに合うところから、気軽にのぞいてみてくださいね。
+    </p>
+    <p class="compare-hint">← 横にスクロールできます →</p>
+    <div class="compare-scroll reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>無料<br><span>Instagramの発信</span></th>
+            <th class="is-trial">体験レッスン<br><span>¥1,100（税込）</span></th>
+            <th>教室<br><span>月謝制</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>内容</td>
+            <td>声かけのヒントや、おうちでできる色あそびのアイデア</td>
+            <td class="is-trial">カラフルフラワーのワークを、親子でいっしょに体験</td>
+            <td>kashiko®メソッドで、感性と「生きる力」を継続して育てる</td>
+          </tr>
+          <tr>
+            <td>かかわり方</td>
+            <td>読むだけ・見るだけ</td>
+            <td class="is-trial">講師がその場で、お子さんの「見えたまま」を受け止めます</td>
+            <td>マンツーマンで、お子さんのペースに合わせて</td>
+          </tr>
+          <tr>
+            <td>形式</td>
+            <td>いつでも・どこでも</td>
+            <td class="is-trial">オンライン（Google Meet）60分・1回</td>
+            <td>オンライン（Google Meet）・平日午前</td>
+          </tr>
+          <tr>
+            <td>こんな方に</td>
+            <td>まずは情報を集めたい方</td>
+            <td class="is-trial">実際の親子の時間を、一度感じてみたい方</td>
+            <td>体験をして「続けたい」と感じた方</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">
+      発信を見るだけでは伝わりにくい「お子さんが自分で決めて、それを受け止めてもらえる時間」を、<br>
+      体験レッスンでは実際に親子で味わっていただけます。
+    </p>
   </div>
 </section>
 
@@ -364,12 +449,48 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
   </div>
 </section>
 
+<section class="next-section">
+  <div class="section-inner">
+    <p class="section-label">After the Trial</p>
+    <h2 class="section-title">体験のあと、<br>「もっと続けたい」と感じたら</h2>
+    <p class="compare-intro">
+      体験だけで終わっても、もちろん大丈夫です。<br>
+      もし「もう少し続けてみたいな」と思ったときは、こんな道もあります。
+    </p>
+    <div class="next-grid reveal">
+      <div class="next-card">
+        <p class="next-tag">お子さんと一緒に</p>
+        <h3>kashiko®教室<br><span>（不登校のお子さん専門）</span></h3>
+        <ul>
+          <li>午前中おうちにいるお子さんのための教室です</li>
+          <li>完全マンツーマン、兄弟の同席もOK</li>
+          <li>オンライン（Google Meet）でおうちから</li>
+          <li>ひとりひとりと向き合うため、<strong>最大3組</strong>の人数限定</li>
+        </ul>
+        <p class="next-note">月謝 ¥11,000（2人目以降 ¥5,500）<br>入会・教材費（初回のみ）¥11,000</p>
+        <p class="next-note">空き状況やくわしい内容は、体験レッスンの中でご案内します。</p>
+      </div>
+      <div class="next-card">
+        <p class="next-tag is-teal">ママ自身が学ぶ</p>
+        <h3>kashiko®ファシリテーター基礎講座<br><span>（見たままを伝える言葉がけ講座）</span></h3>
+        <ul>
+          <li>おうちでの声かけを、ママ自身が身につけたい方に</li>
+          <li>子育て中の方はもちろん、教育・保育・福祉の現場の方も</li>
+          <li>3時間×2日、Zoomまたは対面</li>
+          <li>受講後は受講生専用コミュニティで、学びを続けられます</li>
+        </ul>
+        <a class="next-link" href="https://tricocolour.github.io/kashiko_facilitator.github.io/" target="_blank">基礎講座について詳しく見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cta-section" id="cta">
   <div class="section-inner">
     <p class="cta-title">おうちで、<br>親子の温かい対話の時間を<br>一緒に体験してみませんか？</p>
     <div class="cta-info">
-      📅 2025年6月25日（木）10:30〜11:30<br>
-      💻 オンライン（Google Meets）<br>
+      📅 平日の午前中・60分（日程は個別にご案内）<br>
+      💻 オンライン（Google Meet）<br>
       💰 ¥1,100（税込）
     </div>
     <br>
