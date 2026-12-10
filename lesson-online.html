@@ -213,6 +213,7 @@ section { padding: 72px 24px; }
 .compare-card h3 span { display: block; font-size: 12px; font-weight: 500; color: var(--mid); margin-top: 2px; }
 .compare-card dt { font-size: 12px; font-weight: 700; color: var(--teal); margin-top: 10px; }
 .compare-card dd { font-size: 14px; line-height: 1.6; }
+@media (max-width: 370px) { .answer-box .big-text { font-size: 18px; } }
 @media (max-width: 600px) { .fv-catch { font-size: 20px; } .btn-cta { padding: 16px 36px; } .btn-cta-white { font-size: 18px; padding: 18px 40px; } }
 .compare-lead { text-align: center; font-size: clamp(18px, 4vw, 22px); font-weight: 900; line-height: 1.6; margin-top: 36px; color: var(--red); text-wrap: balance; }
 .compare-note { text-align: left; max-width: 640px; margin-left: auto; margin-right: auto; font-size: 15px; line-height: 1.8; margin-top: 16px; font-weight: 500; }
@@ -231,6 +232,13 @@ section { padding: 72px 24px; }
 .next-link { display: inline-block; margin-top: 4px; background: var(--teal); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 100px; text-decoration: none; }
 .next-link:hover { opacity: 0.85; }
 h2, .section-title, .fv-lesson-badge, .big-text, .pain-message, .pyramid-quote, .cta-title, .btn-cta, .btn-cta-white { text-wrap: balance; }
+/* 複数行の文章は両端揃え。1〜3文字だけ次の行に残る場合は下のスクリプトで文字間を調整 */
+.pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p,
+.compare-intro, .compare-note, .pain-list li, .compare-card dd, .next-card li, .next-note,
+.overview-table td:last-child {
+  text-align: justify; text-justify: inter-character;
+  word-break: normal; line-break: strict; /* 両端揃えの文章は1文字単位で折り返し、すき間が空かないようにする */
+}
 footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 12px; }
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -412,7 +420,7 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
         <h3>教室<span>月謝制</span></h3>
         <dl>
           <dt>内容</dt><dd>kashiko®メソッドで、<wbr>感性と<wbr>「生きる力」を<wbr>継続して<wbr>育てる</dd>
-          <dt>かかわり方</dt><dd>完全マンツーマン<wbr>（兄弟の<wbr>同席OK）。<wbr>最大3組の<wbr>人数限定</dd>
+          <dt>かかわり方</dt><dd>完全マンツーマン<wbr>（兄弟の<wbr>同席OK）。<wbr><span style="white-space:nowrap;">最大3組</span>の<wbr>人数限定</dd>
           <dt>形式</dt><dd>平日午前・<wbr>オンライン<wbr>（Google Meet）</dd>
           <dt>こんな<wbr>方に</dt><dd>体験を<wbr>して<wbr>「続けたい」と<wbr>感じた<wbr>方</dd>
         </dl>
@@ -453,7 +461,7 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
           <li>午前中<wbr>おうちに<wbr>いる<wbr>お子さんの<wbr>ための<wbr>教室です</li>
           <li>完全マンツーマン、<wbr>兄弟の<wbr>同席も<wbr>OK</li>
           <li>オンライン<wbr>（Google Meet）で<wbr>おうちから</li>
-          <li>ひとりひとりと<wbr>向き合う<wbr>ため、<strong>最大3組</strong>の<wbr>人数限定</li>
+          <li>ひとりひとりと<wbr>向き合う<wbr>ため、<strong style="white-space:nowrap;">最大3組</strong>の<wbr>人数限定</li>
         </ul>
         <p class="next-note">月謝 ¥11,000<wbr>（2人目以降<wbr> ¥5,500）<br>入会・教材費<wbr>（初回のみ）<wbr>¥11,000</p>
         <p class="next-note">空き状況や<wbr>くわしい<wbr>内容は、<wbr>体験レッスンの<wbr>中で<wbr>ご案内します。</p>
@@ -502,6 +510,54 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 reveals.forEach(el => observer.observe(el));
+
+/* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
+(function(){
+  const SEL = ".pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
+  const MIN = 3;
+  // <br>で区切った段落ごとに、複数行になっている最後の行の文字数を調べ、いちばん短いものを返す
+  function lastLine(el){
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    const r = document.createRange();
+    const segs = [[]];
+    while (w.nextNode()) {
+      const node = w.currentNode;
+      if (node.nodeType === 1) { if (node.tagName === "BR") segs.push([]); continue; }
+      for (let j = 0; j < node.data.length; j++) {
+        if (/\s/.test(node.data[j])) continue;
+        r.setStart(node, j); r.setEnd(node, j + 1);
+        const rect = r.getClientRects()[0];
+        if (rect) segs[segs.length - 1].push(rect.top);
+      }
+    }
+    let min = Infinity;
+    for (const sg of segs) {
+      if (!sg.length) continue;
+      const last = sg[sg.length - 1];
+      if (Math.abs(sg[0] - last) < 4) continue;
+      let n = 0;
+      for (let k = sg.length - 1; k >= 0 && Math.abs(sg[k] - last) < 4; k--) n++;
+      min = Math.min(min, n);
+    }
+    return min;
+  }
+  const steps = [["palt",0],["palt",-0.01],["palt",-0.02],["palt",-0.03],["palt",-0.04],["palt",-0.05],["palt",-0.06],["",0.02],["",0.04],["",0.06],["",0.08]];
+  function fix(el){
+    el.style.fontFeatureSettings = ""; el.style.letterSpacing = "";
+    if (lastLine(el) > MIN) return;
+    const base = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    for (const [f, ls] of steps) {
+      el.style.fontFeatureSettings = f ? '"' + f + '"' : "";
+      el.style.letterSpacing = (base + ls * fs) + "px";
+      if (lastLine(el) > MIN) return;
+    }
+    el.style.fontFeatureSettings = ""; el.style.letterSpacing = "";
+  }
+  function run(){ document.querySelectorAll(SEL).forEach(fix); }
+  let tm; window.addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(run, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
+})();
 </script>
 </body>
 </html>
