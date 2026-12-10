@@ -199,17 +199,16 @@ section { padding: 72px 24px; }
 .btn-cta-white small { display: block; font-size: 12px; color: var(--mid); margin-top: 4px; }
 .compare-section { background: var(--cream); }
 .compare-intro { text-align: center; font-size: 15px; color: var(--mid); line-height: 1.8; margin: -16px auto 32px; max-width: 640px; }
-.compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-.compare-table { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-.compare-table th, .compare-table td { padding: 14px 14px; font-size: 14px; line-height: 1.6; border-bottom: 1px solid #f0f0f0; vertical-align: top; text-align: left; }
-.compare-table th { background: #f6f6f6; font-weight: 900; text-align: center; font-size: 15px; }
-.compare-table th span { font-size: 12px; font-weight: 500; color: var(--mid); }
-.compare-table td:first-child { font-weight: 700; font-size: 13px; color: var(--teal); white-space: nowrap; width: 90px; }
-.compare-table .is-trial { background: var(--soft-red); }
-.compare-table th.is-trial { background: var(--red); color: #fff; }
-.compare-table th.is-trial span { color: #fff; opacity: 0.9; }
-.compare-hint { display: none; text-align: center; font-size: 12px; color: var(--mid); margin-bottom: 8px; }
-@media (max-width: 600px) { .compare-hint { display: block; } .fv-catch { font-size: 21px; } }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
+.compare-card { position: relative; background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 2px solid #eee; }
+.compare-card.is-trial { border-color: var(--red); background: var(--soft-red); }
+.compare-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 14px; border-radius: 100px; white-space: nowrap; }
+.compare-card h3 { text-align: center; font-size: 18px; font-weight: 900; margin-bottom: 14px; }
+.compare-card.is-trial h3 { color: var(--red); }
+.compare-card h3 span { display: block; font-size: 12px; font-weight: 500; color: var(--mid); margin-top: 2px; }
+.compare-card dt { font-size: 12px; font-weight: 700; color: var(--teal); margin-top: 10px; }
+.compare-card dd { font-size: 14px; line-height: 1.6; }
+@media (max-width: 600px) { .fv-catch { font-size: 21px; } }
 .compare-note { text-align: center; font-size: 15px; line-height: 1.8; margin-top: 28px; font-weight: 500; }
 .next-section { background: #fff; }
 .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
@@ -388,44 +387,35 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
       「まずは様子を見たい」も、「一度やってみたい」も、どちらも大切な一歩。<br>
       いまの気持ちに合うところから、気軽にのぞいてみてくださいね。
     </p>
-    <p class="compare-hint">← 横にスクロールできます →</p>
-    <div class="compare-scroll reveal">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th></th>
-            <th>無料<br><span>Instagramの発信</span></th>
-            <th class="is-trial">体験レッスン<br><span>¥1,100（税込）</span></th>
-            <th>教室<br><span>月謝制</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>内容</td>
-            <td>声かけのヒントや、おうちでできる色あそびのアイデア</td>
-            <td class="is-trial">カラフルフラワーのワークを、親子でいっしょに体験</td>
-            <td>kashiko®メソッドで、感性と「生きる力」を継続して育てる</td>
-          </tr>
-          <tr>
-            <td>かかわり方</td>
-            <td>読むだけ・見るだけ</td>
-            <td class="is-trial">講師がその場で、お子さんの「見えたまま」を受け止めます</td>
-            <td>マンツーマンで、お子さんのペースに合わせて</td>
-          </tr>
-          <tr>
-            <td>形式</td>
-            <td>いつでも・どこでも</td>
-            <td class="is-trial">オンライン（Google Meet）60分・1回</td>
-            <td>オンライン（Google Meet）・平日午前</td>
-          </tr>
-          <tr>
-            <td>こんな方に</td>
-            <td>まずは情報を集めたい方</td>
-            <td class="is-trial">実際の親子の時間を、一度感じてみたい方</td>
-            <td>体験をして「続けたい」と感じた方</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="compare-grid reveal">
+      <div class="compare-card">
+        <h3>無料<span>Instagramの発信</span></h3>
+        <dl>
+          <dt>内容</dt><dd>声かけのヒントや、おうちでできる色あそびのアイデア</dd>
+          <dt>かかわり方</dt><dd>読むだけ・見るだけ</dd>
+          <dt>形式</dt><dd>いつでも・どこでも</dd>
+          <dt>こんな方に</dt><dd>まずは情報を集めたい方</dd>
+        </dl>
+      </div>
+      <div class="compare-card is-trial">
+        <p class="compare-badge">おすすめの一歩</p>
+        <h3>体験レッスン<span>¥1,100（税込）</span></h3>
+        <dl>
+          <dt>内容</dt><dd>カラフルフラワーのワークを、親子でいっしょに体験</dd>
+          <dt>かかわり方</dt><dd>講師がその場で、お子さんの「見えたまま」を受け止めます</dd>
+          <dt>形式</dt><dd>オンライン（Google Meet）60分・1回</dd>
+          <dt>こんな方に</dt><dd>実際の親子の時間を、一度感じてみたい方</dd>
+        </dl>
+      </div>
+      <div class="compare-card">
+        <h3>教室<span>月謝制</span></h3>
+        <dl>
+          <dt>内容</dt><dd>kashiko®メソッドで、感性と「生きる力」を継続して育てる</dd>
+          <dt>かかわり方</dt><dd>マンツーマンで、お子さんのペースに合わせて</dd>
+          <dt>形式</dt><dd>オンライン（Google Meet）・平日午前</dd>
+          <dt>こんな方に</dt><dd>体験をして「続けたい」と感じた方</dd>
+        </dl>
+      </div>
     </div>
     <p class="compare-note">
       発信を見るだけでは伝わりにくい「お子さんが自分で決めて、それを受け止めてもらえる時間」を、<br>
