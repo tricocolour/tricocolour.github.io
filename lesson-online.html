@@ -33,7 +33,7 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
   line-break: strict;
-  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   color: var(--dark);
   background: var(--cream);
   overflow-x: hidden;
@@ -118,7 +118,9 @@ section { padding: 72px 24px; }
   padding: 14px 20px; border-radius: 0 12px 12px 0;
   font-size: 15px; font-weight: 500; line-height: 1.6;
 }
-.pain-list li::before { content: "😔 "; }
+.pain-list li { display: flex; align-items: flex-start; gap: 0.5em; }
+.pain-list li::before { content: "😔"; flex-shrink: 0; }
+.pain-list li > span { flex: 1; min-width: 0; }
 .pain-message {
   background: linear-gradient(135deg, var(--red) 0%, #FF6B6B 100%);
   color: #fff; border-radius: 20px; padding: 28px 32px; text-align: center;
@@ -234,11 +236,18 @@ section { padding: 72px 24px; }
 h2, .section-title, .fv-lesson-badge, .big-text, .pain-message, .pyramid-quote, .cta-title, .btn-cta, .btn-cta-white { text-wrap: balance; }
 /* 複数行の文章は両端揃え。1〜3文字だけ次の行に残る場合は下のスクリプトで文字間を調整 */
 .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p,
-.compare-intro, .compare-note, .pain-list li, .compare-card dd, .next-card li, .next-note,
+.compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note,
 .overview-table td:last-child {
   text-align: justify; text-justify: inter-character;
   word-break: normal; line-break: strict; /* 両端揃えの文章は1文字単位で折り返し、すき間が空かないようにする */
 }
+/* 見出し・太字は丸ゴシック（Zen Maru Gothic）、本文はゴシック（Noto Sans JP） */
+h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .btn-cta, .btn-cta-white, .section-label,
+.pain-message, .big-text, .pyramid-quote, .cta-title, .overview-table td:first-child,
+.compare-badge, .compare-lead, .next-tag, .next-link {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+}
+.pain-message .small-note { font-family: "Noto Sans JP", sans-serif; }
 footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 12px; }
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -288,10 +297,10 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
       わが<wbr>子が<wbr>学校に<wbr>行けない<wbr>毎日の<wbr>なかで、<wbr>ふと、<wbr>こんな<wbr>気持ちに<wbr>なる<wbr>ことは<wbr>ありませんか？
     </p>
     <ul class="pain-list reveal">
-      <li>このまま<wbr>社会から<wbr>孤立してしまわないか<wbr>不安で<wbr>たまらない</li>
-      <li>自信を<wbr>なくしている<wbr>我が<wbr>子を、<wbr>どう<wbr>サポートすればいいかわからない</li>
-      <li>「無理に学校へ」とは<wbr>思いたくないけど、<wbr>何もしないのも<wbr>怖い</li>
-      <li>子どもの前では<wbr>笑顔で<wbr>いるけど、<wbr>正直しんどい</li>
+      <li><span>このまま<wbr>社会から<wbr>孤立してしまわないか<wbr>不安で<wbr>たまらない</span></li>
+      <li><span>自信を<wbr>なくしている<wbr>我が<wbr>子を、<wbr>どう<wbr>サポートすればいいかわからない</span></li>
+      <li><span>「無理に学校へ」とは<wbr>思いたくないけど、<wbr>何もしないのも<wbr>怖い</span></li>
+      <li><span>子どもの前では<wbr>笑顔で<wbr>いるけど、<wbr>正直しんどい</span></li>
     </ul>
     <div class="pain-message reveal">
       私も<wbr>長男が<wbr>一時期不登校に<wbr>なったので、<br>
@@ -513,7 +522,7 @@ reveals.forEach(el => observer.observe(el));
 
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
-  const SEL = ".pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
+  const SEL = ".pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
   const MIN = 3;
   // <br>で区切った段落ごとに、複数行になっている最後の行の文字数を調べ、いちばん短いものを返す
   function lastLine(el){
