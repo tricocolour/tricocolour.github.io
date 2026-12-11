@@ -423,6 +423,11 @@ section { padding: 60px 24px; }
 .compare-card dd { text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
 .career-school { display: block; font-weight: 700; }
 .final-avatar { width: 140px; height: 140px; object-position: center; }
+.pain-message { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.pain-message-text { font-size: min(16px, 4.3vw); }
+.pain-message-text .nw { white-space: nowrap; }
+.pain-sign { display: flex; align-items: center; gap: 12px; text-align: left; }
+.pain-sign .small-note { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -459,10 +464,10 @@ section { padding: 60px 24px; }
       <li><span>子どもの前では<wbr>笑顔で<wbr>いるけど、<wbr>正直しんどい</span></li>
     </ul>
     <div class="pain-message reveal">
-      <img class="pain-avatar" src="images/lp/lemon-avatar.jpg" alt="藤本れもん">
-      <div>
-        <p class="pain-message-text">私も<wbr>長男が<wbr>一時期不登校に。<br>その<wbr>焦る<wbr>気持ち、<wbr>痛い<wbr>ほど<wbr>わかります。</p>
-        <p class="small-note">kashiko®メソッド講師 藤本れもん</p>
+      <p class="pain-message-text"><span class="nw">私も長男が一時期不登校に。</span><br><span class="nw">その焦る気持ち、痛いほどわかります。</span></p>
+      <div class="pain-sign">
+        <img class="pain-avatar" src="images/lp/lemon-avatar.jpg" alt="藤本れもんと長男">
+        <p class="small-note">kashiko®メソッド講師<br>藤本れもん</p>
       </div>
     </div>
   </div>
