@@ -430,7 +430,6 @@ section { padding: 60px 24px; }
 .pain-sign .small-note { margin-top: 0; }
 /* ===== 2026-12-11 横並び・ボタン統一 ===== */
 .next-grid { grid-template-columns: minmax(0, 420px) !important; justify-content: center; }
-.next-card { text-align: left; }
 .swipe-hint { display: none; text-align: right; font-size: 12px; color: var(--mid); margin: 4px 0 6px; }
 .btn-cta, .btn-cta-final, .contact-link.btn-accent { display: table; margin-left: auto; margin-right: auto; }
 .contact-link.btn-accent { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(232,0,29,0.25); }
@@ -454,7 +453,11 @@ section { padding: 60px 24px; }
   .profile-card > .profile-hero, .profile-card > .profile-top, .profile-card > .profile-dl { grid-column: 1; }
   .profile-card > .story-box { grid-column: 2; grid-row: 1 / span 3; }
 }
-.next-tag { align-self: flex-start; }
+.next-card { text-align: center; align-items: center; }
+.next-tag { align-self: center; }
+.next-card ul { display: inline-flex; align-self: center; text-align: left; margin-left: auto; margin-right: auto; }
+.next-card li { text-align: left !important; }
+.next-card .next-note { text-align: center !important; }
 </style>
 </head>
 <body>
