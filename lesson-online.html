@@ -407,8 +407,19 @@ section { padding: 60px 24px; }
 .profile-dl dd.cert-list { text-align: left; word-break: keep-all; }
 .cert-row { display: grid; grid-template-columns: 4em 1fr; }
 .cert-row + .cert-row { margin-top: 4px; }
-.contact-text { font-size: 14px; }
+.contact-text { font-size: 14px; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
 .contact-link { display: inline-block; margin-top: 12px; padding: 10px 24px; border: 2px solid var(--teal); border-radius: 999px; color: var(--teal); font-weight: 700; text-decoration: none; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.reason-title { margin-top: 36px; }
+.reason-grid { display: grid; gap: 12px; max-width: 680px; margin: 16px auto 28px; }
+.reason-card { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.reason-card .cause-num { flex-shrink: 0; font-size: 20px; font-weight: 900; color: var(--red); line-height: 1.4; }
+.reason-card h4 { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 16px; font-weight: 700; color: var(--teal); line-height: 1.5; margin-bottom: 4px; word-break: keep-all; text-wrap: balance; }
+.reason-card p:not(.cause-num) { font-size: 14px; line-height: 1.75; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.final-message-section { background: var(--cream); }
+.final-message { max-width: 620px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 28px 22px 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+.final-avatar { display: block; width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: 28% 30%; margin: 0 auto 16px; border: 3px solid var(--soft-teal); }
+.final-text { font-size: 15px; line-height: 1.9; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.final-sign { margin-top: 14px; text-align: right; font-size: 13px; font-weight: 700; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
 </style>
 </head>
 <body>
@@ -568,6 +579,12 @@ section { padding: 60px 24px; }
         </dl>
       </div>
     </div>
+    <h3 class="sub-title reason-title">選ばれる<wbr>3つの<wbr>理由</h3>
+    <div class="reason-grid reveal">
+      <div class="reason-card"><p class="cause-num">01</p><div><h4>わが<wbr>子の<wbr>不登校を<wbr>経験した<wbr>ママ講師</h4><p>子育てに<wbr>kashiko®メソッドを<wbr>取り入れて<wbr>6年以上。<wbr>焦る<wbr>気持ちも、<wbr>待つことの<wbr>大切さも、<wbr>自分の<wbr>経験から<wbr>知っています。</p></div></div>
+      <div class="reason-card"><p class="cause-num">02</p><div><h4>すべて<wbr>マンツーマン、<wbr>おうちから<wbr>オンラインで</h4><p>まわりの<wbr>目を<wbr>気に<wbr>せず、<wbr>お子さんの<wbr>ペースで<wbr>参加できます。<wbr>きょうだい<wbr>一緒でも<wbr>大丈夫です。</p></div></div>
+      <div class="reason-card"><p class="cause-num">03</p><div><h4>正解の<wbr>ない<wbr>色あそびだから、<wbr>自分を<wbr>出せる</h4><p>上手・<wbr>下手が<wbr>ないので、<wbr>「見たまま・<wbr>感じたまま」を<wbr>安心して<wbr>言葉に<wbr>できます。<wbr>ママはとなりで、<wbr>待つ声かけを<wbr>その<wbr>場で<wbr>体験できます。</p></div></div>
+    </div>
     <p class="compare-lead">まずは<wbr>体験で、<br>“親子で<wbr>感じる”時間を。</p>
   </div>
 </section>
@@ -652,8 +669,8 @@ section { padding: 60px 24px; }
     </div>
     <div class="contact-box reveal">
       <p class="contact-title">ほかにも<wbr>気になることが<wbr>あれば、<wbr>お気軽に<wbr>どうぞ</p>
-      <p class="contact-text">体験レッスンの<wbr>申し込みフォームから、<wbr>ご質問だけでも<wbr>お送りいただけます。</p>
-      <a class="contact-link" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">フォームから<wbr>問い合わせる</a>
+      <p class="contact-text">お問い合わせは<wbr>公式LINEで<wbr>受け付けています。<wbr>下のボタンから<wbr>フォームを<wbr>開き、<wbr>いちばん上の<wbr>「公式LINE」ボタンから<wbr>メッセージください。</p>
+      <a class="contact-link" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">お問い合わせは<wbr>こちら</a>
     </div>
   </div>
 </section>
@@ -690,6 +707,17 @@ section { padding: 60px 24px; }
   </div>
 </section>
 
+<!-- 11-2. 最後のメッセージ（講師から） -->
+<section class="final-message-section">
+  <div class="section-inner">
+    <div class="final-message reveal">
+      <img class="final-avatar" src="images/lp/lemon-profile.jpg" alt="藤本れもん" loading="lazy">
+      <p class="final-text">学校に<wbr>行けない<wbr>日が<wbr>続くと、<wbr>ママは<wbr>「私の<wbr>育て方の<wbr>せいかな」と、<wbr>自分を<wbr>責めてしまいがちです。<wbr>でも、<wbr>お子さんには<wbr>ちゃんと、<wbr>その<wbr>子なりの<wbr>力が<wbr>あります。<wbr>まずは<wbr><span style="white-space:nowrap">60分</span>、<wbr>お子さんが<wbr>色を<wbr>選ぶ姿を、となりで<wbr>そっと<wbr>見守ってみませんか？　その<wbr>小さな<wbr>時間が、<wbr>親子の<wbr>毎日が<wbr>変わる<wbr>きっかけに<wbr>なるかもしれません。</p>
+      <p class="final-sign">kashiko®メソッド講師　藤本れもん</p>
+    </div>
+  </div>
+</section>
+
 <!-- 12. 申込みボタン -->
 <section class="cta-section" id="cta">
   <div class="section-inner">
@@ -714,7 +742,7 @@ reveals.forEach(el => observer.observe(el));
 
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
-  const SEL = ".cause-card p:not(.cause-num), .profile-dl dd, .method-title, .sub-title, .pain-message-text, .story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
+  const SEL = ".contact-text, .reason-card p:not(.cause-num), .final-text, .cause-card p:not(.cause-num), .profile-dl dd, .method-title, .sub-title, .pain-message-text, .story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
   const MIN = 3;
   // <br>で区切った段落ごとに、複数行になっている最後の行の文字数を調べ、いちばん短いものを返す
   function lastLine(el){
