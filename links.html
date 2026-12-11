@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kashiko®メソッド 藤本れもん｜教室・講座のご案内</title>
+<meta name="description" content="不登校のお子さん向けkashiko®教室の体験ワークと、kashiko®メソッドファシリテーター基礎講座のご案内です。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<meta property="og:title" content="kashiko®メソッド 藤本れもん｜教室・講座のご案内" />
+<meta property="og:description" content="不登校のお子さん向けkashiko®教室の体験ワークと、kashiko®メソッドファシリテーター基礎講座のご案内です。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://tricocolour.github.io/links.html" />
+<meta property="og:image" content="https://tricocolour.github.io/images/ogp.png" />
+<meta property="og:site_name" content="kashiko™︎メソッド 藤本れもん" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+:root {
+  --red: #E8001D;
+  --teal: #00B4BE;
+  --yellow: #FFD700;
+  --orange: #FF8C00;
+  --soft-red: #FFF0F0;
+  --soft-teal: #F0FAFA;
+  --cream: #FFFDF5;
+  --dark: #2D2D2D;
+  --mid: #666;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--dark);
+  background: linear-gradient(170deg, #fff 0%, #FFF4F4 35%, #FFFBEA 70%, #F2FBFB 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.bg span { position: absolute; border-radius: 50%; opacity: 0.12; }
+.bg span:nth-child(1) { width: 320px; height: 320px; background: var(--red); top: -120px; left: -120px; }
+.bg span:nth-child(2) { width: 260px; height: 260px; background: var(--teal); bottom: -90px; right: -90px; }
+.bg span:nth-child(3) { width: 140px; height: 140px; background: var(--yellow); top: 42%; left: -60px; }
+.bg span:nth-child(4) { width: 110px; height: 110px; background: var(--orange); top: 12%; right: -30px; }
+
+.wrap { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 40px 20px 48px; }
+
+.profile { text-align: center; margin-bottom: 28px; }
+.profile-logo { width: 88px; height: 88px; border-radius: 50%; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.08); padding: 8px; }
+.profile-name { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 20px; font-weight: 900; margin-top: 12px; letter-spacing: 0.04em; }
+.profile-role { font-size: 13px; color: var(--mid); margin-top: 2px; }
+.profile-lead { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 16px; font-weight: 700; margin-top: 20px; line-height: 1.7; }
+
+.choice {
+  display: block; text-decoration: none; color: inherit;
+  background: #fff; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+  border: 3px solid transparent;
+  transition: transform .2s, box-shadow .2s;
+}
+.choice + .choice { margin-top: 22px; }
+.choice:hover, .choice:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.12); }
+.choice.is-class { border-color: var(--orange); }
+.choice.is-course { border-color: var(--teal); }
+
+.choice-photo { position: relative; height: 140px; background-size: cover; background-position: center; }
+.choice-photo.course { background: linear-gradient(135deg, var(--teal) 0%, #6FD6DB 100%); display: flex; align-items: center; justify-content: center; }
+.choice-photo.course .dots { display: flex; gap: 10px; }
+.choice-photo.course .dots i { display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; opacity: .9; }
+.choice-photo.course .dots i:nth-child(1) { background: var(--red); }
+.choice-photo.course .dots i:nth-child(2) { background: var(--yellow); }
+.choice-photo.course .dots i:nth-child(3) { background: var(--orange); }
+.choice-photo.course .dots i:nth-child(4) { background: #fff; }
+.choice-photo.course .dots i:nth-child(5) { background: #3a83b3; }
+
+.who {
+  position: absolute; left: 14px; bottom: -14px;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 13px; font-weight: 700; color: #fff;
+  padding: 5px 14px; border-radius: 100px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+.is-class .who { background: var(--orange); }
+.is-course .who { background: var(--teal); }
+
+.choice-body { padding: 26px 20px 20px; }
+.choice-title {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 20px; font-weight: 900; line-height: 1.5; text-align: center;
+}
+.is-class .choice-title { color: #E67300; }
+.is-course .choice-title { color: #009AA3; }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.tags span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 100px; }
+.is-class .tags span { background: #FFF3E3; color: #D46A00; }
+.is-course .tags span { background: var(--soft-teal); color: #00838A; }
+.choice-text {
+  font-size: 14px; line-height: 1.8; color: var(--mid); margin-top: 14px;
+  text-align: justify; text-justify: inter-character;
+  word-break: normal; line-break: strict;
+}
+.choice-text strong { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; color: var(--dark); }
+.choice-btn {
+  display: block; margin-top: 16px; text-align: center; color: #fff;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-size: 16px; font-weight: 900; padding: 14px 12px; border-radius: 100px;
+}
+.is-class .choice-btn { background: var(--orange); box-shadow: 0 5px 16px rgba(255,140,0,0.3); }
+.is-course .choice-btn { background: var(--teal); box-shadow: 0 5px 16px rgba(0,180,190,0.3); }
+.choice-btn::after { content: " →"; }
+.choice-btn small { display: block; font-family: "Noto Sans JP", sans-serif; font-size: 11px; font-weight: 500; opacity: .9; margin-top: 1px; }
+.choice-btn:has(small)::after { content: none; }
+
+.footer { text-align: center; font-size: 11px; color: #999; margin-top: 36px; }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<main class="wrap">
+  <header class="profile">
+    <img class="profile-logo" src="images/logo.png" alt="kashikoロゴ">
+    <p class="profile-name">藤本れもん</p>
+    <p class="profile-role">kashiko®メソッド講師</p>
+    <p class="profile-lead">気になる方を<wbr>選んでくださいね</p>
+  </header>
+
+  <a class="choice is-class" href="lesson-online.html">
+    <div class="choice-photo" style="background-image:url('images/flower.jpg')">
+      <span class="who">お子さんのために</span>
+    </div>
+    <div class="choice-body">
+      <h2 class="choice-title">不登校のお子さん向け<br>kashiko®教室</h2>
+      <div class="tags"><span>完全オンライン</span><span>マンツーマン</span><span>限定3組</span></div>
+      <p class="choice-text">おうちにいながら、色あそびでお子さんの「生きる力」を育みます。まずは親子で楽しむ<strong>体験ワーク</strong>からどうぞ。</p>
+      <span class="choice-btn">体験ワークの詳細を見る<small>オンライン60分・¥1,100</small></span>
+    </div>
+  </a>
+
+  <a class="choice is-course" href="https://tricocolour.github.io/kashiko_facilitator.github.io/">
+    <div class="choice-photo course">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="who">ご自身が学びたい方へ</span>
+    </div>
+    <div class="choice-body">
+      <h2 class="choice-title">kashiko®メソッド<br>ファシリテーター基礎講座</h2>
+      <div class="tags"><span>子育て中の方</span><span>保育・教育・福祉の現場の方</span></div>
+      <p class="choice-text">子どもの力を引き出す<strong>「見たままを伝える言葉がけ」</strong>を学べます。受講後も、仲間と学び続けられるコミュニティがあります。</p>
+      <span class="choice-btn">講座の詳細を見る</span>
+    </div>
+  </a>
+
+  <p class="footer">© kashiko®メソッド 藤本れもん</p>
+</main>
+
+<script>
+/* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
+(function(){
+  const SEL = ".choice-text";
+  const MIN = 3;
+  function lastLine(el){
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const r = document.createRange();
+    const tops = [];
+    while (w.nextNode()) {
+      const node = w.currentNode;
+      for (let j = 0; j < node.data.length; j++) {
+        if (/\s/.test(node.data[j])) continue;
+        r.setStart(node, j); r.setEnd(node, j + 1);
+        const rect = r.getClientRects()[0];
+        if (rect) tops.push(rect.top);
+      }
+    }
+    if (!tops.length) return Infinity;
+    const last = tops[tops.length - 1];
+    if (Math.abs(tops[0] - last) < 4) return Infinity;
+    let n = 0;
+    for (let k = tops.length - 1; k >= 0 && Math.abs(tops[k] - last) < 4; k--) n++;
+    return n;
+  }
+  const steps = [["palt",0],["palt",-0.01],["palt",-0.02],["palt",-0.03],["palt",-0.04],["palt",-0.05],["palt",-0.06],["",0.02],["",0.04],["",0.06],["",0.08]];
+  function fix(el){
+    el.style.fontFeatureSettings = ""; el.style.letterSpacing = "";
+    if (lastLine(el) > MIN) return;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    for (const [f, ls] of steps) {
+      el.style.fontFeatureSettings = f ? '"' + f + '"' : "";
+      el.style.letterSpacing = (ls * fs) + "px";
+      if (lastLine(el) > MIN) return;
+    }
+    el.style.fontFeatureSettings = ""; el.style.letterSpacing = "";
+  }
+  function run(){ document.querySelectorAll(SEL).forEach(fix); }
+  let tm; window.addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(run, 150); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
+})();
+</script>
+</body>
+</html>
