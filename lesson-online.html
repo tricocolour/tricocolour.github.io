@@ -428,6 +428,33 @@ section { padding: 60px 24px; }
 .pain-message-text .nw { white-space: nowrap; }
 .pain-sign { display: flex; align-items: center; gap: 12px; text-align: left; }
 .pain-sign .small-note { margin-top: 0; }
+/* ===== 2026-12-11 横並び・ボタン統一 ===== */
+.next-grid { grid-template-columns: minmax(0, 420px) !important; justify-content: center; }
+.next-card { text-align: left; }
+.swipe-hint { display: none; text-align: right; font-size: 12px; color: var(--mid); margin: 4px 0 6px; }
+.btn-cta, .btn-cta-final, .contact-link.btn-accent { display: table; margin-left: auto; margin-right: auto; }
+.contact-link.btn-accent { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(232,0,29,0.25); }
+.cta-section { background: var(--soft-red); color: var(--dark, #333); }
+.cta-section .cta-title { color: var(--red); }
+.cta-section .cta-info { opacity: 1; }
+.btn-cta-final { animation: none; }
+@media (max-width: 899px) {
+  .swipe-hint { display: block; }
+  .scene-grid, .reason-grid, .voice-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 12px; margin-right: -20px; padding-right: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scene-grid::-webkit-scrollbar, .reason-grid::-webkit-scrollbar, .voice-grid::-webkit-scrollbar { display: none; }
+  .scene-grid > figure { flex: 0 0 62%; scroll-snap-align: start; margin: 0; }
+  .reason-grid > .reason-card, .voice-grid > .voice-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .reason-grid { margin-top: 8px; }
+}
+@media (min-width: 900px) {
+  .scene-grid { grid-template-columns: repeat(4, 1fr) !important; max-width: 1000px; margin: 0 auto; }
+  .pain-list { display: grid !important; grid-template-columns: 1fr 1fr; max-width: 900px; }
+  .reason-grid { grid-template-columns: repeat(3, 1fr); max-width: 1000px; }
+  .profile-card { display: grid !important; grid-template-columns: 300px 1fr; column-gap: 32px; max-width: 1000px; align-items: start; }
+  .profile-card > .profile-hero, .profile-card > .profile-top, .profile-card > .profile-dl { grid-column: 1; }
+  .profile-card > .story-box { grid-column: 2; grid-row: 1 / span 3; }
+}
+.next-tag { align-self: flex-start; }
 </style>
 </head>
 <body>
@@ -537,6 +564,7 @@ section { padding: 60px 24px; }
     </div>
     <div class="scene reveal">
       <h3 class="sub-title">📷 レッスンの<wbr>様子</h3>
+      <p class="swipe-hint">横に<wbr>スワイプして<wbr>ご覧ください →</p>
       <div class="scene-grid">
         <figure><img src="images/lp/work-hands.jpg" alt="色の仲間を考えながら貼っていく様子"><figcaption>色の仲間を考えて貼ります</figcaption></figure>
         <figure><img src="images/lp/work-together.jpg" alt="親子でワークに取り組む様子"><figcaption>親子でいっしょに</figcaption></figure>
@@ -588,6 +616,7 @@ section { padding: 60px 24px; }
       </div>
     </div>
     <h3 class="sub-title reason-title">選ばれる<wbr>3つの<wbr>理由</h3>
+    <p class="swipe-hint">横に<wbr>スワイプして<wbr>ご覧ください →</p>
     <div class="reason-grid reveal">
       <div class="reason-card"><p class="cause-num">01</p><div><h4>わが<wbr>子の<wbr>不登校を<wbr>経験した<wbr>ママ講師</h4><p>子育てに<wbr>kashiko®メソッドを<wbr>取り入れて<wbr>6年以上。<wbr>焦る<wbr>気持ちも、<wbr>待つことの<wbr>大切さも、<wbr>自分の<wbr>経験から<wbr>知っています。</p></div></div>
       <div class="reason-card"><p class="cause-num">02</p><div><h4>すべて<wbr>マンツーマン、<wbr>おうちから<wbr>オンラインで</h4><p>まわりの<wbr>目を<wbr>気に<wbr>せず、<wbr>お子さんの<wbr>ペースで<wbr>参加できます。<wbr>きょうだい<wbr>一緒でも<wbr>大丈夫です。</p></div></div>
@@ -602,6 +631,7 @@ section { padding: 60px 24px; }
   <div class="section-inner">
     <p class="section-label">Voice</p>
     <h2 class="section-title">レッスンに<wbr>参加した<wbr>親子の<wbr>声</h2>
+    <p class="swipe-hint">横に<wbr>スワイプして<wbr>ご覧ください →</p>
     <div class="voice-grid reveal">
       <div class="voice-card">
         <div class="voice-head"><div class="voice-icon">👦</div><p>年中の<wbr>男の子の<wbr>ママ</p></div>
@@ -678,7 +708,7 @@ section { padding: 60px 24px; }
     <div class="contact-box reveal">
       <p class="contact-title">ほかにも<wbr>気になることが<wbr>あれば、<wbr>お気軽に<wbr>どうぞ</p>
       <p class="contact-text">お問い合わせは<wbr>公式LINEで<wbr>受け付けています。<wbr>下のボタンから<wbr>フォームを<wbr>開き、<wbr>いちばん上の<wbr>「公式LINE」ボタンから<wbr>メッセージください。</p>
-      <a class="contact-link" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">お問い合わせは<wbr>こちら</a>
+      <a class="contact-link btn-accent" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">お問い合わせは<wbr>こちら</a>
     </div>
   </div>
 </section>
@@ -698,18 +728,6 @@ section { padding: 60px 24px; }
           <li>最大3組の<wbr>人数限定</li>
         </ul>
         <p class="next-note">月謝 ¥11,000<wbr>（2人目以降<wbr> ¥5,500）<br>入会・教材費<wbr>（初回のみ）<wbr>¥11,000</p>
-        <a class="next-link" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験で<wbr>相談する</a>
-      </div>
-      <div class="next-card">
-        <p class="next-tag is-teal">ママ自身が<wbr>学ぶ</p>
-        <h3>kashiko®<br>ファシリテーター<wbr>基礎講座</h3>
-        <ul>
-          <li>見たままを<wbr>伝える<wbr>言葉がけ講座</li>
-          <li>3時間×2日<wbr>（Zoom・対面）</li>
-          <li>教育・保育の<wbr>現場の<wbr>方も</li>
-          <li>受講後は<wbr>コミュニティで<wbr>継続</li>
-        </ul>
-        <a class="next-link" href="https://tricocolour.github.io/kashiko_facilitator.github.io/" target="_blank">詳しく<wbr>見る</a>
       </div>
     </div>
   </div>
@@ -731,7 +749,7 @@ section { padding: 60px 24px; }
   <div class="section-inner">
     <p class="cta-title">おうちで、<br>親子の<wbr>温かい<wbr>対話の<wbr>時間を<br>一緒に<wbr>体験してみませんか？</p>
     <p class="cta-info">¥1,100<wbr>（税込）・60分・オンライン<br>ご希望の<wbr>日時で<wbr>開催<wbr>（リクエスト制）</p>
-    <a class="btn-cta-white" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験レッスンに<wbr>申し込む</a>
+    <a class="btn-cta btn-cta-final" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験レッスンに<wbr>申し込む</a>
   </div>
 </section>
 
