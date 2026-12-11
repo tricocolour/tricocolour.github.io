@@ -317,8 +317,6 @@ section { padding: 60px 24px; }
 .fv-logo { width: 96px; }
 .fv-illust { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
 .fv-illust .ph-img { width: 100%; }
-.fv-illust-before { aspect-ratio: 16 / 7; }
-.fv-illust-after { aspect-ratio: 16 / 8; }
 .fv-illust-arrow { color: var(--teal); font-size: 18px; line-height: 1; }
 .fv-sub { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-weight: 700; color: var(--dark); }
 .fv-cta-info { margin-bottom: -6px; font-size: 13px; color: var(--mid); }
@@ -396,7 +394,9 @@ section { padding: 60px 24px; }
 .contact-title { text-wrap: balance; }
 .compare-badge { white-space: nowrap; width: max-content; }
 .next-card h3 { font-size: 14px; }
-.fv-illust-before, .fv-illust-after { aspect-ratio: 16 / 6; }
+.fv-illust img { display: block; height: auto; }
+.fv-illust-before { width: 110px; }
+.fv-illust-after { width: 250px; }
 .title-oneline { white-space: nowrap; font-size: min(5.4vw, 28px); }
 .message-section .sub-title { margin-top: 0; }
 .scene-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
@@ -415,9 +415,9 @@ section { padding: 60px 24px; }
       ひとりで<wbr>抱えていませんか？
     </h1>
     <div class="fv-illust">
-      <div class="ph-img fv-illust-before">イラスト<br>悩んでいる<wbr>ママ</div>
+      <img class="fv-illust-before" src="images/lp/illust-worried.png" alt="ひとりで悩むママのイラスト">
       <div class="fv-illust-arrow">▼</div>
-      <div class="ph-img fv-illust-after">イラスト<br>笑顔の<wbr>親子</div>
+      <img class="fv-illust-after" src="images/lp/illust-smile.png" alt="笑顔で話す親子のイラスト">
     </div>
     <p class="fv-sub">不登校の<wbr>お子さんと<wbr>親子で<wbr>楽しむ、<br>60分の<wbr>オンライン体験レッスン</p>
     <p class="fv-cta-info">¥1,100<wbr>（税込）<br>ご希望の<wbr>日時で<wbr>開催<wbr>（リクエスト制）</p>
