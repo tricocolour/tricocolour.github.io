@@ -243,14 +243,14 @@ h2, .section-title, .fv-lesson-badge, .big-text, .pain-message, .pyramid-quote, 
 /* 複数行の文章は両端揃え。1〜3文字だけ次の行に残る場合は下のスクリプトで文字間を調整 */
 .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p,
 .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note,
-.overview-table td:last-child {
+.overview-table td:last-child, .cause-card p:not(.cause-num), .profile-dl dd {
   text-align: justify; text-justify: inter-character;
   word-break: normal; line-break: strict; /* 両端揃えの文章は1文字単位で折り返し、すき間が空かないようにする */
 }
 /* 見出し・太字は丸ゴシック（Zen Maru Gothic）、本文はゴシック（Noto Sans JP） */
 h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .fv-cta-info, .btn-cta, .btn-cta-white, .section-label,
 .pain-message, .big-text, .pyramid-quote, .cta-title, .overview-table td:first-child,
-.compare-badge, .compare-lead, .next-tag, .next-link {
+.compare-badge, .compare-lead, .next-tag, .next-link, .method-title, .sub-title, .cause-num {
   font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
 }
 .pain-message .small-note { font-family: "Noto Sans JP", sans-serif; }
@@ -307,6 +307,96 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
   .overview-table td:first-child { width: 90px; font-size: 11px; padding: 14px 12px; }
   .overview-table td:last-child { padding: 14px 12px; font-size: 14px; }
 }
+
+/* ===== 2026-12 構成見直し（縦の長さを短く） ===== */
+section { padding: 60px 24px; }
+.section-title { margin-bottom: 28px; }
+.nw { white-space: nowrap; }
+.fv { min-height: auto; }
+.fv-inner { padding: 48px 20px 44px; gap: 18px; }
+.fv-logo { width: 96px; }
+.fv-illust { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
+.fv-illust .ph-img { width: 100%; }
+.fv-illust-before { aspect-ratio: 16 / 7; }
+.fv-illust-after { aspect-ratio: 16 / 8; }
+.fv-illust-arrow { color: var(--teal); font-size: 18px; line-height: 1; }
+.fv-sub { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-weight: 700; color: var(--dark); }
+.fv-cta-info { margin-bottom: -6px; font-size: 13px; color: var(--mid); }
+.pain-list { margin-bottom: 24px; gap: 10px; }
+.pain-list li { padding: 12px 16px; font-size: 15px; }
+.pain-message { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 20px; font-size: 15px; }
+.pain-avatar { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; font-size: 11px; border-color: rgba(255,255,255,0.7); color: #fff; background: rgba(255,255,255,0.15); }
+.pain-message-text { line-height: 1.6; }
+.pain-message .small-note { margin-top: 4px; }
+.cause-section { background: var(--cream); }
+.cause-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.cause-card { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.cause-card p { font-size: 15px; line-height: 1.6; }
+.cause-card .cause-num { flex-shrink: 0; font-size: 20px; font-weight: 900; color: var(--red); }
+.answer-box { padding: 28px 22px; }
+.answer-box .big-text { font-size: clamp(18px, 4vw, 26px); margin-bottom: 14px; }
+.method-block { margin-top: 36px; }
+.method-title { font-size: clamp(17px, 3.6vw, 22px); font-weight: 900; text-align: center; line-height: 1.6; margin-bottom: 14px; text-wrap: balance; }
+.method-intro { margin-bottom: 20px; }
+.approach-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.approach-card img { max-width: 100%; border-radius: 10px; }
+.sub-title { font-size: 18px; font-weight: 900; text-align: center; margin: 36px 0 16px; line-height: 1.5; text-wrap: balance; }
+.lesson-box { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 24px 20px; margin-bottom: 0; }
+.lesson-box .lesson-photo { margin: 0; max-width: 100%; }
+.lesson-box .lesson-point { margin-top: 14px; padding: 14px 16px; }
+@media (min-width: 700px) { .lesson-box { grid-template-columns: 1fr 1.2fr; align-items: center; padding: 32px; } }
+.steps-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.step-card img { border-radius: 10px; }
+@media (min-width: 900px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+.scene { margin-top: 0; }
+.scene-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pyramid-wrap { display: grid; gap: 16px; align-items: center; }
+.pyramid-wrap .pyramid-desc { margin: 0; }
+@media (min-width: 700px) { .pyramid-wrap { grid-template-columns: 1.3fr 1fr; } }
+.pyramid-quote { margin-top: 20px; font-size: 16px; padding: 18px 20px; }
+.compare-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.compare-card { padding: 22px 12px 16px; }
+.compare-card h3 { font-size: 16px; margin-bottom: 8px; }
+.compare-card dd { font-size: 13px; }
+.compare-card dt { margin-top: 8px; }
+.compare-badge { font-size: 11px; padding: 2px 10px; }
+.compare-lead { margin-top: 22px; }
+.voice-grid { gap: 12px; }
+.voice-card { padding: 20px 18px; }
+.profile-card { display: block; padding: 26px 20px; }
+.profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.profile-photo { width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0; }
+.profile-name { font-size: 24px; font-weight: 900; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.profile-card .story-box { max-width: none; }
+.profile-card .story-box h3 { margin-top: 18px; }
+.profile-message { margin-top: 18px; font-weight: 700; color: var(--red); text-align: center !important; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; word-break: keep-all !important; text-wrap: balance; }
+.profile-dl dt { font-size: 13px; font-weight: 700; color: var(--teal); margin-top: 14px; }
+.profile-dl dd { font-size: 14px; line-height: 1.8; }
+.price-section { background: var(--soft-teal); }
+.table-note { font-size: 13px; color: var(--mid); }
+.faq-list { gap: 8px; }
+.faq-item summary { padding: 14px 40px 14px 44px; font-size: 14px; }
+.message-section { background: #fff; }
+.message-section .safety-card { padding: 26px 22px; }
+.message-section .safety-card .icon { font-size: 36px; margin-bottom: 8px; }
+.next-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.next-card { padding: 18px 12px; display: flex; flex-direction: column; }
+.next-card h3 { font-size: 15px; margin-bottom: 10px; }
+.next-card li { font-size: 13px; }
+.next-card ul { flex: 1; }
+.next-tag { font-size: 11px; padding: 3px 10px; }
+.next-note { font-size: 12px; margin: 0 0 12px; }
+.next-link { display: block; text-align: center; padding: 11px 8px; font-size: 13px; margin-top: auto; }
+.cta-section .cta-info { display: block; background: none; padding: 0; margin: 4px 0 20px; font-size: 14px; }
+@media (max-width: 600px) {
+  section { padding: 48px 18px; }
+  .lesson-box { padding: 20px 16px; }
+}
+.compare-card dd, .next-card li, .next-note { text-align: left !important; word-break: keep-all !important; }
+.contact-title { text-wrap: balance; }
+.compare-badge { white-space: nowrap; width: max-content; }
+.next-card h3 { font-size: 14px; }
+.fv-illust-before, .fv-illust-after { aspect-ratio: 16 / 6; }
 </style>
 </head>
 <body>
@@ -317,66 +407,55 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <img class="fv-logo" src="images/logo.png" alt="kashikoロゴ">
     <h1 class="fv-catch">
       学校に<wbr>行けない<wbr>日々。<br>
-      <span style="white-space:nowrap;"><span class="accent-red">「このままでいいのかな」</span>と、</span><br>
+      <span class="accent-red">「このままでいいのかな」</span>と、<br>
       ひとりで<wbr>抱えていませんか？
     </h1>
-    <p class="fv-sub">
-      おうちで<wbr>育む、<span style="color:var(--teal);font-weight:700;">「生きる力」</span>。<br>
-      繊細な<wbr>お子さんの<wbr>感性を、<br>色で<wbr>そっと<wbr>引き出す。<br>
-      不登校の<wbr>お子さんと<wbr>親子で<wbr>楽しむ、<br>60分の<wbr>オンライン体験レッスンです。
-    </p>
-    <div class="fv-photo">
-      <img src="images/flower.jpg" alt="カラフルフラワーワークの様子">
+    <div class="fv-illust">
+      <div class="ph-img fv-illust-before">イラスト<br>悩んでいる<wbr>ママ</div>
+      <div class="fv-illust-arrow">▼</div>
+      <div class="ph-img fv-illust-after">イラスト<br>笑顔の<wbr>親子</div>
     </div>
-    <p class="fv-lesson-badge">体験ワーク「カラフルフラワー」<br><span>色の<wbr>仲間で<wbr>つくる、<wbr>カラフルな<wbr>お花の<wbr>ワークです</span></p>
-    <p class="fv-cta-info">オンライン・60分｜¥1,100<wbr>（税込）<br>ご希望の<wbr>日時で<wbr>開催します<wbr>（リクエスト制）</p>
+    <p class="fv-sub">不登校の<wbr>お子さんと<wbr>親子で<wbr>楽しむ、<br>60分の<wbr>オンライン体験レッスン</p>
+    <p class="fv-cta-info">¥1,100<wbr>（税込）<br>ご希望の<wbr>日時で<wbr>開催<wbr>（リクエスト制）</p>
     <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験レッスンに<wbr>申し込む</a>
   </div>
 </section>
 
+<!-- 1. 共感 -->
 <section class="pain-section">
   <div class="section-inner">
     <p class="section-label">For Mamas</p>
     <h2 class="section-title">こんな<wbr>こと、<br>心の<wbr>どこかで<wbr>感じていませんか？</h2>
-    <p class="pain-intro">
-      わが<wbr>子が<wbr>学校に<wbr>行けない<wbr>毎日の<wbr>なかで、<wbr>ふと、<wbr>こんな<wbr>気持ちに<wbr>なる<wbr>ことは<wbr>ありませんか？
-    </p>
     <ul class="pain-list reveal">
       <li><span>このまま<wbr>社会から<wbr>孤立してしまわないか<wbr>不安で<wbr>たまらない</span></li>
-      <li><span>自信を<wbr>なくしている<wbr>我が<wbr>子を、<wbr>どう<wbr>サポートすればいいかわからない</span></li>
+      <li><span>自信を<wbr>なくしている<wbr>我が子を、<wbr>どう<wbr>サポートすればいいかわからない</span></li>
       <li><span>「無理に学校へ」とは<wbr>思いたくないけど、<wbr>何もしないのも<wbr>怖い</span></li>
       <li><span>子どもの前では<wbr>笑顔で<wbr>いるけど、<wbr>正直しんどい</span></li>
     </ul>
     <div class="pain-message reveal">
-      私も<wbr>長男が<wbr>一時期不登校に<wbr>なったので、<br>
-      その<wbr>焦る<wbr>気持ちが<wbr>痛い<wbr>ほど<wbr>わかります。
-      <p class="small-note">kashiko®メソッド講師 藤本れもん</p>
+      <div class="ph-img pain-avatar">れもん<br>写真</div>
+      <div>
+        <p class="pain-message-text">私も<wbr>長男が<wbr>一時期不登校に。<br>その<wbr>焦る<wbr>気持ち、<wbr>痛い<wbr>ほど<wbr>わかります。</p>
+        <p class="small-note">kashiko®メソッド講師 藤本れもん</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== れもんさんの体験談（※内容は後で差し替え） ===== -->
-<section class="story-section">
+<!-- 2. 悩みが生じる原因 -->
+<section class="cause-section">
   <div class="section-inner">
-    <p class="section-label">My Story</p>
-    <h2 class="section-title">わが子の不登校をきっかけに、<br>親子の毎日が変わりました</h2>
-    <div class="story-box reveal">
-      <div class="story-photo ph-img">写真<br>（れもんさん、または親子の後ろ姿など）</div>
-      <h3>あのころの私</h3>
-      <p>長男が学校に行けなくなったのは、小学1年生の<span style="white-space:nowrap;">6月</span>ごろ。そこから2年生の1年間は、まるごと学校に行かない日々が続きました。3年生で学校に戻り、いまは4年生です。</p>
-      <p>学校に行けなかったころは、「このままで、本当に大丈夫なのかな」という心配が、いつも心のどこかにありました。</p>
-      <h3>kashiko®メソッドを取り入れて</h3>
-      <p>kashiko®メソッドを取り入れたのは6年前、長男がまだ幼稚園のころです。それからずっと、色を使ったコミュニケーションを続けてきました。</p>
-      <p>変化を感じたのは、ワークを意識して取り入れるようになってから。ワークでは作品で自分を表現し、「発表」の時間に、自分の思いを自分の言葉で伝えます。そのくり返しの中で、長男が内側に持っているものが、前よりもずっと見えるようになりました。</p>
-      <p>長男自身も「自分の気持ちを伝えていいんだ」「安心して言っていいんだ」と、それまで以上に感じてくれたのだと思います。</p>
-      <h3>いま</h3>
-      <p>いまは学校に通っています。学校ではまだ声に出して話すことはありませんが、自分なりの伝え方で意思を示したり、受け答えをしたりしています。</p>
-      <p>長男は、それを恥ずかしがっていません。「これが自分なんだ」と受け入れて過ごしていて、周りもそんな長男を受け入れてくれています。そんな長男が、私は誇らしいです。</p>
-      <p>長男が自分で自分を受け入れているように、私も長男をそのまま受け入れて、見守っていきたい。いまは、そう思えるようになりました。</p>
+    <p class="section-label">Why</p>
+    <h2 class="section-title">親子で<wbr>がんばっているのに、<br>苦しくなってしまうのは<wbr>なぜ？</h2>
+    <div class="cause-grid reveal">
+      <div class="cause-card"><p class="cause-num">01</p><p>お子さんが、<wbr>自分の<wbr>気持ちを<wbr>安心して<wbr>出せる<wbr>場所が<wbr>少ない</p></div>
+      <div class="cause-card"><p class="cause-num">02</p><p>「どうすればいいの？」と、<wbr>親が<wbr>正解を<wbr>探して<wbr>焦ってしまう</p></div>
+      <div class="cause-card"><p class="cause-num">03</p><p>できない<wbr>ことに<wbr>目が<wbr>向き、<wbr>お子さんの<wbr>「いいところ」が<wbr>見えにくくなる</p></div>
     </div>
   </div>
 </section>
 
+<!-- 3. 解決策の提示 -->
 <section class="answer-section">
   <div class="section-inner">
     <p class="section-label">Solution</p>
@@ -391,267 +470,223 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
       </div>
       <p>どんな<wbr>自分でも<wbr>大丈夫と<wbr>思える<wbr>安心感が<wbr>土台に<wbr>なる<wbr>とき、<wbr>子どもはちゃんと<wbr>自分の<wbr>力で<wbr>育っていきます。</p>
     </div>
-  </div>
-</section>
-
-<section class="method-section">
-  <div class="section-inner">
-    <p class="section-label">kashiko® Method</p>
-    <h2 class="section-title">kashiko®メソッドとは、<br>脳科学や<wbr>心理学、<wbr>発達の<wbr>視点を<wbr>取り入れて<wbr>構築された<wbr>教育メソッドです</h2>
-    <p class="method-intro">
-      年齢や<wbr>発達の<wbr>特性に<wbr>関係なく、<wbr>すべての<wbr>人が<wbr>知性と<wbr>個性を<wbr>伸ばし、<wbr>自分らしく<wbr>成長できるよう<wbr>設計された<wbr>「3つのアプローチ」で、<wbr>脳と<wbr>心に<wbr>そっと<wbr>働きかけます。
-    </p>
-    <div class="approach-grid reveal">
-      <div class="approach-card"><img src="images/Approach1.png" alt="Approach1 色彩法"></div>
-      <div class="approach-card"><img src="images/Approach2.png" alt="Approach2 言葉がけ法"></div>
-      <div class="approach-card"><img src="images/Approach3.png" alt="Approach3 学習法"></div>
+    <div class="method-block reveal">
+      <h3 class="method-title">kashiko®メソッドとは、<br>脳科学や<wbr>心理学、<wbr>発達の<wbr>視点を<wbr>取り入れて<wbr>構築された<wbr>教育メソッドです</h3>
+      <p class="method-intro">年齢や<wbr>発達の<wbr>特性に<wbr>関係なく、<wbr>すべての<wbr>人が<wbr>知性と<wbr>個性を<wbr>伸ばし、<wbr>自分らしく<wbr>成長できるよう<wbr>設計された<wbr>「3つのアプローチ」で、<wbr>脳と<wbr>心に<wbr>そっと<wbr>働きかけます。</p>
+      <div class="approach-grid">
+        <div class="approach-card"><img src="images/Approach1.png" alt="Approach1 色彩法"></div>
+        <div class="approach-card"><img src="images/Approach2.png" alt="Approach2 言葉がけ法"></div>
+        <div class="approach-card"><img src="images/Approach3.png" alt="Approach3 学習法"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="steps-section">
-  <div class="section-inner">
-    <p class="section-label">Lesson Flow</p>
-    <h2 class="section-title">脳と<wbr>心に<wbr>負担を<wbr>かけない<br>4つの<wbr>ステップで<wbr>進みます</h2>
-    <div class="steps-grid">
-      <div class="step-card reveal"><img src="images/step1.png" alt="Step1 ハミング呼吸"></div>
-      <div class="step-card reveal"><img src="images/step2.png" alt="Step2 インプット"></div>
-      <div class="step-card reveal"><img src="images/step3.png" alt="Step3 アウトプット"></div>
-      <div class="step-card reveal"><img src="images/step4.png" alt="Step4 ふりかえり"></div>
-    </div>
-  </div>
-</section>
-
-<section class="pyramid-section">
-  <div class="section-inner">
-    <p class="section-label">7 Powers</p>
-    <h2 class="section-title">感性を<wbr>育む<wbr>ことで、<wbr>子ども<wbr>たちが<wbr>本来持つ<br>「7つの力」を<wbr>引き出します</h2>
-    <p class="pyramid-desc">
-      kashiko®メソッドでは、<wbr>まず<wbr>「感性」という<wbr>土台を<wbr>丁寧に<wbr>耕します。<wbr>そこから<wbr>創造力・知性・プレゼン力・主体性・<wbr>多様性・協働性が、<wbr>のびのびと<wbr>育まれる<wbr>土台を<wbr>作ります。
-    </p>
-    <img class="pyramid-img reveal" src="images/pyramid.png" alt="7つの力ピラミッド図">
-    <div class="pyramid-quote reveal">
-      これらは<wbr>お子さんが<wbr>将来、<br>
-      誰かの<wbr>引いた<wbr>レールの<wbr>上ではなく<br>
-      <span class="accent">「自分で<wbr>自分の<wbr>人生の<wbr>レールを<br>敷いていける<wbr>力」</span>に<wbr>なります。
-    </div>
-  </div>
-</section>
-
+<!-- 4. 講座内容の深掘り -->
 <section class="lesson-section">
   <div class="section-inner">
     <p class="section-label">Trial Lesson</p>
-    <h2 class="section-title">🌸 体験レッスン：<br>色の<wbr>仲間で<wbr>つくる<wbr>カラフルフラワー</h2>
+    <h2 class="section-title">🌸 体験レッスン<br>色の<wbr>仲間で<wbr>つくる<wbr>カラフルフラワー</h2>
     <div class="lesson-box reveal">
-      <h3>🎨 どんな<wbr>ワーク？</h3>
       <img class="lesson-photo" src="images/flower.jpg" alt="カラフルフラワーの作品例">
-      <p>似た<wbr>色や<wbr>柄を<wbr>じっくり観察して、<wbr>「これはどの色の仲間かな？」と<wbr>考えながら<wbr>色を<wbr>分けて<wbr>貼っていく、<wbr>カラフルな<wbr>お花づくりの<wbr>ワークです。</p>
-      <div class="lesson-point">
-        <p>
-          <strong>正解は<wbr>ありません。</strong><br>
-          大切なのは<wbr>完成した<wbr>作品ではなく、<wbr>お子さんが<wbr>「どうしてここに貼ったのか」という<wbr>理由や、<wbr>自分で<wbr>考えて<wbr>決めた<wbr>プロセスです。<br><br>
-          親が<wbr>評価を<wbr>手放し、<wbr>「そう見えたんだね」と<wbr>受け止める<wbr>ことで、<wbr>お子さんは<wbr>「自分で決めていいんだ」という<wbr>主体性を<wbr>確かな<wbr>ものに<wbr>していきます。
-        </p>
+      <div>
+        <h3>🎨 どんな<wbr>ワーク？</h3>
+        <p>似た<wbr>色や<wbr>柄を<wbr>観察して<wbr>「どの色の仲間かな？」と<wbr>考えながら<wbr>貼っていく、<wbr>お花づくりの<wbr>ワークです。</p>
+        <div class="lesson-point">
+          <p><strong>正解は<wbr>ありません。</strong>大切なのは、<wbr>お子さんが<wbr>自分で<wbr>考えて<wbr>決めた<wbr>こと。<wbr>「そう見えたんだね」と<wbr>受け止める<wbr>ことで、<wbr>「自分で決めていいんだ」という<wbr>気持ちが<wbr>育ちます。</p>
+        </div>
       </div>
     </div>
-    <div class="reveal">
-      <h3 style="font-size:18px;font-weight:900;margin-bottom:16px;text-align:center;">📋 開催概要</h3>
-      <table class="overview-table">
-        <tr><td>日時</td><td>リクエスト制<br>平日の<wbr>午前中・60分<br><span style="font-size:13px;color:var(--mid);">お申し込みフォームに、<wbr>ご希望の<wbr>日時を<wbr>お書きください</span></td></tr>
-        <tr><td>受講方法</td><td>オンライン<wbr>（Google Meet）</td></tr>
-        <tr><td>対象</td><td>不登校・ホームスクーリングを<wbr>選択している<wbr>お子さんと<wbr>保護者</td></tr>
-        <tr><td>料金</td><td><strong>¥1,100<wbr>（税込）</strong></td></tr>
-      </table>
+    <h3 class="sub-title">脳と<wbr>心に<wbr>負担を<wbr>かけない<wbr>4つの<wbr>ステップ</h3>
+    <div class="steps-grid reveal">
+      <div class="step-card"><img src="images/step1.png" alt="Step1 ハミング呼吸"></div>
+      <div class="step-card"><img src="images/step2.png" alt="Step2 インプット"></div>
+      <div class="step-card"><img src="images/step3.png" alt="Step3 アウトプット"></div>
+      <div class="step-card"><img src="images/step4.png" alt="Step4 ふりかえり"></div>
     </div>
     <div class="scene reveal">
-      <h3 class="scene-title">📷 レッスンの様子</h3>
+      <h3 class="sub-title">📷 レッスンの<wbr>様子</h3>
       <div class="scene-grid">
-        <figure><div class="ph-img">ワーク中の写真</div><figcaption><span class="ph">ここに写真の説明が入ります</span></figcaption></figure>
-        <figure><div class="ph-img">オンラインレッスンの画面</div><figcaption><span class="ph">ここに写真の説明が入ります</span></figcaption></figure>
+        <figure><div class="ph-img">ワーク中の<wbr>写真</div><figcaption><span class="ph">写真の<wbr>説明</span></figcaption></figure>
+        <figure><div class="ph-img">オンライン画面</div><figcaption><span class="ph">写真の<wbr>説明</span></figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 受講者の声（教室レポートの保護者の感想より） ===== -->
-<section class="voice-section">
+<!-- 5. 受講後に得られる未来 -->
+<section class="pyramid-section">
   <div class="section-inner">
-    <p class="section-label">Voice</p>
-    <h2 class="section-title">レッスンに参加した<wbr>親子の声</h2>
-    <div class="voice-grid reveal">
-      <div class="voice-card">
-        <div class="voice-head"><div class="voice-icon">👦</div><p>年中の男の子のママ</p></div>
-        <p class="voice-before">「“待てる”<wbr>わが子の<wbr>姿に、<wbr>びっくりしました」</p>
-        <p>家では待つことができずに先にやってしまい、うまくいかなくて泣いて怒ることもよくあります。でもレッスンでは、折り紙を渡されても、ちゃんと待つことができていました。ふだんとちがう姿が見られて、本当にびっくりしました。</p>
-      </div>
-      <div class="voice-card">
-        <div class="voice-head"><div class="voice-icon">👧</div><p>小学1年生の女の子のママ</p></div>
-        <p class="voice-before">「気づいたことを、<wbr>自分の<wbr>言葉で<wbr>教えてくれるように」</p>
-        <p>お風呂に入っているときも、ずっと色の名前をつぶやいていたり、お買い物中に服の柄や色を見つけては、うれしそうに教えてくれたり。まわりのものをよく見て、気づいたことを自分の言葉で話してくれることが増えました。毎日の会話が、前よりも楽しくなっています。</p>
-      </div>
+    <p class="section-label">Future</p>
+    <h2 class="section-title">感性を<wbr>育む<wbr>ことで、<br>お子さんが<wbr>本来持つ<wbr>「7つの力」が<wbr>育ちます</h2>
+    <div class="pyramid-wrap reveal">
+      <img class="pyramid-img" src="images/pyramid.png" alt="7つの力ピラミッド図">
+      <p class="pyramid-desc">まず<wbr>「感性」という<wbr>土台を<wbr>丁寧に<wbr>耕す<wbr>ことで、<wbr>創造力・知性・プレゼン力・主体性・<wbr>多様性・協働性が、<wbr>のびのびと<wbr>育まれます。</p>
+    </div>
+    <div class="pyramid-quote reveal">
+      誰かの<wbr>引いた<wbr>レールの<wbr>上ではなく<br>
+      <span class="accent">「自分で<wbr>自分の<wbr>人生の<wbr>レールを<br>敷いていける<wbr>力」</span>に。
     </div>
   </div>
 </section>
 
+<!-- 6. 違い・選ばれる理由 -->
 <section class="compare-section">
   <div class="section-inner">
     <p class="section-label">Compare</p>
-    <h2 class="section-title">無料の<wbr>発信・体験レッスン・教室<br>それぞれの<wbr>違い</h2>
-    <p class="compare-intro">
-      「まずは様子を見たい」も、<wbr>「一度やってみたい」も、<wbr>どちらも<wbr>大切な<wbr>一歩。<wbr>いまの<wbr>気持ちに<wbr>合う<wbr>ところから、<wbr>気軽にのぞいてみてくださいね。
-    </p>
+    <h2 class="section-title">体験レッスンと<wbr>教室の<wbr>ちがい</h2>
     <div class="compare-grid reveal">
-      <div class="compare-card">
-        <h3>無料<span>Instagramの<wbr>発信</span></h3>
-        <dl>
-          <dt>内容</dt><dd>声かけの<wbr>ヒントや、<wbr>おうちで<wbr>できる<wbr>色あそびの<wbr>アイデア</dd>
-          <dt>かかわり方</dt><dd>読むだけ・<wbr>見るだけ</dd>
-          <dt>形式</dt><dd>いつでも・<wbr>どこでも</dd>
-          <dt>こんな<wbr>方に</dt><dd>まずは<wbr>情報を<wbr>集めたい<wbr>方</dd>
-        </dl>
-      </div>
       <div class="compare-card is-trial">
-        <p class="compare-badge">おすすめの<wbr>一歩</p>
+        <p class="compare-badge">おすすめの一歩</p>
         <h3>体験レッスン<span>¥1,100<wbr>（税込）</span></h3>
         <dl>
-          <dt>内容</dt><dd>カラフルフラワーの<wbr>ワークを、<wbr>親子で<wbr>いっしょに<wbr>体験</dd>
+          <dt>内容</dt><dd>カラフルフラワーの<wbr>ワークを<wbr>親子で<wbr>体験</dd>
           <dt>かかわり方</dt><dd>講師が<wbr>その場で、<wbr>お子さんの<wbr>「見えたまま」を<wbr>受け止めます</dd>
-          <dt>形式</dt><dd>オンライン<wbr>（Google Meet）<wbr>60分・1回</dd>
-          <dt>こんな<wbr>方に</dt><dd>実際の<wbr>親子の<wbr>時間を、<wbr>一度<wbr>感じてみたい<wbr>方</dd>
+          <dt>形式</dt><dd>オンライン 60分・1回</dd>
         </dl>
       </div>
       <div class="compare-card">
         <h3>教室<span>月謝制</span></h3>
         <dl>
-          <dt>内容</dt><dd>kashiko®メソッドで、<wbr>感性と<wbr>「生きる力」を<wbr>継続して<wbr>育てる</dd>
-          <dt>かかわり方</dt><dd>完全マンツーマン<wbr>（兄弟の<wbr>同席OK）。<wbr><span style="white-space:nowrap;">最大3組</span>の<wbr>人数限定</dd>
-          <dt>形式</dt><dd>平日午前・<wbr>オンライン<wbr>（Google Meet）</dd>
-          <dt>こんな<wbr>方に</dt><dd>体験を<wbr>して<wbr>「続けたい」と<wbr>感じた<wbr>方</dd>
+          <dt>内容</dt><dd>感性と<wbr>「生きる力」を<wbr>継続して<wbr>育てる</dd>
+          <dt>かかわり方</dt><dd>完全マンツーマン<wbr>（兄弟同席OK）・最大3組</dd>
+          <dt>形式</dt><dd>オンライン・平日午前</dd>
         </dl>
       </div>
     </div>
-    <p class="compare-lead">インスタでは<wbr>“知る”まで。<br>体験では<wbr>“親子で感じる”ところまで。</p>
-    <p class="compare-note">
-      発信を<wbr>見るだけでは<wbr>伝わりにくい<wbr>「お子さんが<wbr>自分で<wbr>決めて、<wbr>それを<wbr>受け止めて<wbr>もらえる<wbr>時間」を、<wbr>体験レッスンでは<wbr>実際に<wbr>親子で<wbr>味わっていただけます。
-    </p>
+    <p class="compare-lead">まずは<wbr>体験で、<br>“親子で<wbr>感じる”時間を。</p>
   </div>
 </section>
 
-<!-- ===== 講師紹介（※内容は後で差し替え） ===== -->
+<!-- 7. お客様の声 -->
+<section class="voice-section">
+  <div class="section-inner">
+    <p class="section-label">Voice</p>
+    <h2 class="section-title">レッスンに<wbr>参加した<wbr>親子の<wbr>声</h2>
+    <div class="voice-grid reveal">
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👦</div><p>年中の<wbr>男の子の<wbr>ママ</p></div>
+        <p class="voice-before">「“待てる”<wbr>わが子の<wbr>姿に、<wbr>びっくりしました」</p>
+        <p>家では<wbr>待つことができずに<wbr>先に<wbr>やってしまい、<wbr>うまく<wbr>いかなくて<wbr>泣いて<wbr>怒る<wbr>ことも<wbr>よく<wbr>あります。<wbr>でも<wbr>レッスンでは、<wbr>折り紙を<wbr>渡されても、<wbr>ちゃんと<wbr>待つことができていました。<wbr>ふだん<wbr>と<wbr>ちがう姿が<wbr>見られて、<wbr>本当に<wbr>びっくりしました。</p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👧</div><p>小学1年生の<wbr>女の子の<wbr>ママ</p></div>
+        <p class="voice-before">「気づいた<wbr>ことを、<wbr>自分の<wbr>言葉で<wbr>教えてくれるように」</p>
+        <p>お風呂に<wbr>入っている<wbr>ときも、<wbr>ずっと<wbr>色の<wbr>名前を<wbr>つぶや<wbr>いていたり、<wbr>お買い物中に<wbr>服の<wbr>柄や<wbr>色を<wbr>見つけては、<wbr>うれしそうに<wbr>教えてくれたり。<wbr>まわりの<wbr>ものを<wbr>よく<wbr>見て、<wbr>気づいた<wbr>ことを<wbr>自分の<wbr>言葉で<wbr>話してくれる<wbr>ことが<wbr>増えました。<wbr>毎日の<wbr>会話が、<wbr>前よりも<wbr>楽しくなっています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 講師紹介（体験談を含む） -->
 <section class="profile-section">
   <div class="section-inner">
     <p class="section-label">Profile</p>
-    <h2 class="section-title">講師紹介</h2>
+    <h2 class="section-title">わが子の<wbr>不登校を<wbr>きっかけに、<br>親子の<wbr>毎日が<wbr>変わりました</h2>
     <div class="profile-card reveal">
-      <div class="profile-photo ph-img">お顔の<br>写真</div>
-      <div class="profile-body">
-        <p class="profile-role">kashiko®メソッド講師</p>
-        <h3>藤本れもん</h3>
-        <dl>
-          <dt>経歴</dt><dd><span class="ph">ここに、これまでのお仕事や活動が入ります。</span></dd>
-          <dt>資格</dt><dd><span class="ph">ここに、kashiko®の講師資格やその他の資格が入ります。</span></dd>
-          <dt>この仕事を始めた理由</dt><dd><span class="ph">ここに、講師になった理由や想いが入ります。</span></dd>
-        </dl>
+      <div class="profile-top">
+        <div class="profile-photo ph-img">お顔の<br>写真</div>
+        <div>
+          <p class="profile-role">kashiko®メソッド講師</p>
+          <p class="profile-name">藤本れもん</p>
+        </div>
       </div>
+      <div class="story-box">
+        <h3>あのころの<wbr>私</h3>
+        <p>長男が<wbr>学校に<wbr>行けなくなったのは、<wbr>小学1年生の<span class="nw">6月</span>ごろ。<wbr>そこから<wbr>2年生の<wbr>1年間は、<wbr>まる<wbr>ごと<wbr>学校に<wbr>行かない<wbr>日々が<wbr>続きました。<wbr>「このままで、<wbr>本当に<wbr>大丈夫なのかな」という<wbr>心配が、<wbr>いつも<wbr>心の<wbr>どこかに<wbr>ありました。</p>
+        <h3>kashiko®メソッドを<wbr>取り入れて</h3>
+        <p>メソッドを<wbr>取り入れたのは<wbr>6年前、<wbr>長男が<wbr>まだ<wbr>幼稚園の<wbr>ころ。<wbr>変化を<wbr>感じたのは、<wbr>ワークを<wbr>意識して<wbr>取り入れるようになってからです。<wbr>作品で<wbr>自分を<wbr>表現し、<wbr>「発表」の<wbr>時間に<wbr>自分の<wbr>言葉で<wbr>伝える。<wbr>そのくり返しの<wbr>中で、<wbr>長男が<wbr>内側に<wbr>持っている<wbr>ものが、<wbr>ずっと<wbr>見えるようになりました。<wbr>長男自身も<wbr>「自分の<wbr>気持ちを<wbr>伝えていいんだ」と、<wbr>それまで<wbr>以上に<wbr>感じてくれたのだと<wbr>思います。</p>
+        <h3>いま</h3>
+        <p>3年生で<wbr>学校に<wbr>戻り、<wbr>いまは<wbr>4年生。<wbr>学校では<wbr>まだ<wbr>声に<wbr>出して<wbr>話す<wbr>ことは<wbr>ありませんが、<wbr>自分なりの<wbr>伝え方で<wbr>意思を<wbr>示しています。<wbr>それを<wbr>恥ずかしがらず、<wbr>「これが自分なんだ」と<wbr>受け入れている<wbr>長男が、<wbr>私は<wbr>誇らしいです。<wbr>長男が<wbr>自分を<wbr>受け入れているように、<wbr>私も<wbr>長男を<wbr>そのまま<wbr>受け入れて<wbr>見守っていきたい。<wbr>いまは、<wbr>そう<wbr>思えるようになりました。</p>
+        <p class="profile-message">だからこそ、<wbr>同じように<wbr>悩むママと<wbr>お子さんに、<br>“安心して<wbr>自分を<wbr>出せる<wbr>時間”を<wbr>届けたいと<wbr>思っています。</p>
+      </div>
+      <dl class="profile-dl">
+        <dt>経歴</dt><dd><span class="ph">これまでの<wbr>お仕事や<wbr>活動が<wbr>入ります</span></dd>
+        <dt>資格</dt><dd><span class="ph">kashiko®の<wbr>講師資格や<wbr>その<wbr>他の<wbr>資格が<wbr>入ります</span></dd>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ===== よくある質問・お問い合わせ（※回答は後で差し替え） ===== -->
+<!-- 9. 料金・開催日時・特典 -->
+<section class="price-section">
+  <div class="section-inner">
+    <p class="section-label">Price &amp; Schedule</p>
+    <h2 class="section-title">料金・開催日時</h2>
+    <div class="reveal">
+      <table class="overview-table">
+        <tr><td>日時</td><td>リクエスト制<wbr>（平日の<wbr>午前中・60分）<br><span class="table-note">お申し込みフォームに、<wbr>ご希望の<wbr>日時を<wbr>お書きください</span></td></tr>
+        <tr><td>受講方法</td><td>オンライン<wbr>（Google Meet）</td></tr>
+        <tr><td>対象</td><td>不登校・ホームスクーリングを<wbr>選択している<wbr>お子さんと<wbr>保護者</td></tr>
+        <tr><td>料金</td><td><strong>¥1,100<wbr>（税込）</strong></td></tr>
+        <tr><td>特典</td><td><span class="ph">特典が<wbr>あれば<wbr>入ります<wbr>（なければ<wbr>この<wbr>行を<wbr>削除）</span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10. よくある質問 -->
 <section class="faq-section">
   <div class="section-inner">
     <p class="section-label">FAQ</p>
-    <h2 class="section-title">よくあるご質問</h2>
+    <h2 class="section-title">よくある<wbr>ご質問</h2>
     <div class="faq-list reveal">
-      <details class="faq-item">
-        <summary>顔出しは必要ですか？</summary>
-        <p><span class="ph">カメラのオン・オフについての回答が入ります。</span></p>
-      </details>
-      <details class="faq-item">
-        <summary>急に体調をくずしたときは、日程を変えられますか？</summary>
-        <p><span class="ph">日程変更の可否、連絡方法、いつまでに連絡すればよいかが入ります。</span></p>
-      </details>
-      <details class="faq-item">
-        <summary>当日、用意するものはありますか？</summary>
-        <p><span class="ph">画材などを送るのか、おうちにあるもので足りるのかが入ります。</span></p>
-      </details>
-      <details class="faq-item">
-        <summary>何歳から参加できますか？兄弟でも参加できますか？</summary>
-        <p><span class="ph">対象年齢と、兄弟参加についての回答が入ります。</span></p>
-      </details>
-      <details class="faq-item">
-        <summary>お支払い方法を教えてください。</summary>
-        <p><span class="ph">お支払い方法と、お支払いのタイミングが入ります。</span></p>
-      </details>
+      <details class="faq-item"><summary>顔出しは<wbr>必要ですか？</summary><p><span class="ph">カメラの<wbr>オン・オフに<wbr>ついての<wbr>回答が<wbr>入ります</span></p></details>
+      <details class="faq-item"><summary>急に<wbr>体調を<wbr>くずした<wbr>ときは、<wbr>日程を<wbr>変えられますか？</summary><p><span class="ph">日程変更の<wbr>可否、<wbr>連絡方法、<wbr>期限が<wbr>入ります</span></p></details>
+      <details class="faq-item"><summary>当日、<wbr>用意する<wbr>ものは<wbr>ありますか？</summary><p><span class="ph">画材を<wbr>送るのか、<wbr>おうちに<wbr>ある<wbr>もので<wbr>足りるのかが<wbr>入ります</span></p></details>
+      <details class="faq-item"><summary>何歳から<wbr>参加できますか？<wbr>兄弟でも<wbr>参加できますか？</summary><p><span class="ph">対象年齢と<wbr>兄弟参加に<wbr>ついての<wbr>回答が<wbr>入ります</span></p></details>
+      <details class="faq-item"><summary>お支払い<wbr>方法を<wbr>教えてください。</summary><p><span class="ph">お支払い<wbr>方法と<wbr>タイミングが<wbr>入ります</span></p></details>
     </div>
     <div class="contact-box reveal">
-      <p class="contact-title">ほかにも気になることがあれば、お気軽にどうぞ</p>
-      <p><span class="ph">ここに、お問い合わせ先（インスタのDM・メール・LINEなど）が入ります。</span></p>
+      <p class="contact-title">ほかにも<wbr>気になることが<wbr>あれば、<wbr>お気軽に<wbr>どうぞ</p>
+      <p><span class="ph">お問い合わせ先<wbr>（インスタの<wbr>DM・<wbr>メール・LINEなど）が<wbr>入ります</span></p>
     </div>
   </div>
 </section>
 
-<section class="safety-section">
+<!-- 11. 最後のメッセージ -->
+<section class="message-section">
   <div class="section-inner">
     <div class="safety-card reveal">
       <div class="icon">☺️</div>
       <h3>安心して<wbr>ご参加ください</h3>
-      <p>
-        教室入会への<wbr>無理な<wbr>案内は<wbr>いっさい<wbr>ありません。<wbr>まずは<wbr>ホッと<wbr>一息つける<wbr>時間として、<wbr>おうちという<wbr>一番<wbr>安全な<wbr>場所から<wbr>参加していただけます。<br><br>
-        「やってみたいな」と<wbr>感じた<wbr>その<wbr>気持ちだけで、<wbr>十分です。
-      </p>
+      <p>教室入会への<wbr>無理な<wbr>案内は<wbr>いっさい<wbr>ありません。<wbr>まずは<wbr>ホッと<wbr>一息つける<wbr>時間と<wbr>して、<wbr>おうちと<wbr>いう<wbr>一番<wbr>安全な<wbr>場所から<wbr>参加していただけます。<wbr>「やってみたいな」と<wbr>感じた<wbr>その<wbr>気持ちだけで、<wbr>十分です。</p>
     </div>
-  </div>
-</section>
-
-<section class="next-section">
-  <div class="section-inner">
-    <p class="section-label">After the Trial</p>
-    <h2 class="section-title">体験の<wbr>あと、<br>「もっと続けたい」と<wbr>感じたら</h2>
-    <p class="compare-intro">
-      体験だけで<wbr>終わっても、<wbr>もちろん<wbr>大丈夫です。<wbr>もし<wbr>「もう少し続けてみたいな」と<wbr>思った<wbr>ときは、<wbr>こんな<wbr>道も<wbr>あります。
-    </p>
+    <h3 class="sub-title">体験の<wbr>あと、<wbr>「もっと続けたい」と<wbr>感じたら</h3>
     <div class="next-grid reveal">
       <div class="next-card">
         <p class="next-tag">お子さんと<wbr>一緒に</p>
-        <h3>kashiko®教室<br><span>（不登校の<wbr>お子さん<wbr>専門）</span></h3>
+        <h3>kashiko®教室</h3>
         <ul>
-          <li>午前中<wbr>おうちに<wbr>いる<wbr>お子さんの<wbr>ための<wbr>教室です</li>
-          <li>完全マンツーマン、<wbr>兄弟の<wbr>同席も<wbr>OK</li>
-          <li>オンライン<wbr>（Google Meet）で<wbr>おうちから</li>
-          <li>ひとりひとりと<wbr>向き合う<wbr>ため、<strong style="white-space:nowrap;">最大3組</strong>の<wbr>人数限定</li>
+          <li>不登校の<wbr>お子さん<wbr>専門</li>
+          <li>完全マンツーマン・兄弟同席OK</li>
+          <li>平日午前・オンライン</li>
+          <li>最大3組の<wbr>人数限定</li>
         </ul>
         <p class="next-note">月謝 ¥11,000<wbr>（2人目以降<wbr> ¥5,500）<br>入会・教材費<wbr>（初回のみ）<wbr>¥11,000</p>
-        <p class="next-note">空き状況や<wbr>くわしい<wbr>内容は、<wbr>体験レッスンの<wbr>中で<wbr>ご案内します。</p>
+        <a class="next-link" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験で<wbr>相談する</a>
       </div>
       <div class="next-card">
         <p class="next-tag is-teal">ママ自身が<wbr>学ぶ</p>
-        <h3>kashiko®ファシリテーター基礎講座<br><span>（見たままを<wbr>伝える<wbr>言葉がけ講座）</span></h3>
+        <h3>kashiko®<br>ファシリテーター<wbr>基礎講座</h3>
         <ul>
-          <li>おうちでの<wbr>声かけを、<wbr>ママ自身が<wbr>身に<wbr>つけたい<wbr>方に</li>
-          <li>子育て<wbr>中の<wbr>方は<wbr>もちろん、<wbr>教育・保育・福祉の<wbr>現場の方も</li>
-          <li>3時間×2日、<wbr>Zoomまたは<wbr>対面</li>
-          <li>受講後は<wbr>受講生専用コミュニティで、<wbr>学びを<wbr>続けられます</li>
+          <li>見たままを<wbr>伝える<wbr>言葉がけ講座</li>
+          <li>3時間×2日<wbr>（Zoom・対面）</li>
+          <li>教育・保育の<wbr>現場の<wbr>方も</li>
+          <li>受講後は<wbr>コミュニティで<wbr>継続</li>
         </ul>
-        <a class="next-link" href="https://tricocolour.github.io/kashiko_facilitator.github.io/" target="_blank">基礎講座に<wbr>ついて<wbr>詳しく<wbr>見る</a>
+        <a class="next-link" href="https://tricocolour.github.io/kashiko_facilitator.github.io/" target="_blank">詳しく<wbr>見る</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- 12. 申込みボタン -->
 <section class="cta-section" id="cta">
   <div class="section-inner">
     <p class="cta-title">おうちで、<br>親子の<wbr>温かい<wbr>対話の<wbr>時間を<br>一緒に<wbr>体験してみませんか？</p>
-    <div class="cta-info">
-      📅 日時は<wbr>リクエスト制<br>
-      ⏰ 平日の<wbr>午前中・60分<br>
-      💻 オンライン<wbr>（Google Meet）<br>
-      💰 ¥1,100<wbr>（税込）
-    </div>
-    <br>
-    <a class="btn-cta-white" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">
-  体験レッスンに<wbr>申し込む
-</a>
+    <p class="cta-info">¥1,100<wbr>（税込）・60分・オンライン<br>ご希望の<wbr>日時で<wbr>開催<wbr>（リクエスト制）</p>
+    <a class="btn-cta-white" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験レッスンに<wbr>申し込む</a>
     <p class="cta-note">無理な<wbr>勧誘は<wbr>ありません</p>
   </div>
 </section>
@@ -671,7 +706,7 @@ reveals.forEach(el => observer.observe(el));
 
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
-  const SEL = ".story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
+  const SEL = ".cause-card p:not(.cause-num), .profile-dl dd, .method-title, .sub-title, .pain-message-text, .story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
   const MIN = 3;
   // <br>で区切った段落ごとに、複数行になっている最後の行の文字数を調べ、いちばん短いものを返す
   function lastLine(el){
