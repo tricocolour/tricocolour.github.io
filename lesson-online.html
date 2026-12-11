@@ -81,9 +81,13 @@ body {
 }
 .fv-photo img { width: 100%; display: block; }
 .fv-lesson-badge {
-  background: var(--teal); color: #fff; font-size: 14px; font-weight: 700;
-  padding: 10px 28px; border-radius: 100px; text-align: center; line-height: 1.5;
-  animation: fadeUp 0.6s 0.5s ease both;
+  color: var(--teal); font-size: 16px; font-weight: 700; text-align: center; line-height: 1.6;
+  margin-top: -8px; animation: fadeUp 0.6s 0.5s ease both;
+}
+.fv-lesson-badge span { font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 400; color: var(--mid); }
+.fv-cta-info {
+  font-size: 14px; color: var(--dark); text-align: center; line-height: 1.7;
+  margin-bottom: -12px; animation: fadeUp 0.6s 0.55s ease both;
 }
 .btn-cta {
   display: inline-block; background: var(--red); color: #fff; font-size: 18px;
@@ -168,6 +172,7 @@ section { padding: 72px 24px; }
   border-radius: 24px; padding: 40px; margin-bottom: 40px;
 }
 .lesson-box h3 { font-size: 20px; font-weight: 900; color: var(--red); margin-bottom: 16px; }
+.lesson-photo { width: 100%; max-width: 480px; display: block; margin: 0 auto 20px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
 .lesson-box p { font-size: 15px; line-height: 1.8; color: var(--dark); }
 .lesson-box .lesson-point {
   background: #fff; border-radius: 16px; padding: 20px 24px;
@@ -203,6 +208,7 @@ section { padding: 72px 24px; }
 }
 .btn-cta-white:hover { transform: translateY(-3px); }
 .btn-cta-white { text-align: center; line-height: 1.4; }
+.cta-note { font-size: 13px; opacity: 0.9; margin-top: 14px; }
 .btn-cta-white small { display: block; font-size: 12px; color: var(--mid); margin-top: 4px; }
 .compare-section { background: var(--cream); }
 .compare-intro { text-align: left; font-size: 15px; color: var(--mid); line-height: 1.8; margin: -16px auto 32px; max-width: 640px; }
@@ -242,7 +248,7 @@ h2, .section-title, .fv-lesson-badge, .big-text, .pain-message, .pyramid-quote, 
   word-break: normal; line-break: strict; /* 両端揃えの文章は1文字単位で折り返し、すき間が空かないようにする */
 }
 /* 見出し・太字は丸ゴシック（Zen Maru Gothic）、本文はゴシック（Noto Sans JP） */
-h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .btn-cta, .btn-cta-white, .section-label,
+h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .fv-cta-info, .btn-cta, .btn-cta-white, .section-label,
 .pain-message, .big-text, .pyramid-quote, .cta-title, .overview-table td:first-child,
 .compare-badge, .compare-lead, .next-tag, .next-link {
   font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
@@ -266,7 +272,6 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
 <section class="fv">
   <div class="fv-bg-circles"><span></span><span></span><span></span><span></span></div>
   <div class="fv-inner">
-    <div class="fv-badge">体験レッスン ¥1,100<wbr>（税込）</div>
     <img class="fv-logo" src="images/logo.png" alt="kashikoロゴ">
     <h1 class="fv-catch">
       学校に<wbr>行けない<wbr>日々。<br>
@@ -281,11 +286,9 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <div class="fv-photo">
       <img src="images/flower.jpg" alt="カラフルフラワーワークの様子">
     </div>
-    <div class="fv-lesson-badge">体験レッスン：色の<wbr>仲間で<wbr>つくる<wbr>カラフルフラワー</div>
-    <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">
-  体験レッスンに<wbr>申し込む
-  <small>オンライン・¥1,100<wbr>（税込）<br>ご希望の<wbr>日時で<wbr>開催します</small>
-</a>
+    <p class="fv-lesson-badge">体験ワーク「カラフルフラワー」<br><span>色の<wbr>仲間で<wbr>つくる、<wbr>カラフルな<wbr>お花の<wbr>ワークです</span></p>
+    <p class="fv-cta-info">オンライン・60分｜¥1,100<wbr>（税込）<br>ご希望の<wbr>日時で<wbr>開催します<wbr>（リクエスト制）</p>
+    <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">体験レッスンに<wbr>申し込む</a>
   </div>
 </section>
 
@@ -330,7 +333,7 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
 <section class="method-section">
   <div class="section-inner">
     <p class="section-label">kashiko® Method</p>
-    <h2 class="section-title">脳科学や<wbr>心理学、<wbr>発達の<wbr>視点を<wbr>取り入れて<br>構築された<wbr>教育メソッド</h2>
+    <h2 class="section-title">kashiko®メソッドとは、<br>脳科学や<wbr>心理学、<wbr>発達の<wbr>視点を<wbr>取り入れて<wbr>構築された<wbr>教育メソッドです</h2>
     <p class="method-intro">
       年齢や<wbr>発達の<wbr>特性に<wbr>関係なく、<wbr>すべての<wbr>人が<wbr>知性と<wbr>個性を<wbr>伸ばし、<wbr>自分らしく<wbr>成長できるよう<wbr>設計された<wbr>「3つのアプローチ」で、<wbr>脳と<wbr>心に<wbr>そっと<wbr>働きかけます。
     </p>
@@ -377,6 +380,7 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <h2 class="section-title">🌸 体験レッスン：<br>色の<wbr>仲間で<wbr>つくる<wbr>カラフルフラワー</h2>
     <div class="lesson-box reveal">
       <h3>🎨 どんな<wbr>ワーク？</h3>
+      <img class="lesson-photo" src="images/flower.jpg" alt="カラフルフラワーの作品例">
       <p>似た<wbr>色や<wbr>柄を<wbr>じっくり観察して、<wbr>「これはどの色の仲間かな？」と<wbr>考えながら<wbr>色を<wbr>分けて<wbr>貼っていく、<wbr>カラフルな<wbr>お花づくりの<wbr>ワークです。</p>
       <div class="lesson-point">
         <p>
@@ -501,9 +505,9 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     </div>
     <br>
     <a class="btn-cta-white" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank">
-  今すぐ<wbr>申し込む
-  <small>¥1,100<wbr>（税込）・<wbr>無理な<wbr>勧誘は<wbr>ありません</small>
+  体験レッスンに<wbr>申し込む
 </a>
+    <p class="cta-note">無理な<wbr>勧誘は<wbr>ありません</p>
   </div>
 </section>
 
