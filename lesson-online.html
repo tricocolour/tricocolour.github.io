@@ -273,7 +273,7 @@ h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .fv-cta-info, .btn-cta, 
 .voice-card { background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,180,190,0.1); }
 .voice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--mid); }
 .voice-icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--soft-red); display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.voice-before { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.voice-before { word-break: keep-all; text-wrap: balance; font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--red); font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
 .voice-card p { font-size: 14px; line-height: 1.8; }
 .profile-section { background: #fff; }
 .profile-card { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center; max-width: 720px; margin: 0 auto; background: linear-gradient(135deg, #FFF8E0 0%, #FFF0F0 100%); border-radius: 24px; padding: 32px 24px; }
@@ -295,7 +295,7 @@ h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .fv-cta-info, .btn-cta, 
 .faq-item p::before { content: "A"; position: absolute; left: 18px; top: 0; color: var(--red); font-weight: 900; }
 .contact-box { max-width: 680px; margin: 28px auto 0; text-align: center; background: #fff; border: 2px solid var(--teal); border-radius: 16px; padding: 20px; }
 .contact-title { font-weight: 700; margin-bottom: 8px; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
-.story-box p, .voice-card p, .profile-body dd, .faq-item p, .scene-grid figcaption { text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .scene-grid figcaption { text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
 footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 12px; }
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -473,26 +473,21 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
   </div>
 </section>
 
-<!-- ===== 受講者の声（※内容は後で差し替え） ===== -->
+<!-- ===== 受講者の声（教室レポートの保護者の感想より） ===== -->
 <section class="voice-section">
   <div class="section-inner">
     <p class="section-label">Voice</p>
-    <h2 class="section-title">体験した親子の声</h2>
+    <h2 class="section-title">レッスンに参加した<wbr>親子の声</h2>
     <div class="voice-grid reveal">
       <div class="voice-card">
-        <div class="voice-head"><div class="voice-icon">👩</div><p><span class="ph">例：小学3年生の男の子のママ</span></p></div>
-        <p class="voice-before"><span class="ph">受ける前の悩みが入ります</span></p>
-        <p><span class="ph">受けてみての感想や、お子さんの変化が入ります。</span></p>
+        <div class="voice-head"><div class="voice-icon">👦</div><p>年中の男の子のママ</p></div>
+        <p class="voice-before">「“待てる”<wbr>わが子の<wbr>姿に、<wbr>びっくりしました」</p>
+        <p>家では待つことができずに先にやってしまい、うまくいかなくて泣いて怒ることもよくあります。でもレッスンでは、折り紙を渡されても、ちゃんと待つことができていました。ふだんとちがう姿が見られて、本当にびっくりしました。</p>
       </div>
       <div class="voice-card">
-        <div class="voice-head"><div class="voice-icon">👩</div><p><span class="ph">例：小学3年生の男の子のママ</span></p></div>
-        <p class="voice-before"><span class="ph">受ける前の悩みが入ります</span></p>
-        <p><span class="ph">受けてみての感想や、お子さんの変化が入ります。</span></p>
-      </div>
-      <div class="voice-card">
-        <div class="voice-head"><div class="voice-icon">👩</div><p><span class="ph">例：小学3年生の男の子のママ</span></p></div>
-        <p class="voice-before"><span class="ph">受ける前の悩みが入ります</span></p>
-        <p><span class="ph">受けてみての感想や、お子さんの変化が入ります。</span></p>
+        <div class="voice-head"><div class="voice-icon">👧</div><p>小学1年生の女の子のママ</p></div>
+        <p class="voice-before">「お風呂で<wbr>ずっと、<wbr>色の<wbr>名前を<wbr>つぶやいていました」</p>
+        <p>レッスンのあと、色彩カードの色の名前をいくつも覚えていて、お風呂でずっとつぶやいていました。「紅樺色（べにかばいろ）」まで覚えていて驚きました。お買い物でストライプ柄の服を見つけると「ストライプだ！」と教えてくれたりもします。レッスンで知ったことが、毎日の中で生きているのを感じます。</p>
       </div>
     </div>
   </div>
@@ -676,7 +671,7 @@ reveals.forEach(el => observer.observe(el));
 
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
-  const SEL = ".story-box p, .voice-card p, .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
+  const SEL = ".story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
   const MIN = 3;
   // <br>で区切った段落ごとに、複数行になっている最後の行の文字数を調べ、いちばん短いものを返す
   function lastLine(el){
