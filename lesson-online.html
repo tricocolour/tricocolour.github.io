@@ -254,6 +254,47 @@ h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .fv-cta-info, .btn-cta, 
   font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
 }
 .pain-message .small-note { font-family: "Noto Sans JP", sans-serif; }
+/* ===== 追加セクション ===== */
+.ph { background: #FFF6CC; border: 1px dashed #E0B400; border-radius: 4px; padding: 0 4px; color: #8a6d00; }
+.ph-img { display: flex; align-items: center; justify-content: center; text-align: center; background: repeating-linear-gradient(45deg, #f4f4f4, #f4f4f4 10px, #ececec 10px, #ececec 20px); border: 2px dashed #ccc; color: #999; font-size: 13px; line-height: 1.6; border-radius: 16px; }
+.story-section { background: #fff; }
+.story-box { max-width: 640px; margin: 0 auto; }
+.story-photo { aspect-ratio: 4 / 3; max-width: 420px; margin: 0 auto 28px; }
+.story-box h3 { font-size: 18px; font-weight: 900; color: var(--teal); margin: 24px 0 8px; padding-left: 12px; border-left: 4px solid var(--teal); }
+.story-box p { font-size: 15px; line-height: 1.9; }
+.scene { margin-top: 40px; }
+.scene-title { font-size: 18px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+.scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.scene-grid .ph-img { aspect-ratio: 4 / 3; }
+.scene-grid figcaption { font-size: 13px; color: var(--mid); margin-top: 8px; line-height: 1.6; }
+.voice-section { background: var(--soft-teal); }
+.voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.voice-card { background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,180,190,0.1); }
+.voice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--mid); }
+.voice-icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--soft-red); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.voice-before { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.voice-card p { font-size: 14px; line-height: 1.8; }
+.profile-section { background: #fff; }
+.profile-card { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center; max-width: 720px; margin: 0 auto; background: linear-gradient(135deg, #FFF8E0 0%, #FFF0F0 100%); border-radius: 24px; padding: 32px 24px; }
+.profile-photo { width: 160px; height: 160px; border-radius: 50%; flex-shrink: 0; }
+.profile-body { flex: 1; min-width: 240px; }
+.profile-role { font-size: 13px; color: var(--teal); font-weight: 700; }
+.profile-body h3 { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+.profile-body dt { font-size: 13px; font-weight: 700; color: var(--red); margin-top: 12px; }
+.profile-body dd { font-size: 14px; line-height: 1.8; }
+.faq-section { background: var(--cream); }
+.faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: #fff; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.faq-item summary { list-style: none; cursor: pointer; padding: 16px 44px 16px 48px; position: relative; font-size: 15px; font-weight: 700; line-height: 1.6; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before { content: "Q"; position: absolute; left: 18px; top: 15px; color: var(--teal); font-weight: 900; }
+.faq-item summary::after { content: "+"; position: absolute; right: 18px; top: 13px; font-size: 20px; color: var(--mid); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 20px 18px 48px; font-size: 14px; line-height: 1.8; position: relative; }
+.faq-item p::before { content: "A"; position: absolute; left: 18px; top: 0; color: var(--red); font-weight: 900; }
+.contact-box { max-width: 680px; margin: 28px auto 0; text-align: center; background: #fff; border: 2px solid var(--teal); border-radius: 16px; padding: 20px; }
+.contact-title { font-weight: 700; margin-bottom: 8px; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.story-box p, .voice-card p, .profile-body dd, .faq-item p, .scene-grid figcaption { text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
 footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 12px; }
 @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -309,6 +350,23 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
       私も<wbr>長男が<wbr>一時期不登校に<wbr>なったので、<br>
       その<wbr>焦る<wbr>気持ちが<wbr>痛い<wbr>ほど<wbr>わかります。
       <p class="small-note">kashiko®メソッド講師 藤本れもん</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== れもんさんの体験談（※内容は後で差し替え） ===== -->
+<section class="story-section">
+  <div class="section-inner">
+    <p class="section-label">My Story</p>
+    <h2 class="section-title">わが子の不登校をきっかけに、<br>親子の毎日が変わりました</h2>
+    <div class="story-box reveal">
+      <div class="story-photo ph-img">写真<br>（れもんさん、または親子の後ろ姿など）</div>
+      <h3>あのころの私</h3>
+      <p><span class="ph">ここに、長男さんが不登校になった時期（年齢・学年）と、そのころのれもんさんの気持ちが入ります。</span></p>
+      <h3>kashiko®メソッドを取り入れて</h3>
+      <p><span class="ph">ここに、メソッドを取り入れてから、親子の関わりやお子さんの様子がどう変わったかが入ります。</span></p>
+      <h3>いま</h3>
+      <p><span class="ph">ここに、いまの長男さんの様子と、同じように悩むママへのメッセージが入ります。</span></p>
     </div>
   </div>
 </section>
@@ -399,6 +457,38 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
         <tr><td>料金</td><td><strong>¥1,100<wbr>（税込）</strong></td></tr>
       </table>
     </div>
+    <div class="scene reveal">
+      <h3 class="scene-title">📷 レッスンの様子</h3>
+      <div class="scene-grid">
+        <figure><div class="ph-img">ワーク中の写真</div><figcaption><span class="ph">ここに写真の説明が入ります</span></figcaption></figure>
+        <figure><div class="ph-img">オンラインレッスンの画面</div><figcaption><span class="ph">ここに写真の説明が入ります</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 受講者の声（※内容は後で差し替え） ===== -->
+<section class="voice-section">
+  <div class="section-inner">
+    <p class="section-label">Voice</p>
+    <h2 class="section-title">体験した親子の声</h2>
+    <div class="voice-grid reveal">
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👩</div><p><span class="ph">例：小学3年生の男の子のママ</span></p></div>
+        <p class="voice-before"><span class="ph">受ける前の悩みが入ります</span></p>
+        <p><span class="ph">受けてみての感想や、お子さんの変化が入ります。</span></p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👩</div><p><span class="ph">例：小学3年生の男の子のママ</span></p></div>
+        <p class="voice-before"><span class="ph">受ける前の悩みが入ります</span></p>
+        <p><span class="ph">受けてみての感想や、お子さんの変化が入ります。</span></p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👩</div><p><span class="ph">例：小学3年生の男の子のママ</span></p></div>
+        <p class="voice-before"><span class="ph">受ける前の悩みが入ります</span></p>
+        <p><span class="ph">受けてみての感想や、お子さんの変化が入ります。</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -443,6 +533,60 @@ footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; 
     <p class="compare-note">
       発信を<wbr>見るだけでは<wbr>伝わりにくい<wbr>「お子さんが<wbr>自分で<wbr>決めて、<wbr>それを<wbr>受け止めて<wbr>もらえる<wbr>時間」を、<wbr>体験レッスンでは<wbr>実際に<wbr>親子で<wbr>味わっていただけます。
     </p>
+  </div>
+</section>
+
+<!-- ===== 講師紹介（※内容は後で差し替え） ===== -->
+<section class="profile-section">
+  <div class="section-inner">
+    <p class="section-label">Profile</p>
+    <h2 class="section-title">講師紹介</h2>
+    <div class="profile-card reveal">
+      <div class="profile-photo ph-img">お顔の<br>写真</div>
+      <div class="profile-body">
+        <p class="profile-role">kashiko®メソッド講師</p>
+        <h3>藤本れもん</h3>
+        <dl>
+          <dt>経歴</dt><dd><span class="ph">ここに、これまでのお仕事や活動が入ります。</span></dd>
+          <dt>資格</dt><dd><span class="ph">ここに、kashiko®の講師資格やその他の資格が入ります。</span></dd>
+          <dt>この仕事を始めた理由</dt><dd><span class="ph">ここに、講師になった理由や想いが入ります。</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== よくある質問・お問い合わせ（※回答は後で差し替え） ===== -->
+<section class="faq-section">
+  <div class="section-inner">
+    <p class="section-label">FAQ</p>
+    <h2 class="section-title">よくあるご質問</h2>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>顔出しは必要ですか？</summary>
+        <p><span class="ph">カメラのオン・オフについての回答が入ります。</span></p>
+      </details>
+      <details class="faq-item">
+        <summary>急に体調をくずしたときは、日程を変えられますか？</summary>
+        <p><span class="ph">日程変更の可否、連絡方法、いつまでに連絡すればよいかが入ります。</span></p>
+      </details>
+      <details class="faq-item">
+        <summary>当日、用意するものはありますか？</summary>
+        <p><span class="ph">画材などを送るのか、おうちにあるもので足りるのかが入ります。</span></p>
+      </details>
+      <details class="faq-item">
+        <summary>何歳から参加できますか？兄弟でも参加できますか？</summary>
+        <p><span class="ph">対象年齢と、兄弟参加についての回答が入ります。</span></p>
+      </details>
+      <details class="faq-item">
+        <summary>お支払い方法を教えてください。</summary>
+        <p><span class="ph">お支払い方法と、お支払いのタイミングが入ります。</span></p>
+      </details>
+    </div>
+    <div class="contact-box reveal">
+      <p class="contact-title">ほかにも気になることがあれば、お気軽にどうぞ</p>
+      <p><span class="ph">ここに、お問い合わせ先（インスタのDM・メール・LINEなど）が入ります。</span></p>
+    </div>
   </div>
 </section>
 
@@ -526,7 +670,7 @@ reveals.forEach(el => observer.observe(el));
 
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
-  const SEL = ".pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
+  const SEL = ".story-box p, .voice-card p, .profile-body dd, .faq-item p, .pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p, .compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note, .overview-table td:last-child, .section-title, .pain-message, .big-text, .pyramid-quote, .cta-title";
   const MIN = 3;
   // <br>で区切った段落ごとに、複数行になっている最後の行の文字数を調べ、いちばん短いものを返す
   function lastLine(el){
