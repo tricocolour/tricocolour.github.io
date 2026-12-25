@@ -5,7 +5,7 @@ let T=0;for(const g of Object.values(M))for(const v of Object.values(g))T+=v;
 const F=[['UW1',-3,1],['UW2',-2,1],['UW3',-1,1],['UW4',0,1],['UW5',1,1],['UW6',2,1],['BW1',-2,2],['BW2',-1,2],['BW3',0,2],['TW1',-3,3],['TW2',-2,3],['TW3',-1,3],['TW4',0,3]];
 /* 手直し: | の位置で切る／JOINの言葉は途中で切らない */
 const CUT=['育って|きている|のかも|しれません','受講生専用|コミュニティ','積み重なって|いきます','関わろうと|しなくて','伝えやすく|なります','自分の|ペースで','全国|どこからでも','見つけて|いけたら','一歩を、|一緒に'];
-const JOIN=['ワーク動画','しにくい','どこからでも','思いついた','お子さん'];
+const JOIN=['たからもの','思いついたこと','7つの力は','ワーク動画','しにくい','どこからでも','思いついた','お子さん'];
 const fix=c=>{let t=c.join('\u200b');const z='\u200b*';
 for(const w of JOIN)t=t.replace(new RegExp([...w].join(z),'g'),w);
 for(const w of CUT)t=t.replace(new RegExp([...w.replace(/\|/g,'')].join(z),'g'),w.replace(/\|/g,'\u200b'));
