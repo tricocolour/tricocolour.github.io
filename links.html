@@ -64,14 +64,6 @@ body {
 .choice.is-course { border-color: var(--teal); }
 
 .choice-photo { position: relative; height: 140px; background-size: cover; background-position: center; }
-.choice-photo.course { background: linear-gradient(135deg, var(--teal) 0%, #6FD6DB 100%); display: flex; align-items: center; justify-content: center; }
-.choice-photo.course .dots { display: flex; gap: 10px; }
-.choice-photo.course .dots i { display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; opacity: .9; }
-.choice-photo.course .dots i:nth-child(1) { background: var(--red); }
-.choice-photo.course .dots i:nth-child(2) { background: var(--yellow); }
-.choice-photo.course .dots i:nth-child(3) { background: var(--orange); }
-.choice-photo.course .dots i:nth-child(4) { background: #fff; }
-.choice-photo.course .dots i:nth-child(5) { background: #3a83b3; }
 
 .who {
   position: absolute; left: 14px; bottom: -14px;
@@ -129,8 +121,6 @@ body {
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pair .choice { display: flex; flex-direction: column; margin: 0; border-radius: 18px; }
 .pair .choice-photo { height: 76px; flex: none; }
-.pair .choice-photo.course .dots { gap: 6px; }
-.pair .choice-photo.course .dots i { width: 16px; height: 16px; }
 .pair .who { left: 50%; transform: translateX(-50%); bottom: -12px; font-size: 12px; padding: 3px 10px; white-space: nowrap; }
 .pair .choice-body { display: flex; flex-direction: column; flex: 1; padding: 20px 8px 12px; }
 .pair .choice-title { font-size: 18px; line-height: 1.35; }
@@ -183,8 +173,7 @@ body {
   </a>
 
   <a class="choice is-course" href="https://tricocolour.github.io/kashiko_facilitator.github.io/">
-    <div class="choice-photo course">
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="choice-photo" style="background-image:url('shindan/img/course.jpg')">
       <span class="who">ご自身のために</span>
     </div>
     <div class="choice-body">
