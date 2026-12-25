@@ -509,6 +509,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
 .answer-box p, .method-intro { color: var(--dark); }
 .next-steps { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto; display: grid; gap: 12px; }
 .price-section .class-grid { gap: 16px; }
+.gift-section { background: #fff; }
+.gift-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+.gift { min-width: 0; background: var(--soft-teal); border-radius: 20px; padding: 14px 14px 20px; }
+.gift img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.gift h3 { font-size: 19px; font-weight: 700; color: var(--teal-ink); margin: 14px 4px 4px; }
+.gift p { font-size: 15px; line-height: 1.85; margin: 0 4px; }
+@media (min-width: 700px) { .gift-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .how { background: #fff; border-radius: 20px; padding: 22px 18px 24px; border-top: 6px solid var(--c); display: flex; flex-direction: column; }
 .how h3 { font-size: 19px; font-weight: 700; color: var(--c); margin-bottom: 8px; }
 .how p { font-size: 15px; line-height: 1.85; }
@@ -627,6 +634,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
         <li><h4>嫌がる日は、ママが受けても大丈夫</h4><p>ママが楽しそうに色を選ぶのを、少し離れたところから見ている。それも、立派な参加のかたちです。</p></li>
         <li><h4>ごきょうだいで参加できます</h4><p>年少さんから小学6年生まで参加できます。</p></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3-2. 入会特典 -->
+<section class="gift-section" id="gift">
+  <div class="section-inner">
+    <h2 class="section-title">入会特典は、<br>お家で使える色の道具</h2>
+    <div class="gift-grid">
+      <article class="gift">
+        <img src="images/lp/gift-tools.jpg" alt="パレット、筆、クレパス24色、はさみ、テープ、絵の具、筆洗い、のり、ぞうきん">
+        <h3>画材セット</h3>
+        <p>クレパス24色、絵の具、パレット、筆、筆洗い、はさみ、のり、テープ、ぞうきん。お家でのワークに使う道具がそろいます。</p>
+      </article>
+      <article class="gift">
+        
+        <h3>48色の色どりカード</h3>
+        <p>たくさんの色の中から、今の気持ちに合う色や、好きな色を選べるカードです。</p>
+      </article>
     </div>
   </div>
 </section>
