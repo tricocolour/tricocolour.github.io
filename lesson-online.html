@@ -458,6 +458,16 @@ section { padding: 60px 24px; }
 .next-card ul { display: inline-flex; align-self: center; text-align: left; margin-left: auto; margin-right: auto; }
 .next-card li { text-align: left !important; }
 .next-card .next-note { text-align: center !important; }
+/* ===== 入会特典 ===== */
+.gift-section { background: #fff; padding-top: 0; }
+.gift-section .sub-title { margin-top: 0; }
+.gift-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+.gift { min-width: 0; background: var(--soft-teal); border-radius: 20px; padding: 14px 14px 20px; }
+.gift img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.gift h4 { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 19px; font-weight: 700; color: #007C84; margin: 14px 4px 4px; }
+.gift p { font-size: 15px; line-height: 1.85; margin: 0 4px; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.gift p .w { white-space: nowrap; }
+@media (min-width: 700px) { .gift-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 </style>
 <!-- Microsoft Clarity（ヒートマップ計測） -->
 <script type="text/javascript">
@@ -745,6 +755,25 @@ section { padding: 60px 24px; }
   </div>
 </section>
 
+<!-- 11-1. 入会特典 -->
+<section class="gift-section" id="gift">
+  <div class="section-inner">
+    <h3 class="sub-title">入会特典は、<br>お家で<wbr>使える<wbr>色の<wbr>道具</h3>
+    <div class="gift-grid">
+      <article class="gift">
+        <img src="images/lp/gift-tools.jpg" alt="パレット、筆、クレパス24色、はさみ、テープ、絵の具、筆洗い、のり、ぞうきん" loading="lazy">
+        <h4>画材セット</h4>
+        <p>クレパス24色、絵の具、パレット、筆、筆洗い、はさみ、のり、テープ、ぞうきん。お家でのワークに使う道具がそろいます。</p>
+      </article>
+      <article class="gift">
+        <img src="images/lp/gift-cards.jpg" alt="ばら色、紅梅色、桃色など、色の名前が書かれた色どりカード" loading="lazy">
+        <h4>48色の色どりカード</h4>
+        <p>ばら色、桃色、納戸色。カードには、色の名前が書かれています。好きな色を、親子で探してみてください。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- 11-2. 最後のメッセージ（講師から） -->
 <section class="final-message-section">
   <div class="section-inner">
@@ -777,6 +806,18 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 reveals.forEach(el => observer.observe(el));
+
+/* 入会特典の文：単語の途中では折り返さない */
+if (window.Intl && Intl.Segmenter) {
+  const seg = new Intl.Segmenter("ja", { granularity: "word" });
+  const TAIL = /^([ぁ-ん]$|[。、]|てい|ませ|さい|きん|洗い|セット)/, HEAD = /(^お|[0-9])$/;
+  document.querySelectorAll(".gift p").forEach(p => {
+    const u = [];
+    for (const { segment: w } of seg.segment(p.textContent.trim())) (u.length && !(u.at(-1).endsWith("を") && /^[ぁ-ん]/.test(w)) && (TAIL.test(w) || HEAD.test(u.at(-1)))) ? u[u.length - 1] += w : u.push(w);
+    p.textContent = "";
+    u.forEach((w, i) => { if (i) p.append(document.createElement("wbr")); const e = document.createElement("span"); e.className = "w"; e.textContent = w; p.append(e); });
+  });
+}
 
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){

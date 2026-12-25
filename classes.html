@@ -455,6 +455,16 @@ section { padding: 60px 24px; }
 .next-card ul { display: inline-flex; align-self: center; text-align: left; margin-left: auto; margin-right: auto; }
 .next-card li { text-align: left !important; }
 .next-card .next-note { text-align: center !important; }
+/* ===== 入会特典 ===== */
+.gift-section { background: #fff; padding-top: 0; }
+.gift-section .sub-title { margin-top: 0; }
+.gift-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+.gift { min-width: 0; background: var(--soft-teal); border-radius: 20px; padding: 14px 14px 20px; }
+.gift img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.gift h4 { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 19px; font-weight: 700; color: #007C84; margin: 14px 4px 4px; }
+.gift p { font-size: 15px; line-height: 1.85; margin: 0 4px; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.gift p .w { white-space: nowrap; }
+@media (min-width: 700px) { .gift-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* ===== 2つのクラスのページ用 ===== */
 .pick > *, .class-grid > *, .common ul > *, .lesson-box > *, .reason-grid > *, .profile-card > *, .class-dl > div > * { min-width: 0; }
@@ -651,7 +661,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
       <article class="gift">
         <img src="images/lp/gift-cards.jpg" alt="ばら色、紅梅色、桃色など、色の名前が書かれた色どりカード">
         <h3>48色の色どりカード</h3>
-        <p>ばら色、桃色、納戸色。カードには、色の名前が書かれています。好きな色を、親子でさがしてみてください。</p>
+        <p>ばら色、桃色、納戸色。カードには、色の名前が書かれています。好きな色を、親子で探してみてください。</p>
       </article>
     </div>
   </div>
@@ -849,7 +859,7 @@ if (window.jaBreaks) document.querySelectorAll("h1,h2,h3,h4,.lead,.btn-cta,.pain
 /* 本文：単語の途中では折り返さず、左右の端をそろえる */
 if (window.Intl && Intl.Segmenter) {
   const seg = new Intl.Segmenter("ja", { granularity: "word" });
-  const TAIL = /^([ぁ-ん]$|[。、？！」』）”・ー®]|てい|てく|ませ|んだ|んで|って|しめ|しく|づく|込)/, HEAD = /([「『（“]|^お|^ご|公式|小学|Google |1回|[0-9０-９])$/;
+  const TAIL = /^([ぁ-ん]$|[。、？！」』）”・ー®]|てい|てく|ませ|さい|きん|んだ|んで|って|しめ|しく|づく|込)/, HEAD = /([「『（“]|^お|^ご|公式|小学|Google |1回|[0-9０-９])$/;
   document.querySelectorAll("p:not(.lead)").forEach(p => {
     p.classList.add("body");
     [...p.childNodes].filter(n => n.nodeType === 3).forEach(n => {
