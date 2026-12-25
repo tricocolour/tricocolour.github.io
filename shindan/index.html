@@ -29,6 +29,8 @@ h2{font-size:clamp(22px,5.5vw,28px);line-height:1.35;font-weight:900;margin:0 0 
 p,.pyr li{text-align:justify;text-align-last:left;text-justify:inter-character;line-break:strict}
 p{margin:0 0 14px}
 .bk{word-break:keep-all;overflow-wrap:anywhere}
+.run,.ln{display:block}.run{position:relative}.ln{white-space:nowrap;text-align:left}
+h2,.opt{text-wrap:balance}
 h1,h2,h3,.opt,.two{text-align:left;line-break:strict}
 .sub{color:var(--sub);font-size:15px}
 img{max-width:100%;display:block}
@@ -58,7 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pyr ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .pyr li{border-radius:14px;padding:12px 14px;background:#fdeaf0;font-size:15px;line-height:1.7}
 .pyr li:nth-child(2){background:#eef7e2}.pyr li:nth-child(3){background:#ece8f7}
-.pyr li b,.pyr li span{display:block}.pyr li span{font-size:13px;font-weight:700;color:#6b5a64}
+.pyr li b,.pyr li>span{display:block}.pyr li>span:not(.run){font-size:13px;font-weight:700;color:#6b5a64}
 .more{border:2px solid var(--line);border-radius:20px;padding:16px 18px 4px;margin:0 0 18px}
 .more h3{font:900 18px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 10px}
 .more p{margin:0 0 12px;font-size:15px;line-height:1.7}
@@ -76,6 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .two .pic{aspect-ratio:1;border-radius:12px;margin-bottom:8px}
 .two i{font-style:normal;display:inline-block}
 .two .sub{display:block;font-size:13px;margin-top:6px}
+@media (max-width:480px){#result .res{padding:20px 16px}#result p:not(.name),.pyr li{font-size:15px}.perk,.pyr li{padding:12px}.pyr{padding:18px 12px 4px}.pyr img{width:calc(100% + 24px);margin:0 -12px}.more{padding:16px 16px 4px}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -90,7 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="res h"><img class="pic" src="img/course.jpg" alt="色のカードと言葉のカードを指さす大人の手" loading="lazy"><b>大人が学ぶ</b><br><i>kashiko®メソッド</i> <i>ファシリテーター</i><i>基礎講座</i><span class="sub"><i>お家を、</i><i>ほっとできる</i><i>場所にしたい方へ</i></span></div>
 <div class="res o"><img class="pic" src="img/class.jpg" alt="色水をコップに注ぐ子ども" loading="lazy" style="object-position:100% 45%"><b>子どもが体験する</b><br><i>色を使った</i><i>知育教室</i><span class="sub"><i>「好き」を自由に</i><i>表現できる時間が</i><i>ほしい方へ</i></span></div>
 </div>
-<p>どちらも全国オンラインです。<br>7つの質問に答えると、<br>いまのあなたとお子さんに合うものがわかります。</p>
+<p>どちらも全国オンラインです。<br>7つの質問に答えると、<br>あなたとお子さんに合うものがわかります。</p>
 <p class="sub">所要時間は1分ほどです。直感で答えて大丈夫です。</p>
 <button class="btn" id="go">診断をはじめる</button>
 </section>
@@ -135,21 +138,21 @@ const Q=[
   ['まずは私自身が、子どもとの関わり方を知りたい','h'],
   ['子どもが直接、体験できる場がいい','o'],
   ['どちらにも興味がある','b']]},
- {t:'平日の午前中、お子さんはどう過ごすことが多いですか？',o:[
-  ['お家で過ごすことが多い','home'],
-  ['学校や園に行っている','after'],
-  ['日によって違う','home']]}
+ {t:'お子さんは、いま学校や園に行っていますか？',o:[
+  ['行っている','after'],
+  ['行きづらくて、お休みする日がある','home'],
+  ['いまは、お家で過ごしている','home']]}
 ];
 const R={
  h:{cls:'h',title:'親子の会話に、<br>色を借りてみる',
   body:['子どものために、何かしてあげたい。そう思いながら、どう声をかけたらいいのか迷う日もあるかもしれません。','友だちとうまくいかなかった日も、なんとなく気持ちが重たい日も。帰ってきてほっとできるお家が、外でまたがんばるエネルギーになるんだと思います。','いい、悪いを評価せずに、見たままを伝える。言葉にしにくい気持ちは、色で聞いてみる。学んだその日から、お家の会話で試せることばかりです。'],
-  card:{name:'kashiko®メソッド ファシリテーター基礎講座',what:'色で子どもとコミュニケーションを取る方法を、大人が学ぶ講座です。子どもの気持ちだけでなく、ママ自身の気持ちにも気づきやすくなります。</p><p>全国どこからでも、オンラインで受けられます。学んで終わりではなく、受講生専用コミュニティで続けて学べます。</p><p>子どもに関わるお仕事をしている方も、多く受講しています。',cta:'LINEで講座をのぞいてみる'}},
+  card:{name:'kashiko®メソッド ファシリテーター基礎講座',what:'色で子どもとコミュニケーションを取る方法を、大人が学ぶ講座です。子どもの気持ちだけでなく、ママ自身の気持ちにも気づきやすくなります。</p><p>全国どこからでも、オンラインで受けられます。</p><p>学んで終わり、ではありません。<br>受講生専用コミュニティで続けて学べます。</p><p>お仕事で子どもに関わる方も、受講しています。',cta:'LINEで講座をのぞいてみる'}},
  home:{cls:'o',title:'お家から、「好き」を<br>大切にする時間を',
-  body:['お家で過ごす時間も、子どもが育つ大切な時間だと思うんです。','勉強を先取りする場所でも、何かを上手にできるようにする場所でもありません。色を使って、「わたしはこれが好き」を大切にする時間です。','今のその子のままで大丈夫。お家での時間を、色あそびで、親子のたからものにしませんか。'],
-  card:{name:'ホーム色彩クラス（オンライン）',what:'学校に行きづらいお子さんのためのクラスです。平日の午前中に、全国どこからでも、お家から参加できます。</p><p>1回1家族だけなので、ほかのご家族と一緒になることはありません。ごきょうだいでの参加もできます。</p><p>保護者の方も一緒にご参加ください。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>月2回、1回60分です。慣れてきたら、ほうかご色彩クラスへ移ることもできます。',cta:'LINEで教室をのぞいてみる'}},
+  body:['お家で過ごす時間も、子どもが育つ大切な時間だと思うんです。','勉強を先取りする場所でも、何かを上手にできるようにする場所でもありません。色を使って、「わたしはこれが好き」を大切にする時間です。','今のその子のままで大丈夫。お家で過ごす時間を、親子のたからものにしませんか。'],
+  card:{name:'ホーム色彩クラス（オンライン）',what:'学校に行きづらい子のためのクラスです。平日の午前中に、全国どこからでも、お家から参加できます。</p><p>1回1家族だけなので、ほかのご家族と一緒になることはありません。ごきょうだいでの参加もできます。</p><p>保護者の方にも、一緒にいていただきます。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>月2回、1回60分です。慣れてきたら、ほうかご色彩クラスへ移ることもできます。',cta:'LINEで教室をのぞいてみる'}},
  after:{cls:'o',title:'学校のあとに、<br>自分を出せる時間を',
   body:['学校や園から帰ってきて、なんとなく気持ちが重たい日。うまく言葉にできないことも、あるかもしれません。','得意と苦手の差が大きい子も、感じ方が人と少し違う子も。色選びには正解がないので、そのままの自分で参加できます。','正解をさがすより、自分の好きや、今の気持ちを、色や形に。何を選んで、何にこだわったか、見たままの言葉で受け止めていきます。'],
-  card:{name:'ほうかご色彩クラス（オンライン）',what:'学校から帰ってきたあとに、全国どこからでも、お家から参加できるクラスです。</p><p>いくつかのご家族と一緒に、色の時間を楽しみます。1回最大5家族で、ごきょうだいでの参加もできます。</p><p>保護者の方も一緒にご参加ください。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>第2・第4水曜 15:30〜16:30<br>月2回、1回60分です。',cta:'LINEで教室をのぞいてみる'}}
+  card:{name:'ほうかご色彩クラス（オンライン）',what:'学校から帰ってきたあとに、全国どこからでも、お家から参加できるクラスです。</p><p>ほかのご家族と一緒に、色の時間を楽しみます。1回最大5家族で、ごきょうだいでの参加もできます。</p><p>保護者の方にも、一緒にいていただきます。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>第2・第4水曜 15:30〜16:30<br>月2回、1回60分です。',cta:'LINEで教室をのぞいてみる'}}
 };
 let i=0,ans=[];
 const $=id=>document.getElementById(id);
@@ -164,14 +167,14 @@ function ask(){
  $('back').hidden=i===0;
 }
 const PIC={'kashiko®メソッド ファシリテーター基礎講座':'<img class="pic" src="img/course.jpg" alt="色のカードと言葉のカードを指さす大人の手">','ホーム色彩クラス（オンライン）':'<img class="pic" src="img/class.jpg" alt="色水をコップに注ぐ子ども" style="object-position:50% 40%">','ほうかご色彩クラス（オンライン）':'<img class="pic" src="img/works.jpg" alt="粘土で作った作品を見せる3人の子ども" style="aspect-ratio:16/9">'};
-const PYR='<div class="pyr"><h3>自分を感じることから、<br>人とのつながりへ</h3><img src="img/pyramid.png" width="900" height="900" alt="身につく7つの力（成長グラデーション）。自己から対人へ、下から順に、感性、創造力、知性、プレゼン力、主体性、多様性、協働性"><p>kashiko®メソッドで育つ7つの力は、自己から対人へと積み重なっていきます。</p><ol><li><b>まずは、自分を感じる</b>色にふれて心を動かし、思いついたことを形にして、考えてみる。<span>感性・創造力・知性</span></li><li><b>自分を、外に出してみる</b>色や言葉で伝えて、自分で選んで動いてみる。<span>プレゼン力・主体性</span></li><li><b>そして、人とつながる</b>相手との違いを大切にしながら、力を合わせる。<span>多様性・協働性</span></li></ol><p>だから、最初から人とうまく関わろうとしなくて大丈夫なんです。教室では、自分の色を選ぶところから始めます。</p></div>';
-const PERKS='<p class="perk">公式LINEに登録すると、7日間、毎日ひとつずつ小さなお便りが届きます。LINEからだけ読める限定のnoteや、お家で今日からできる色のワーク動画などです。メッセージを送らなくても大丈夫です。</p>';
+const PYR='<div class="pyr"><h3>自分を感じることから、<br>人とのつながりへ</h3><img src="img/pyramid.png" width="900" height="900" alt="身につく7つの力（成長グラデーション）。自己から対人へ、下から順に、感性、創造力、知性、プレゼン力、主体性、多様性、協働性"><p>kashiko®メソッドで育つ7つの力は、自己から対人へ、積み重なっていきます。</p><ol><li><b>まずは、自分を感じる</b>色にふれて心を動かし、思いついたことを形にして、考えてみる。<span>感性・創造力・知性</span></li><li><b>自分を、外に出してみる</b>色や言葉で伝えて、自分で選んで動く。<span>プレゼン力・主体性</span></li><li><b>そして、人とつながる</b>相手との違いを大切に、力を合わせる。<span>多様性・協働性</span></li></ol><p>だから、最初から人とうまく関わろうとしなくて大丈夫なんです。教室では、自分の色を選ぶところから始めます。</p></div>';
+const PERKS='<p class="perk">公式LINEに登録すると、毎日ひとつずつ、7日間のお便りが届きます。LINEからだけ読める限定のnoteや、お家で今日からできる色のワーク動画などです。メッセージを送らなくても大丈夫です。</p>';
 function card(c){
  return '<div class="stack">'+(PIC[c.name]||'')+'<p class="name"><b>'+c.name.replace('メソッド ','メソッド<br>')+'</b></p><p>'+c.what+'</p>'+(c===R.h.card?'':PYR)+PERKS+'<a class="btn" href="'+LINE+'" target="_blank" rel="noopener">'+c.cta+'</a>'+'</div>';
 }
 const MORE={
  h:['講座','大人が、色を使った子どもとの関わり方を学ぶ'],
- home:['ホーム色彩クラス','学校に行きづらいお子さんのための、平日午前のクラス。1回1家族だけ'],
+ home:['ホーム色彩クラス','学校に行きづらい子のための、平日午前のクラス'],
  after:['ほうかご色彩クラス','学校から帰ってきたあとに、いくつかのご家族と一緒に。第2・第4水曜']
 };
 function finish(){
