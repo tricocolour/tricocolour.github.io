@@ -511,8 +511,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
 .price-section .class-grid { gap: 16px; }
 .how { background: #fff; border-radius: 20px; padding: 22px 18px 24px; border-top: 6px solid var(--c); display: flex; flex-direction: column; }
 .how h3 { font-size: 19px; font-weight: 700; color: var(--c); margin-bottom: 8px; }
-.how p { font-size: 15px; line-height: 1.85; margin-bottom: 18px; }
-.how .btn-cta { margin-top: auto; }
+.how p { font-size: 15px; line-height: 1.85; }
+.apply { margin-top: 24px; } .apply .lead { font-size: 15px; line-height: 1.8; margin-bottom: 14px; }
 .price-line { font: 700 clamp(18px, 4.8vw, 24px)/1.6 "Zen Maru Gothic", "Noto Sans JP", sans-serif; text-align: center; margin: -12px 0 24px; }
 .lost { max-width: 640px; margin: 24px auto 0; text-align: center; }
 .contact-link { color: var(--teal-ink); border-color: var(--teal-ink); background: #fff; }
@@ -522,9 +522,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
 .profile-dl dt { color: var(--teal-ink); }
 .profile-message { text-wrap: balance; }
 .final-text + .final-text { margin-top: 10px; }
-.cta-pair { display: grid; gap: 14px; justify-content: center; }
-.cta-pair .btn-cta { width: 100%; min-width: 280px; }
-@media (min-width: 700px) { .cta-pair { grid-template-columns: auto auto; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 </style>
 <!-- Microsoft Clarity（ヒートマップ計測） -->
@@ -751,15 +748,15 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
     <div class="class-grid">
       <div class="how is-home">
         <h3>ホーム色彩クラスの体験</h3>
-        <p>平日の午前中に、プライベートレッスンで行います。フォームから、ご希望の日時をお選びください。</p>
-        <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">フォームで申し込む</a>
+        <p>平日の午前中の、プライベートレッスン</p>
       </div>
       <div class="how is-after">
         <h3>ほうかご色彩クラスの体験</h3>
-        <p>水曜の放課後に、ほかのご家族と一緒に楽しみます。フォームから、ご希望の日時をお選びください。</p>
-        <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">フォームで申し込む</a>
+        <p>水曜の放課後に、ほかのご家族と一緒に</p>
       </div>
     </div>
+    <div class="apply"><div class="lead">フォームで、クラスとご希望の日時を<br>お選びください。</div>
+    <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">体験レッスンに申し込む</a></div>
   </div>
 </section>
 
@@ -811,10 +808,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
   <div class="section-inner">
     <div class="cta-title">お家から、<br>親子で色の時間を</div>
     <div class="cta-info">体験レッスン 60分・¥1,100（税込）・オンライン</div>
-    <div class="cta-pair">
-      <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">ホーム色彩クラス<small>フォームで申し込む</small></a>
-      <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">ほうかご色彩クラス<small>フォームで申し込む</small></a>
-    </div>
+    <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">体験レッスンに申し込む</a>
   </div>
 </section>
 
