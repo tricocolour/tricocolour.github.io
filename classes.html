@@ -477,7 +477,7 @@ section { scroll-margin-top: 0; }
 .pick a:hover { transform: translateY(-2px); }
 .pick span { font-size: 13px; line-height: 1.6; }
 .pick strong { font-size: clamp(14px, 3.8vw, 20px); font-weight: 700; color: var(--c); white-space: nowrap; }
-.pick em { font-style: normal; font-size: 13px; font-weight: 700; }
+.pick em { font-style: normal; font-size: 13px; line-height: 1.6; white-space: nowrap; font-weight: 700; }
 .pick i { font-style: normal; color: var(--c); font-size: 12px; line-height: 1; margin-top: 4px; }
 .is-home { --c: #D9001B; --bg: var(--soft-red); } .is-after { --c: var(--teal-ink); --bg: var(--soft-teal); }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 3px; }
@@ -489,7 +489,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
 .class-card { background: #fff; border: 2px solid var(--c); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 16px; }
 .class-card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .class-in { padding: 20px 18px 24px; display: flex; flex-direction: column; flex: 1; }
-.class-when { align-self: flex-start; background: var(--c); color: #fff; font-weight: 700; font-size: 13px; border-radius: 99px; padding: 3px 14px; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.class-when {  background: var(--c); color: #fff; font-weight: 700; font-size: 13px; border-radius: 99px; padding: 3px 14px; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
 .class-card h3 { font-size: 23px; font-weight: 700; margin: 10px 0 8px; color: var(--c); }
 .class-in > p { font-size: 15px; line-height: 1.85; }
 .class-dl { margin: 16px 0 20px; border-top: 1px solid #eadfd8; }
@@ -544,8 +545,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
     <div class="fv-illust"><img class="fv-illust-after" src="images/lp/illust-smile.png" alt="笑顔で話す親子のイラスト"></div>
     <p class="fv-sub lead">学校に行っている子も、行きづらい子も。<br>親子で楽しむ、オンラインの色彩クラス</p>
     <nav class="pick" aria-label="クラスを選ぶ">
-      <a class="is-home" href="#home"><span>学校に行きづらい<br>お子さんに</span><strong>ホーム色彩クラス</strong><em>平日の午前</em><i aria-hidden="true">▼</i></a>
-      <a class="is-after" href="#after"><span>学校から帰ってきて<br>参加したいお子さんに</span><strong>ほうかご色彩クラス</strong><em>水曜の放課後</em><i aria-hidden="true">▼</i></a>
+      <a class="is-home" href="#home"><span>学校に行きづらい<br>お子さんに</span><strong>ホーム色彩クラス</strong><em>平日の午前<br>オンライン</em><i aria-hidden="true">▼</i></a>
+      <a class="is-after" href="#after"><span>学校から帰ってきて<br>参加したいお子さんに</span><strong>ほうかご色彩クラス</strong><em>水曜の放課後<br>オンライン</em><i aria-hidden="true">▼</i></a>
     </nav>
     <p class="fv-cta-info lead">どちらも体験レッスンは60分・¥1,100（税込）</p>
   </div>
@@ -590,12 +591,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
       <article class="class-card is-home" id="home">
         <img src="shindan/img/class.jpg" alt="色水をコップに注ぐ子ども" style="object-position:50% 62%">
         <div class="class-in">
-          <div class="class-when">平日の午前</div>
+          <div class="tags"><span class="class-when">オンライン</span><span class="class-when">平日の午前</span></div>
           <h3>ホーム色彩クラス</h3>
-          <p>学校に行きづらいお子さんのためのクラスです。ほかのご家族と一緒になることはないので、まわりの目を気にせず、お子さんのペースで参加できます。</p>
+          <p>学校に行きづらいお子さんのための、1回1家族だけのプライベートレッスンです。まわりの目を気にせず、お子さんのペースで参加できます。</p>
           <dl class="class-dl">
+            <div><dt>場所</dt><dd>オンライン<small>全国どこからでも、お家から</small></dd></div>
             <div><dt>日時</dt><dd>平日の午前中・月2回<small>日時は固定、ご相談もできます</small></dd></div>
-            <div><dt>人数</dt><dd>1回1家族だけ<small>入会は3家族までの限定です</small></dd></div>
+            <div><dt>人数</dt><dd>1回1家族だけ<small>プライベートレッスンです</small></dd></div>
             <div><dt>月謝</dt><dd>¥11,000<small>2人目以降 ¥5,500</small></dd></div>
             <div><dt>はじめに</dt><dd>入会・教材費 ¥11,000<small>初回のみ</small></dd></div>
           </dl>
@@ -605,14 +607,15 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
       <article class="class-card is-after" id="after">
         <img src="shindan/img/works.jpg" alt="粘土で作った作品を見せる3人の子ども">
         <div class="class-in">
-          <div class="class-when">水曜の放課後</div>
+          <div class="tags"><span class="class-when">オンライン</span><span class="class-when">水曜の放課後</span></div>
           <h3>ほうかご色彩クラス</h3>
           <p>学校から帰ってきてから参加できるクラスです。いくつかのご家族と一緒に楽しみます。色選びに正解はないので、そのままの自分で参加できます。</p>
           <dl class="class-dl">
+            <div><dt>場所</dt><dd>オンライン<small>全国どこからでも、お家から</small></dd></div>
             <div><dt>日時</dt><dd>第2・第4水曜・月2回<small>15:30〜16:30</small></dd></div>
-            <div><dt>人数</dt><dd>1回最大5家族<small>画面ごしに、ほかのご家族と一緒に</small></dd></div>
+            <div><dt>人数</dt><dd>1回最大5家族<small>ほかのご家族と一緒に楽しみます</small></dd></div>
             <div><dt>月謝</dt><dd>¥6,600<small>月2回分です</small></dd></div>
-            <div><dt>はじめに</dt><dd>公式LINEでご案内します<small>入会のときの費用について</small></dd></div>
+            <div><dt>はじめに</dt><dd>入会・教材費 ¥11,000<small>初回のみ</small></dd></div>
           </dl>
           <a class="btn-cta" href="#trial">体験レッスンを見る</a>
         </div>
@@ -621,7 +624,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
     <div class="common">
       <h3 class="sub-title">どちらのクラスも同じこと</h3>
       <ul>
-        <li><h4>全国どこからでも、お家から</h4><p>完全オンラインで、1回60分です。Google Meetを使います。</p></li>
+        <li><h4>完全オンラインで、1回60分</h4><p>Google Meetを使って、画面ごしにレッスンします。</p></li>
         <li><h4>保護者の方も一緒に</h4><p>カメラをオンにして、基本的に一緒にいていただきます。</p></li>
         <li><h4>嫌がる日は、ママが受けても大丈夫</h4><p>ママが楽しそうに色を選ぶのを、少し離れたところから見ている。それも、立派な参加のかたちです。</p></li>
         <li><h4>ごきょうだいで参加できます</h4><p>年少さんから小学6年生まで参加できます。</p></li>
@@ -743,17 +746,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
 <section class="price-section" id="trial">
   <div class="section-inner">
     <h2 class="section-title">まずは親子で、<br>体験レッスンから</h2>
-    <div class="price-line">60分・¥1,100（税込）</div>
+    <div class="price-line">60分・お子さん1人¥1,100（税込）</div>
     <div class="class-grid">
       <div class="how is-home">
         <h3>ホーム色彩クラスの体験</h3>
-        <p>平日の午前中で、ご希望の日時をお知らせください。1回1家族だけのレッスンです。</p>
+        <p>平日の午前中に、プライベートレッスンで行います。フォームから、ご希望の日時をお選びください。</p>
         <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">フォームで申し込む</a>
       </div>
       <div class="how is-after">
         <h3>ほうかご色彩クラスの体験</h3>
-        <p>体験できる日は月ごとに変わります。公式LINEのトークに「ほうかごの体験希望」と送ってください。</p>
-        <a class="btn-cta" href="https://lin.ee/83sxyRV" target="_blank" rel="noopener">公式LINEで申し込む</a>
+        <p>水曜の放課後に、ほかのご家族と一緒に楽しみます。フォームから、ご希望の日時をお選びください。</p>
+        <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">フォームで申し込む</a>
       </div>
     </div>
   </div>
@@ -801,7 +804,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); out
     <div class="cta-info">体験レッスン 60分・¥1,100（税込）・オンライン</div>
     <div class="cta-pair">
       <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">ホーム色彩クラス<small>フォームで申し込む</small></a>
-      <a class="btn-cta" href="https://lin.ee/83sxyRV" target="_blank" rel="noopener">ほうかご色彩クラス<small>公式LINEで申し込む</small></a>
+      <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">ほうかご色彩クラス<small>フォームで申し込む</small></a>
     </div>
   </div>
 </section>
@@ -817,7 +820,7 @@ if (window.jaBreaks) document.querySelectorAll("h1,h2,h3,h4,.lead,.btn-cta,.pain
 /* 本文：単語の途中では折り返さず、左右の端をそろえる */
 if (window.Intl && Intl.Segmenter) {
   const seg = new Intl.Segmenter("ja", { granularity: "word" });
-  const TAIL = /^([ぁ-ん]$|[。、？！」』）”・ー®]|てい|てく|ませ|んだ|んで|って|しめ|しく|づく|込)/, HEAD = /([「『（“]|^お|^ご|公式|小学|Google |[0-9０-９])$/;
+  const TAIL = /^([ぁ-ん]$|[。、？！」』）”・ー®]|てい|てく|ませ|んだ|んで|って|しめ|しく|づく|込)/, HEAD = /([「『（“]|^お|^ご|公式|小学|Google |1回|[0-9０-９])$/;
   document.querySelectorAll("p:not(.lead)").forEach(p => {
     p.classList.add("body");
     [...p.childNodes].filter(n => n.nodeType === 3).forEach(n => {
