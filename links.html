@@ -64,14 +64,6 @@ body {
 .choice.is-course { border-color: var(--teal); }
 
 .choice-photo { position: relative; height: 140px; background-size: cover; background-position: center; }
-.choice-photo.course { background: linear-gradient(135deg, var(--teal) 0%, #6FD6DB 100%); display: flex; align-items: center; justify-content: center; }
-.choice-photo.course .dots { display: flex; gap: 10px; }
-.choice-photo.course .dots i { display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff; opacity: .9; }
-.choice-photo.course .dots i:nth-child(1) { background: var(--red); }
-.choice-photo.course .dots i:nth-child(2) { background: var(--yellow); }
-.choice-photo.course .dots i:nth-child(3) { background: var(--orange); }
-.choice-photo.course .dots i:nth-child(4) { background: #fff; }
-.choice-photo.course .dots i:nth-child(5) { background: #3a83b3; }
 
 .who {
   position: absolute; left: 14px; bottom: -14px;
@@ -111,6 +103,32 @@ body {
 .choice-btn small { display: block; font-family: "Noto Sans JP", sans-serif; font-size: 11px; font-weight: 500; opacity: .9; margin-top: 1px; }
 .choice-btn:has(small)::after { content: none; }
 
+.choice.is-shindan { border-color: #FFD23F; }
+.shindan-banner { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 622; }
+.is-shindan .choice-body { padding: 16px 20px 20px; }
+.shindan-text { font-size: 14px; line-height: 1.8; color: var(--mid); }
+.shindan-text .run, .shindan-text .ln { display: block; }
+.shindan-text .run { position: relative; }
+.shindan-text .ln { white-space: nowrap; }
+.is-shindan .choice-btn { background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
+.choice-lead { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 16px; font-weight: 700; line-height: 1.7; text-align: center; margin: 20px 0 10px; }
+
+/* 教室と講座は小さめのカードで横並び */
+.wrap { padding-top: 20px; }
+.profile { margin-bottom: 16px; }
+.profile-logo { width: 64px; height: 64px; padding: 6px; }
+.profile-name { font-size: 18px; margin-top: 6px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pair .choice { display: flex; flex-direction: column; margin: 0; border-radius: 18px; }
+.pair .choice-photo { height: 76px; flex: none; }
+.pair .who { left: 50%; transform: translateX(-50%); bottom: -12px; font-size: 12px; padding: 3px 10px; white-space: nowrap; }
+.pair .choice-body { display: flex; flex-direction: column; flex: 1; padding: 20px 8px 12px; }
+.pair .choice-title { font-size: 18px; line-height: 1.35; }
+.pair .choice-title small { display: block; font-size: 13px; font-weight: 700; }
+.choice-points { font-size: 12px; line-height: 1.7; color: var(--mid); text-align: center; margin: 6px 0 10px; }
+.pair .choice-btn { margin-top: auto; padding: 9px 4px; font-size: 15px; }
+.pair .choice-btn small { font-size: 10.5px; }
+
 .footer { text-align: center; font-size: 11px; color: #999; margin-top: 36px; }
 </style>
 <!-- Microsoft Clarity（ヒートマップ計測） -->
@@ -130,37 +148,47 @@ body {
     <img class="profile-logo" src="images/logo.png" alt="kashikoロゴ">
     <p class="profile-name">藤本れもん</p>
     <p class="profile-role">kashiko®メソッド講師</p>
-    <p class="profile-lead">気になる方を<wbr>選んでくださいね</p>
   </header>
 
+  <a class="choice is-shindan" id="shindan" href="shindan/">
+    <img class="shindan-banner" src="images/shindan-banner.jpg" width="1400" height="622" alt="スマホでかんたん診断！ kashiko®の講座と教室「我が家」に合うのはどれ？">
+    <div class="choice-body">
+      <p class="shindan-text">お家での過ごし方や学び方に迷ったら。7つの質問に答えるだけで、ぴったりの選択肢がわかります。</p>
+      <span class="choice-btn">無料で診断してみる<small>スマホで1分ほど</small></span>
+    </div>
+  </a>
+
+  <p class="choice-lead">気になる方を<wbr>選んでくださいね</p>
+
+  <div class="pair">
   <a class="choice is-class" href="lesson-online.html">
     <div class="choice-photo" style="background-image:url('images/flower.jpg')">
       <span class="who">お子さんのために</span>
     </div>
     <div class="choice-body">
-      <h2 class="choice-title">不登校のお子さん向け<br>kashiko®教室</h2>
-      <div class="tags"><span>完全オンライン</span><span>1回1家族だけ</span><span>限定3組</span></div>
-      <p class="choice-text">おうちにいながら、色あそびでお子さんの「生きる力」を育みます。まずは親子で楽しむ<strong>体験レッスン</strong>からどうぞ。第2・第4水曜の放課後グループクラスもあります。</p>
-      <span class="choice-btn">体験レッスンの詳細を見る<small>オンライン60分・¥1,100</small></span>
+      <h2 class="choice-title"><small>色を使った知育</small>kashiko®教室</h2>
+      <p class="choice-points">不登校のお子さん向け<br>1回1家族だけ<br>水曜の放課後クラスも</p>
+      <span class="choice-btn">体験を見る<small>オンライン60分・¥1,100</small></span>
     </div>
   </a>
 
   <a class="choice is-course" href="https://tricocolour.github.io/kashiko_facilitator.github.io/">
-    <div class="choice-photo course">
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <span class="who">ご自身が学びたい方へ</span>
+    <div class="choice-photo" style="background-image:url('shindan/img/course.jpg')">
+      <span class="who">ご自身のために</span>
     </div>
     <div class="choice-body">
-      <h2 class="choice-title">kashiko®メソッド<br>ファシリテーター基礎講座</h2>
-      <div class="tags"><span>子育て中の方</span><span>保育・教育・福祉の現場の方</span></div>
-      <p class="choice-text">子どもの力を引き出す<strong>「見たままを伝える言葉がけ」</strong>を学べます。受講後も、仲間と学び続けられるコミュニティがあります。</p>
-      <span class="choice-btn">講座の詳細を見る</span>
+      <h2 class="choice-title"><small>ファシリテーター</small>基礎講座</h2>
+      <p class="choice-points">子育て中の方<br>保育・教育・福祉の方<br>受講後も仲間と学べる</p>
+      <span class="choice-btn">講座を見る<small>オンラインまたは対面</small></span>
     </div>
   </a>
+  </div>
 
   <p class="footer">© kashiko®メソッド 藤本れもん</p>
 </main>
 
+<script src="shindan/breaks.js"></script>
+<script>window.jaBreaks && jaBreaks(document.querySelector(".is-shindan .choice-body"));</script>
 <script>
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
