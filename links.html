@@ -111,6 +111,16 @@ body {
 .choice-btn small { display: block; font-family: "Noto Sans JP", sans-serif; font-size: 11px; font-weight: 500; opacity: .9; margin-top: 1px; }
 .choice-btn:has(small)::after { content: none; }
 
+.choice.is-shindan { border-color: #FFD23F; }
+.shindan-banner { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 622; }
+.is-shindan .choice-body { padding: 16px 20px 20px; }
+.shindan-text { font-size: 14px; line-height: 1.8; color: var(--mid); }
+.shindan-text .run, .shindan-text .ln { display: block; }
+.shindan-text .run { position: relative; }
+.shindan-text .ln { white-space: nowrap; }
+.is-shindan .choice-btn { background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
+.choice-lead { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 16px; font-weight: 700; line-height: 1.7; text-align: center; margin: 30px 0 18px; }
+
 .footer { text-align: center; font-size: 11px; color: #999; margin-top: 36px; }
 </style>
 <!-- Microsoft Clarity（ヒートマップ計測） -->
@@ -130,8 +140,17 @@ body {
     <img class="profile-logo" src="images/logo.png" alt="kashikoロゴ">
     <p class="profile-name">藤本れもん</p>
     <p class="profile-role">kashiko®メソッド講師</p>
-    <p class="profile-lead">気になる方を<wbr>選んでくださいね</p>
   </header>
+
+  <a class="choice is-shindan" id="shindan" href="shindan/">
+    <img class="shindan-banner" src="images/shindan-banner.jpg" width="1400" height="622" alt="スマホでかんたん診断！ kashiko®の講座と教室「我が家」に合うのはどれ？">
+    <div class="choice-body">
+      <p class="shindan-text">お家での過ごし方や学び方に迷ったら。7つの質問に答えるだけで、ぴったりの選択肢がわかります。</p>
+      <span class="choice-btn">無料で診断してみる<small>スマホで1分ほど</small></span>
+    </div>
+  </a>
+
+  <p class="choice-lead">気になる方を<wbr>選んでくださいね</p>
 
   <a class="choice is-class" href="lesson-online.html">
     <div class="choice-photo" style="background-image:url('images/flower.jpg')">
@@ -161,6 +180,8 @@ body {
   <p class="footer">© kashiko®メソッド 藤本れもん</p>
 </main>
 
+<script src="shindan/breaks.js"></script>
+<script>window.jaBreaks && jaBreaks(document.querySelector(".is-shindan .choice-body"));</script>
 <script>
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
