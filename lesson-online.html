@@ -616,7 +616,7 @@ section { padding: 60px 24px; }
       <article class="change">
         <p class="change-q">自信を<wbr>なくした<wbr>わが子を、<br>どう<wbr>支えたら<wbr>いい？</p>
         <h4>伝えて<wbr>いいんだ、と</h4>
-        <p class="tx">正解も不正解もない、色の時間。「伝えていいんだ」と、長男も感じてくれたのだと思います。</p>
+        <p class="tx">正解も不正解もない、色の時間。「伝えて​いいんだ」と、長男も感じて​くれたのだと思います。</p>
       </article>
       <article class="change">
         <p class="change-q">このままで、<br>本当に<wbr>大丈夫？</p>
@@ -782,7 +782,7 @@ section { padding: 60px 24px; }
     <h3 class="sub-title faq-head">体験レッスンと<wbr>教室、<wbr>どちらも<wbr>同じこと</h3>
     <div class="faq-list reveal">
       <details class="faq-item"><summary>カメラは<wbr>オンですか？</summary><p class="tx">はい、カメラはオンでお願いしています。保護者の方にも、基本的に一緒にいていただいています。</p></details>
-      <details class="faq-item"><summary>子どもが<wbr>当日、<wbr>嫌がったら？</summary><p class="tx">ママが代わりにレッスンを受けてもらって大丈夫です。kashiko®教室では、よくあることなんです。</p></details>
+      <details class="faq-item"><summary>子どもが<wbr>当日、<wbr>嫌がったら？</summary><p class="tx">ママが代わりにレッスンを受けて​もらって大丈夫です。kashiko®教室では、よくあることなんです。</p></details>
       <details class="faq-item"><summary>何歳から<wbr>参加できますか？</summary><p class="tx">対象は、年少さんから小学6年生までです。</p></details>
       <details class="faq-item"><summary>きょうだいで<wbr>参加できますか？</summary><p class="tx">はい、ごきょうだいでの参加も大歓迎です。</p></details>
     </div>
@@ -855,10 +855,10 @@ reveals.forEach(el => observer.observe(el));
 /* 本文：単語の途中では折り返さない */
 if (window.Intl && Intl.Segmenter) {
   const seg = new Intl.Segmenter("ja", { granularity: "word" });
-  const TAIL = /^([ぁ-えか-ぐけ-ん]$|[。、？！」』）”・ー®]|てい|てく|ませ|さい|きん|んだ|んで|って|しめ|しく|づく|込|たい|だい|えて|もん|たち|度|半)/, HEAD = /([「『（“]|^お|^ご|^第|^不|^大|「ほう|ほうかご|公式|小学|Google |1回|[0-9０-９:〜])$/;
+  const TAIL = /^([ぁ-えか-ぐけ-ん]$|[\u200b。、？！」』）”・ー®]|てい|てく|ませ|さい|きん|んだ|んで|って|しめ|しく|づく|込|たい|だい|えて|もん|たち|度|半)/, HEAD = /([「『（“]|^お|^ご|^第|^不|^大|「ほう|ほうかご|公式|小学|Google |1回|[0-9０-９:〜])$/;
   document.querySelectorAll(".gift p, .tx").forEach(p => {
     const u = [];
-    for (const { segment: w } of seg.segment(p.textContent.trim())) (u.length && !(u.at(-1).endsWith("を") && /^[ぁ-ん]/.test(w)) && (TAIL.test(w) || HEAD.test(u.at(-1)))) ? u[u.length - 1] += w : u.push(w);
+    for (const { segment: w } of seg.segment(p.textContent.trim())) (u.length && !u.at(-1).endsWith("\u200b") && !(u.at(-1).endsWith("を") && /^[ぁ-ん]/.test(w)) && (TAIL.test(w) || HEAD.test(u.at(-1)))) ? u[u.length - 1] += w : u.push(w);
     p.textContent = "";
     u.forEach((w, i) => { if (i) p.append(document.createElement("wbr")); const e = document.createElement("span"); e.className = "w"; e.textContent = w; p.append(e); });
   });
