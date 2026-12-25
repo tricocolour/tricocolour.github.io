@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お家から参加できる、2つの色彩クラス｜kashiko®教室</title>
+<meta name="description" content="学校に行っている子も、行きづらい子も。色を使って「わたしはこれが好き」を大切にする、オンラインの親子クラスです。平日午前のホーム色彩クラスと、水曜のほうかご色彩クラス。まずは60分・1,100円の体験レッスンから。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta property="og:title" content="お家から参加できる、2つの色彩クラス｜kashiko®教室">
+<meta property="og:description" content="学校に行っている子も、行きづらい子も。色を使って「わたしはこれが好き」を大切にする、オンラインの親子クラスです。平日午前のホーム色彩クラスと、水曜のほうかご色彩クラス。まずは60分・1,100円の体験レッスンから。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tricocolour.github.io/classes.html">
+<meta property="og:image" content="https://tricocolour.github.io/images/ogp.png">
+<meta property="og:site_name" content="kashiko®メソッド 藤本れもん">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --red: #E8001D;
+  --teal: #00B4BE;
+  --yellow: #FFD700;
+  --orange: #FF8C00;
+  --soft-red: #FFF0F0;
+  --soft-teal: #F0FAFA;
+  --cream: #FFFDF5;
+  --dark: #2D2D2D;
+  --mid: #666;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  color: var(--dark);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+.fv {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fff 0%, #FFF0F0 40%, #FFF8E0 100%);
+}
+.fv-bg-circles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.fv-bg-circles span { position: absolute; border-radius: 50%; opacity: 0.12; }
+.fv-bg-circles span:nth-child(1) { width: 400px; height: 400px; background: var(--red); top: -100px; left: -100px; }
+.fv-bg-circles span:nth-child(2) { width: 300px; height: 300px; background: var(--teal); bottom: -80px; right: -80px; }
+.fv-bg-circles span:nth-child(3) { width: 200px; height: 200px; background: var(--yellow); top: 60%; left: -60px; }
+.fv-bg-circles span:nth-child(4) { width: 150px; height: 150px; background: var(--orange); top: 20%; right: 5%; }
+.fv-inner {
+  position: relative; z-index: 2; width: 100%; max-width: 900px;
+  padding: 60px 24px 40px; display: flex; flex-direction: column;
+  align-items: center; gap: 24px;
+}
+.fv-badge {
+  background: var(--red); color: #fff; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.1em; padding: 6px 20px; border-radius: 100px;
+  animation: fadeDown 0.6s ease both;
+}
+.fv-logo { width: 120px; animation: fadeDown 0.6s 0.1s ease both; }
+.fv-catch {
+  font-size: clamp(22px, 5vw, 36px); font-weight: 900; text-align: center;
+  line-height: 1.5; color: var(--dark); animation: fadeDown 0.6s 0.2s ease both;
+}
+.fv-catch .accent-red { color: var(--red); }
+.fv-catch .accent-teal { color: var(--teal); }
+.fv-sub {
+  font-size: clamp(14px, 3vw, 18px); color: var(--mid); text-align: center;
+  line-height: 1.7; animation: fadeDown 0.6s 0.3s ease both;
+}
+.fv-photo {
+  width: 100%; max-width: 560px; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12); animation: fadeUp 0.8s 0.4s ease both;
+}
+.fv-photo img { width: 100%; display: block; }
+.fv-lesson-badge {
+  color: var(--teal); font-size: 16px; font-weight: 700; text-align: center; line-height: 1.6;
+  margin-top: -8px; animation: fadeUp 0.6s 0.5s ease both;
+}
+.fv-lesson-badge span { font-family: "Noto Sans JP", sans-serif; font-size: 13px; font-weight: 400; color: var(--mid); }
+.fv-cta-info {
+  font-size: 14px; color: var(--dark); text-align: center; line-height: 1.7;
+  margin-bottom: -12px; animation: fadeUp 0.6s 0.55s ease both;
+}
+.btn-cta {
+  display: inline-block; background: var(--red); color: #fff; font-size: 18px;
+  font-weight: 900; padding: 18px 48px; border-radius: 100px; text-decoration: none;
+  box-shadow: 0 8px 24px rgba(232,0,29,0.35); transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeUp 0.6s 0.6s ease both; cursor: pointer; border: none;
+  text-align: center; line-height: 1.4;
+}
+.btn-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(232,0,29,0.45); }
+.btn-cta small { display: block; font-size: 12px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+section { padding: 72px 24px; }
+.section-inner { max-width: 860px; margin: 0 auto; }
+.section-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.15em; color: var(--teal);
+  text-transform: uppercase; margin-bottom: 8px; text-align: center;
+}
+.section-title {
+  font-size: clamp(22px, 4vw, 32px); font-weight: 900; text-align: center;
+  line-height: 1.5; margin-bottom: 40px;
+}
+.pain-section { background: #fff; }
+.pain-intro {
+  font-size: 16px; color: var(--mid); text-align: left;
+  margin: 0 auto 32px; max-width: 640px; line-height: 1.8;
+}
+.pain-list {
+  list-style: none; display: flex; flex-direction: column; gap: 14px;
+  max-width: 600px; margin: 0 auto 36px;
+}
+.pain-list li {
+  background: var(--soft-red); border-left: 4px solid var(--red);
+  padding: 14px 20px; border-radius: 0 12px 12px 0;
+  font-size: 15px; font-weight: 500; line-height: 1.6;
+}
+.pain-list li { display: flex; align-items: flex-start; gap: 0.5em; }
+.pain-list li::before { content: "😔"; flex-shrink: 0; }
+.pain-list li > span { flex: 1; min-width: 0; }
+.pain-message {
+  background: linear-gradient(135deg, var(--red) 0%, #FF6B6B 100%);
+  color: #fff; border-radius: 20px; padding: 28px 32px; text-align: center;
+  font-size: 17px; font-weight: 700; line-height: 1.7;
+  max-width: 600px; margin: 0 auto;
+}
+.pain-message .small-note { font-size: 13px; font-weight: 400; opacity: 0.9; margin-top: 8px; }
+.answer-section { background: var(--soft-teal); }
+.answer-box {
+  background: #fff; border-radius: 24px; padding: 40px 36px;
+  box-shadow: 0 4px 24px rgba(0,180,190,0.1); text-align: center;
+}
+.answer-box .big-text {
+  font-size: clamp(20px, 4vw, 28px); font-weight: 900; line-height: 1.6;
+  color: var(--dark); margin-bottom: 20px;
+}
+.answer-box .big-text .hl { background: linear-gradient(to bottom, transparent 60%, #FFE066 60%); }
+.answer-box .big-text .hl-red { color: var(--red); }
+.answer-box p { font-size: 15px; line-height: 1.8; color: var(--mid); text-align: left; max-width: 520px; margin: 0 auto; }
+.method-section { background: #fff; }
+.method-intro {
+  text-align: left; font-size: 15px; color: var(--mid); line-height: 1.8;
+  margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.approach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.approach-card img { width: 100%; max-width: 280px; display: block; margin: 0 auto; border-radius: 16px; }
+.steps-section { background: linear-gradient(160deg, #FFF8F8 0%, #F0FAFA 100%); }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.step-card img { width: 100%; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.pyramid-section { background: #1A1A2E; color: #fff; }
+.pyramid-section .section-label { color: #FFD700; }
+.pyramid-section .section-title { color: #fff; }
+.pyramid-desc { text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.8; margin-bottom: 36px; }
+.pyramid-img { max-width: 640px; width: 100%; display: block; margin: 0 auto; border-radius: 20px; }
+.pyramid-quote {
+  margin-top: 36px; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 16px;
+  padding: 24px 28px; text-align: center; font-size: 18px; font-weight: 700;
+  line-height: 1.7; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.pyramid-quote .accent { color: var(--yellow); }
+.lesson-section { background: #fff; }
+.lesson-box {
+  background: linear-gradient(135deg, #FFF8E0 0%, #FFF0F0 100%);
+  border-radius: 24px; padding: 40px; margin-bottom: 40px;
+}
+.lesson-box h3 { font-size: 20px; font-weight: 900; color: var(--red); margin-bottom: 16px; }
+.lesson-photo { width: 100%; max-width: 480px; display: block; margin: 0 auto 20px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.lesson-box p { font-size: 15px; line-height: 1.8; color: var(--dark); }
+.lesson-box .lesson-point {
+  background: #fff; border-radius: 16px; padding: 20px 24px;
+  margin-top: 20px; border-left: 4px solid var(--teal);
+}
+.lesson-box .lesson-point p { color: var(--mid); }
+.overview-table { width: 100%; border-collapse: collapse; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.overview-table tr:nth-child(odd) td:first-child { background: var(--red); color: #fff; }
+.overview-table tr:nth-child(even) td:first-child { background: var(--teal); color: #fff; }
+.overview-table td { padding: 16px 20px; font-size: 15px; border-bottom: 1px solid #f0f0f0; }
+.overview-table td:first-child { font-weight: 700; width: 120px; text-align: center; font-size: 13px; letter-spacing: 0.05em; }
+.overview-table td:last-child { background: #fff; }
+.safety-section { background: var(--soft-teal); }
+.safety-card {
+  background: #fff; border-radius: 20px; padding: 36px;
+  max-width: 600px; margin: 0 auto; text-align: center;
+  box-shadow: 0 4px 24px rgba(0,180,190,0.1);
+}
+.safety-card .icon { font-size: 48px; margin-bottom: 16px; }
+.safety-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 16px; color: var(--teal); }
+.safety-card p { font-size: 15px; line-height: 1.8; color: var(--mid); text-align: left; }
+.cta-section { background: linear-gradient(135deg, var(--red) 0%, #FF6B6B 100%); color: #fff; text-align: center; }
+.cta-section .cta-title { font-size: clamp(22px, 4vw, 32px); font-weight: 900; line-height: 1.5; margin-bottom: 12px; }
+.cta-section .cta-sub { font-size: 15px; opacity: 0.9; margin-bottom: 32px; line-height: 1.7; }
+.cta-section .cta-info {
+  display: inline-block; background: rgba(255,255,255,0.15);
+  border-radius: 12px; padding: 16px 32px; margin-bottom: 32px; font-size: 15px; line-height: 1.8;
+}
+.btn-cta-white {
+  display: inline-block; background: #fff; color: var(--red); font-size: 20px;
+  font-weight: 900; padding: 20px 56px; border-radius: 100px; text-decoration: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15); transition: transform 0.2s; cursor: pointer; border: none;
+}
+.btn-cta-white:hover { transform: translateY(-3px); }
+.btn-cta-white { text-align: center; line-height: 1.4; }
+.cta-note { font-size: 13px; opacity: 0.9; margin-top: 14px; }
+.btn-cta-white small { display: block; font-size: 12px; color: var(--mid); margin-top: 4px; }
+.compare-section { background: var(--cream); }
+.compare-intro { text-align: left; font-size: 15px; color: var(--mid); line-height: 1.8; margin: -16px auto 32px; max-width: 640px; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
+.compare-card { position: relative; background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 2px solid #eee; }
+.compare-card.is-trial { border-color: var(--red); background: var(--soft-red); }
+.compare-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 14px; border-radius: 100px; white-space: nowrap; }
+.compare-card h3 { text-align: center; font-size: 18px; font-weight: 900; margin-bottom: 14px; }
+.compare-card.is-trial h3 { color: var(--red); }
+.compare-card h3 span { display: block; font-size: 12px; font-weight: 500; color: var(--mid); margin-top: 2px; }
+.compare-card dt { font-size: 12px; font-weight: 700; color: var(--teal); margin-top: 10px; }
+.compare-card dd { font-size: 14px; line-height: 1.6; }
+@media (max-width: 370px) { .answer-box .big-text { font-size: 18px; } }
+@media (max-width: 600px) { .fv-catch { font-size: 20px; } .btn-cta { padding: 16px 36px; } .btn-cta-white { font-size: 18px; padding: 18px 40px; } }
+.compare-lead { text-align: center; font-size: clamp(18px, 4vw, 22px); font-weight: 900; line-height: 1.6; margin-top: 36px; color: var(--red); text-wrap: balance; }
+.compare-note { text-align: left; max-width: 640px; margin-left: auto; margin-right: auto; font-size: 15px; line-height: 1.8; margin-top: 16px; font-weight: 500; }
+.next-section { background: #fff; }
+.next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.next-card { background: linear-gradient(135deg, #FFF8E0 0%, #FFF0F0 100%); border-radius: 20px; padding: 28px 24px; }
+.next-card:nth-child(2) { background: linear-gradient(135deg, #F0FAFA 0%, #FFF8E0 100%); }
+.next-tag { display: inline-block; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 100px; margin-bottom: 12px; }
+.next-tag.is-teal { background: var(--teal); }
+.next-card h3 { font-size: 18px; font-weight: 900; line-height: 1.5; margin-bottom: 14px; }
+.next-card h3 span { font-size: 13px; font-weight: 500; color: var(--mid); }
+.next-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.next-card li { font-size: 14px; line-height: 1.6; padding-left: 1.2em; position: relative; }
+.next-card li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
+.next-note { font-size: 13px; color: var(--mid); line-height: 1.7; margin-top: 6px; }
+.next-link { display: inline-block; margin-top: 4px; background: var(--teal); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 100px; text-decoration: none; }
+.next-link:hover { opacity: 0.85; }
+h2, .section-title, .fv-lesson-badge, .big-text, .pain-message, .pyramid-quote, .cta-title, .btn-cta, .btn-cta-white { text-wrap: balance; }
+/* 複数行の文章は両端揃え。1〜3文字だけ次の行に残る場合は下のスクリプトで文字間を調整 */
+.pain-intro, .answer-box p, .method-intro, .pyramid-desc, .lesson-box p, .safety-card p,
+.compare-intro, .compare-note, .pain-list li > span, .compare-card dd, .next-card li, .next-note,
+.overview-table td:last-child, .cause-card p:not(.cause-num), .profile-dl dd {
+  text-align: justify; text-justify: inter-character;
+  word-break: normal; line-break: strict; /* 両端揃えの文章は1文字単位で折り返し、すき間が空かないようにする */
+}
+/* 見出し・太字は丸ゴシック（Zen Maru Gothic）、本文はゴシック（Noto Sans JP） */
+h1, h2, h3, strong, b, dt, .fv-badge, .fv-lesson-badge, .fv-cta-info, .btn-cta, .btn-cta-white, .section-label,
+.pain-message, .big-text, .pyramid-quote, .cta-title, .overview-table td:first-child,
+.compare-badge, .compare-lead, .next-tag, .next-link, .method-title, .sub-title, .cause-num {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+}
+.pain-message .small-note { font-family: "Noto Sans JP", sans-serif; }
+/* ===== 追加セクション ===== */
+.ph { background: #FFF6CC; border: 1px dashed #E0B400; border-radius: 4px; padding: 0 4px; color: #8a6d00; }
+.ph-img { display: flex; align-items: center; justify-content: center; text-align: center; background: repeating-linear-gradient(45deg, #f4f4f4, #f4f4f4 10px, #ececec 10px, #ececec 20px); border: 2px dashed #ccc; color: #999; font-size: 13px; line-height: 1.6; border-radius: 16px; }
+.story-section { background: #fff; }
+.story-box { max-width: 640px; margin: 0 auto; }
+.story-photo { aspect-ratio: 4 / 3; max-width: 420px; margin: 0 auto 28px; }
+.story-box h3 { font-size: 18px; font-weight: 900; color: var(--teal); margin: 24px 0 8px; padding-left: 12px; border-left: 4px solid var(--teal); }
+.story-box p { font-size: 15px; line-height: 1.9; }
+.story-box p + p { margin-top: 12px; }
+.scene { margin-top: 40px; }
+.scene-title { font-size: 18px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+.scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.scene-grid .ph-img { aspect-ratio: 4 / 3; }
+.scene-grid figcaption { font-size: 13px; color: var(--mid); margin-top: 8px; line-height: 1.6; }
+.voice-section { background: var(--soft-teal); }
+.voice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.voice-card { background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 4px 20px rgba(0,180,190,0.1); }
+.voice-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--mid); }
+.voice-icon { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--soft-red); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.voice-before { word-break: keep-all; text-wrap: balance; font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--red); font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.voice-card p { font-size: 14px; line-height: 1.8; }
+.profile-section { background: #fff; }
+.profile-card { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center; max-width: 720px; margin: 0 auto; background: linear-gradient(135deg, #FFF8E0 0%, #FFF0F0 100%); border-radius: 24px; padding: 32px 24px; }
+.profile-photo { width: 160px; height: 160px; border-radius: 50%; flex-shrink: 0; }
+.profile-body { flex: 1; min-width: 240px; }
+.profile-role { font-size: 13px; color: var(--teal); font-weight: 700; }
+.profile-body h3 { font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+.profile-body dt { font-size: 13px; font-weight: 700; color: var(--red); margin-top: 12px; }
+.profile-body dd { font-size: 14px; line-height: 1.8; }
+.faq-section { background: var(--cream); }
+.faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: #fff; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.faq-item summary { list-style: none; cursor: pointer; padding: 16px 44px 16px 48px; position: relative; font-size: 15px; font-weight: 700; line-height: 1.6; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before { content: "Q"; position: absolute; left: 18px; top: 15px; color: var(--teal); font-weight: 900; }
+.faq-item summary::after { content: "+"; position: absolute; right: 18px; top: 13px; font-size: 20px; color: var(--mid); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 20px 18px 48px; font-size: 14px; line-height: 1.8; position: relative; }
+.faq-item p::before { content: "A"; position: absolute; left: 18px; top: 0; color: var(--red); font-weight: 900; }
+.contact-box { max-width: 680px; margin: 28px auto 0; text-align: center; background: #fff; border: 2px solid var(--teal); border-radius: 16px; padding: 20px; }
+.contact-title { font-weight: 700; margin-bottom: 8px; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.story-box p, .voice-card p:not(.voice-before), .profile-body dd, .faq-item p, .scene-grid figcaption { text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+footer { background: #1a1a1a; color: rgba(255,255,255,0.5); text-align: center; padding: 32px 24px; font-size: 12px; }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 600px) {
+  section { padding: 56px 20px; }
+  .lesson-box { padding: 28px 20px; }
+  .overview-table td:first-child { width: 90px; font-size: 11px; padding: 14px 12px; }
+  .overview-table td:last-child { padding: 14px 12px; font-size: 14px; }
+}
+
+/* ===== 2026-12 構成見直し（縦の長さを短く） ===== */
+section { padding: 60px 24px; }
+.section-title { margin-bottom: 28px; }
+.nw { white-space: nowrap; }
+.fv { min-height: auto; }
+.fv-inner { padding: 48px 20px 44px; gap: 18px; }
+.fv-logo { width: 96px; }
+.fv-illust { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 420px; }
+.fv-illust .ph-img { width: 100%; }
+.fv-illust-arrow { color: var(--teal); font-size: 18px; line-height: 1; }
+.fv-sub { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-weight: 700; color: var(--dark); }
+.fv-cta-info { margin-bottom: -6px; font-size: 13px; color: var(--mid); }
+.pain-list { margin-bottom: 24px; gap: 10px; }
+.pain-list li { padding: 12px 16px; font-size: 15px; }
+.pain-message { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 20px; font-size: 15px; }
+.pain-avatar { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; font-size: 11px; border-color: rgba(255,255,255,0.7); color: #fff; background: rgba(255,255,255,0.15); }
+.pain-message-text { line-height: 1.6; }
+.pain-message .small-note { margin-top: 4px; }
+.cause-section { background: var(--cream); }
+.cause-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.cause-card { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.cause-card p { font-size: 15px; line-height: 1.6; }
+.cause-card .cause-num { flex-shrink: 0; font-size: 20px; font-weight: 900; color: var(--red); }
+.answer-box { padding: 28px 22px; }
+.answer-box .big-text { font-size: clamp(18px, 4vw, 26px); margin-bottom: 14px; }
+.method-block { margin-top: 36px; }
+.method-title { font-size: clamp(17px, 3.6vw, 22px); font-weight: 900; text-align: center; line-height: 1.6; margin-bottom: 14px; text-wrap: balance; }
+.method-intro { margin-bottom: 20px; }
+.approach-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.approach-card img { max-width: 100%; border-radius: 10px; }
+.sub-title { font-size: 18px; font-weight: 900; text-align: center; margin: 36px 0 16px; line-height: 1.5; text-wrap: balance; }
+.lesson-box { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 24px 20px; margin-bottom: 0; }
+.lesson-box .lesson-photo { margin: 0; max-width: 100%; }
+.lesson-box .lesson-point { margin-top: 14px; padding: 14px 16px; }
+@media (min-width: 700px) { .lesson-box { grid-template-columns: 1fr 1.2fr; align-items: center; padding: 32px; } }
+.steps-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.step-card img { border-radius: 10px; }
+@media (min-width: 900px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+.scene { margin-top: 0; }
+.scene-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pyramid-wrap { display: grid; gap: 16px; align-items: center; }
+.pyramid-wrap .pyramid-desc { margin: 0; }
+@media (min-width: 700px) { .pyramid-wrap { grid-template-columns: 1.3fr 1fr; } }
+.pyramid-quote { margin-top: 20px; font-size: 16px; padding: 18px 20px; }
+.compare-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.compare-card { padding: 22px 12px 16px; }
+.compare-card h3 { font-size: 16px; margin-bottom: 8px; }
+.compare-card dd { font-size: 13px; }
+.compare-card dt { margin-top: 8px; }
+.compare-badge { font-size: 11px; padding: 2px 10px; }
+.compare-lead { margin-top: 22px; }
+.voice-grid { gap: 12px; }
+.voice-card { padding: 20px 18px; }
+.profile-card { display: block; padding: 26px 20px; }
+.profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.profile-photo { width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0; }
+.profile-name { font-size: 24px; font-weight: 900; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.profile-card .story-box { max-width: none; }
+.profile-card .story-box h3 { margin-top: 18px; }
+.profile-message { margin-top: 18px; font-weight: 700; color: var(--red); text-align: center !important; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; word-break: keep-all !important; text-wrap: balance; }
+.profile-dl dt { font-size: 13px; font-weight: 700; color: var(--teal); margin-top: 14px; }
+.profile-dl dd { font-size: 14px; line-height: 1.8; }
+.price-section { background: var(--soft-teal); }
+.table-note { font-size: 13px; color: var(--mid); }
+.faq-list { gap: 8px; }
+.faq-item summary { padding: 14px 40px 14px 44px; font-size: 14px; }
+.message-section { background: #fff; }
+.message-section .safety-card { padding: 26px 22px; }
+.message-section .safety-card .icon { font-size: 36px; margin-bottom: 8px; }
+.next-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.next-card { padding: 18px 12px; display: flex; flex-direction: column; }
+.next-card h3 { font-size: 15px; margin-bottom: 10px; }
+.next-card li { font-size: 13px; }
+.next-card ul { flex: 1; }
+.next-tag { font-size: 11px; padding: 3px 10px; }
+.next-note { font-size: 12px; margin: 0 0 12px; }
+.next-link { display: block; text-align: center; padding: 11px 8px; font-size: 13px; margin-top: auto; }
+.cta-section .cta-info { display: block; background: none; padding: 0; margin: 4px 0 20px; font-size: 14px; }
+@media (max-width: 600px) {
+  section { padding: 48px 18px; }
+  .lesson-box { padding: 20px 16px; }
+}
+.next-card li, .next-note { text-align: left !important; word-break: keep-all !important; }
+.contact-title { text-wrap: balance; }
+.compare-badge { white-space: nowrap; width: max-content; }
+.next-card h3 { font-size: 14px; }
+.fv-illust img { display: block; height: auto; }
+.fv-illust-before { width: 110px; }
+.fv-illust-after { width: 250px; }
+.title-oneline { white-space: nowrap; font-size: min(5.4vw, 28px); }
+.message-section .sub-title { margin-top: 0; }
+.scene-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+.scene-grid figcaption { font-size: 12px; text-align: left !important; }
+.pain-avatar { display: block; width: 84px; height: 84px; object-fit: cover; border: 3px solid rgba(255,255,255,0.85); }
+.profile-hero { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; margin-bottom: 16px; }
+.profile-top { justify-content: center; text-align: center; }
+.profile-dl dd.cert-list { text-align: left; word-break: keep-all; }
+.cert-row { display: grid; grid-template-columns: 4em 1fr; }
+.cert-row + .cert-row { margin-top: 4px; }
+.contact-text { font-size: 14px; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.contact-link { display: inline-block; margin-top: 12px; padding: 10px 24px; border: 2px solid var(--teal); border-radius: 999px; color: var(--teal); font-weight: 700; text-decoration: none; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.reason-title { margin-top: 36px; }
+.reason-grid { display: grid; gap: 12px; max-width: 680px; margin: 16px auto 28px; }
+.reason-card { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.reason-card .cause-num { flex-shrink: 0; font-size: 20px; font-weight: 900; color: var(--red); line-height: 1.4; }
+.reason-card h4 { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 16px; font-weight: 700; color: var(--teal); line-height: 1.5; margin-bottom: 4px; word-break: keep-all; text-wrap: balance; }
+.reason-card p:not(.cause-num) { font-size: 14px; line-height: 1.75; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.final-message-section { background: var(--cream); }
+.final-message { max-width: 620px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 28px 22px 24px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+.final-avatar { display: block; width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: 28% 30%; margin: 0 auto 16px; border: 3px solid var(--soft-teal); }
+.final-text { font-size: 15px; line-height: 1.9; text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.final-sign { margin-top: 14px; text-align: right; font-size: 13px; font-weight: 700; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.compare-card dd { text-align: justify; text-justify: inter-character; word-break: normal; line-break: strict; }
+.career-school { display: block; font-weight: 700; }
+.final-avatar { width: 140px; height: 140px; object-position: center; }
+.pain-message { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.pain-message-text { font-size: min(16px, 4.3vw); }
+.pain-message-text .nw { white-space: nowrap; }
+.pain-sign { display: flex; align-items: center; gap: 12px; text-align: left; }
+.pain-sign .small-note { margin-top: 0; }
+/* ===== 2026-12-11 横並び・ボタン統一 ===== */
+.next-grid { grid-template-columns: minmax(0, 420px) !important; justify-content: center; }
+.swipe-hint { display: none; text-align: right; font-size: 12px; color: var(--mid); margin: 4px 0 6px; }
+.btn-cta, .btn-cta-final, .contact-link.btn-accent { display: table; margin-left: auto; margin-right: auto; }
+.contact-link.btn-accent { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(232,0,29,0.25); }
+.cta-section { background: var(--soft-red); color: var(--dark, #333); }
+.cta-section .cta-title { color: var(--red); }
+.cta-section .cta-info { opacity: 1; }
+.btn-cta-final { animation: none; }
+@media (max-width: 899px) {
+  .swipe-hint { display: block; }
+  .scene-grid, .reason-grid, .voice-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 12px; margin-right: -20px; padding-right: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .scene-grid::-webkit-scrollbar, .reason-grid::-webkit-scrollbar, .voice-grid::-webkit-scrollbar { display: none; }
+  .scene-grid > figure { flex: 0 0 62%; scroll-snap-align: start; margin: 0; }
+  .reason-grid > .reason-card, .voice-grid > .voice-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .reason-grid { margin-top: 8px; }
+}
+@media (min-width: 900px) {
+  .scene-grid { grid-template-columns: repeat(4, 1fr) !important; max-width: 1000px; margin: 0 auto; }
+  .pain-list { display: grid !important; grid-template-columns: 1fr 1fr; max-width: 900px; }
+  .reason-grid { grid-template-columns: repeat(3, 1fr); max-width: 1000px; }
+  .profile-card { display: grid !important; grid-template-columns: 300px 1fr; column-gap: 32px; max-width: 1000px; align-items: start; }
+  .profile-card > .profile-hero, .profile-card > .profile-top, .profile-card > .profile-dl { grid-column: 1; }
+  .profile-card > .story-box { grid-column: 2; grid-row: 1 / span 3; }
+}
+.next-card { text-align: center; align-items: center; }
+.next-tag { align-self: center; }
+.next-card ul { display: inline-flex; align-self: center; text-align: left; margin-left: auto; margin-right: auto; }
+.next-card li { text-align: left !important; }
+.next-card .next-note { text-align: center !important; }
+
+/* ===== 2つのクラスのページ用 ===== */
+.pick > *, .class-grid > *, .common ul > *, .lesson-box > *, .reason-grid > *, .profile-card > *, .class-dl > div > * { min-width: 0; }
+.voice-before.lead { text-align: left; }
+.voice-head .lead { text-align: left; }
+.answer-box p + p { margin-top: 10px; }
+.fv-sub, .fv-cta-info { width: 100%; }
+.bk { word-break: keep-all; overflow-wrap: anywhere; }
+p:not(.lead) { text-align: justify !important; text-align-last: left; text-justify: inter-character; word-break: normal !important; line-break: strict; text-wrap: wrap; }
+.w { white-space: nowrap; }
+.lead { text-align: center; text-wrap: balance; }
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 0; }
+:root { --teal-ink: #007C84; }
+.section-label { color: var(--teal-ink); }
+.fv-catch { font-size: clamp(18px, 5.5vw, 42px); font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.fv-sub { font-size: clamp(15px, 3.9vw, 19px); }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 640px; }
+.pick a { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 2px solid var(--c); border-radius: 18px; padding: 16px 4px 12px; color: var(--dark); text-decoration: none; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+.pick a:hover { transform: translateY(-2px); }
+.pick span { font-size: 13px; line-height: 1.6; }
+.pick strong { font-size: clamp(14px, 3.8vw, 20px); font-weight: 700; color: var(--c); white-space: nowrap; }
+.pick em { font-style: normal; font-size: 13px; font-weight: 700; }
+.pick i { font-style: normal; color: var(--c); font-size: 12px; line-height: 1; margin-top: 4px; }
+.is-home { --c: #D9001B; --bg: var(--soft-red); } .is-after { --c: var(--teal-ink); --bg: var(--soft-teal); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 3px; }
+.pain-list li p { flex: 1; min-width: 0; }
+.pain-list li::before { content: "●"; color: var(--orange); font-size: 10px; line-height: 24px; }
+.pain-message { font-size: 17px; }
+.classes-section { background: var(--cream); }
+.class-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 960px; margin: 0 auto; }
+.class-card { background: #fff; border: 2px solid var(--c); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 16px; }
+.class-card > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.class-in { padding: 20px 18px 24px; display: flex; flex-direction: column; flex: 1; }
+.class-when { align-self: flex-start; background: var(--c); color: #fff; font-weight: 700; font-size: 13px; border-radius: 99px; padding: 3px 14px; font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; }
+.class-card h3 { font-size: 23px; font-weight: 700; margin: 10px 0 8px; color: var(--c); }
+.class-in > p { font-size: 15px; line-height: 1.85; }
+.class-dl { margin: 16px 0 20px; border-top: 1px solid #eadfd8; }
+.class-dl > div { display: grid; grid-template-columns: 4.6em 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eadfd8; }
+.class-dl dt { font-size: 13px; line-height: 24px; color: var(--c); font-weight: 700; }
+.class-dl dd { font-size: 15px; line-height: 24px; }
+.class-dl small { display: block; font-size: 13px; color: var(--mid); line-height: 21px; }
+.class-in .btn-cta { margin-top: auto; }
+.btn-cta { animation: none; padding: 16px 32px; font-size: 17px; }
+.common { max-width: 960px; margin: 36px auto 0; }
+.common ul { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.common li { background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.common h4 { font: 700 16px/1.6 "Zen Maru Gothic", "Noto Sans JP", sans-serif; color: var(--teal-ink); }
+.common li p { font-size: 14px; line-height: 1.8; }
+@media (min-width: 800px) { .class-grid, .common ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .class-in { padding: 24px 26px 28px; } }
+.answer-box p, .method-intro { color: var(--dark); }
+.next-steps { counter-reset: s; list-style: none; max-width: 640px; margin: 0 auto; display: grid; gap: 12px; }
+.price-section .class-grid { gap: 16px; }
+.how { background: #fff; border-radius: 20px; padding: 22px 18px 24px; border-top: 6px solid var(--c); display: flex; flex-direction: column; }
+.how h3 { font-size: 19px; font-weight: 700; color: var(--c); margin-bottom: 8px; }
+.how p { font-size: 15px; line-height: 1.85; margin-bottom: 18px; }
+.how .btn-cta { margin-top: auto; }
+.price-line { font: 700 clamp(18px, 4.8vw, 24px)/1.6 "Zen Maru Gothic", "Noto Sans JP", sans-serif; text-align: center; margin: -12px 0 24px; }
+.lost { max-width: 640px; margin: 24px auto 0; text-align: center; }
+.contact-link { color: var(--teal-ink); border-color: var(--teal-ink); background: #fff; }
+.faq-item p { padding-top: 0; }
+.profile-dl dd p { font-size: 14px; line-height: 1.8; }
+.profile-dl dt { color: var(--teal-ink); }
+.profile-message { text-wrap: balance; }
+.final-text + .final-text { margin-top: 10px; }
+.cta-pair { display: grid; gap: 14px; justify-content: center; }
+.cta-pair .btn-cta { width: 100%; min-width: 280px; }
+@media (min-width: 700px) { .cta-pair { grid-template-columns: auto auto; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+</style>
+<!-- Microsoft Clarity（ヒートマップ計測） -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrle6g7ll5");
+</script>
+</head>
+<body>
+
+<section class="fv">
+  <div class="fv-bg-circles"><span></span><span></span><span></span><span></span></div>
+  <div class="fv-inner">
+    <img class="fv-logo" src="images/logo.png" alt="kashikoロゴ">
+    <h1 class="fv-catch">「わたしはこれが好き」を<br><span class="accent-red">大切にする時間</span>を、お家から。</h1>
+    <div class="fv-illust"><img class="fv-illust-after" src="images/lp/illust-smile.png" alt="笑顔で話す親子のイラスト"></div>
+    <p class="fv-sub lead">学校に行っている子も、行きづらい子も。<br>親子で楽しむ、オンラインの色彩クラス</p>
+    <nav class="pick" aria-label="クラスを選ぶ">
+      <a class="is-home" href="#home"><span>学校に行きづらい<br>お子さんに</span><strong>ホーム色彩クラス</strong><em>平日の午前</em><i aria-hidden="true">▼</i></a>
+      <a class="is-after" href="#after"><span>学校から帰ってきて<br>参加したいお子さんに</span><strong>ほうかご色彩クラス</strong><em>水曜の放課後</em><i aria-hidden="true">▼</i></a>
+    </nav>
+    <p class="fv-cta-info lead">どちらも体験レッスンは60分・¥1,100（税込）</p>
+  </div>
+</section>
+
+<!-- 1. 共感 -->
+<section class="pain-section">
+  <div class="section-inner">
+    <h2 class="section-title">こんなこと、<br>感じる日はありませんか？</h2>
+    <ul class="pain-list reveal">
+      <li><p>学校から帰ってきた子の、元気がない</p></li>
+      <li><p>「行きたくない」と言われた朝、どう返したらいいのか迷ってしまう</p></li>
+      <li><p>まわりの子と比べて、つい落ち込んでしまう</p></li>
+      <li><p>子どもと過ごす時間を、もっと楽しみたい</p></li>
+    </ul>
+    <div class="pain-message reveal">
+      <div class="pain-message-text">学校に行っていても、<br>行っていなくても。<br>今のその子のままで、大丈夫。</div>
+      <div class="pain-sign">
+        <img class="pain-avatar" src="images/lp/lemon-avatar.jpg" alt="藤本れもんと長男">
+        <div class="small-note">kashiko®メソッド講師<br>藤本れもん</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. どんな時間か -->
+<section class="answer-section">
+  <div class="section-inner">
+    <h2 class="section-title">正解をさがすより、<br>自分の「好き」を色や形に</h2>
+    <div class="answer-box reveal">
+      <p>勉強を先取りする場所でも、何かを上手にできるようにする場所でもありません。</p>
+      <p>自分の好きや、今の気持ちを、色や形にしてみる。できたかどうかより、その子が何を選んで、何にこだわったか。そこを、見たままの言葉で受け止めていきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 2つのクラス -->
+<section class="classes-section" id="classes">
+  <div class="section-inner">
+    <h2 class="section-title">お子さんに合わせて選べる、<br>2つのクラス</h2>
+    <div class="class-grid">
+      <article class="class-card is-home" id="home">
+        <img src="shindan/img/class.jpg" alt="色水をコップに注ぐ子ども" style="object-position:50% 62%">
+        <div class="class-in">
+          <div class="class-when">平日の午前</div>
+          <h3>ホーム色彩クラス</h3>
+          <p>学校に行きづらいお子さんのためのクラスです。ほかのご家族と一緒になることはないので、まわりの目を気にせず、お子さんのペースで参加できます。</p>
+          <dl class="class-dl">
+            <div><dt>日時</dt><dd>平日の午前中・月2回<small>日時は固定、ご相談もできます</small></dd></div>
+            <div><dt>人数</dt><dd>1回1家族だけ<small>入会は3家族までの限定です</small></dd></div>
+            <div><dt>月謝</dt><dd>¥11,000<small>2人目以降 ¥5,500</small></dd></div>
+            <div><dt>はじめに</dt><dd>入会・教材費 ¥11,000<small>初回のみ</small></dd></div>
+          </dl>
+          <a class="btn-cta" href="#trial">体験レッスンを見る</a>
+        </div>
+      </article>
+      <article class="class-card is-after" id="after">
+        <img src="shindan/img/works.jpg" alt="粘土で作った作品を見せる3人の子ども">
+        <div class="class-in">
+          <div class="class-when">水曜の放課後</div>
+          <h3>ほうかご色彩クラス</h3>
+          <p>学校から帰ってきてから参加できるクラスです。いくつかのご家族と一緒に楽しみます。色選びに正解はないので、そのままの自分で参加できます。</p>
+          <dl class="class-dl">
+            <div><dt>日時</dt><dd>第2・第4水曜・月2回<small>15:30〜16:30</small></dd></div>
+            <div><dt>人数</dt><dd>1回最大5家族<small>画面ごしに、ほかのご家族と一緒に</small></dd></div>
+            <div><dt>月謝</dt><dd>¥6,600<small>月2回分です</small></dd></div>
+            <div><dt>はじめに</dt><dd>公式LINEでご案内します<small>入会のときの費用について</small></dd></div>
+          </dl>
+          <a class="btn-cta" href="#trial">体験レッスンを見る</a>
+        </div>
+      </article>
+    </div>
+    <div class="common">
+      <h3 class="sub-title">どちらのクラスも同じこと</h3>
+      <ul>
+        <li><h4>全国どこからでも、お家から</h4><p>完全オンラインで、1回60分です。Google Meetを使います。</p></li>
+        <li><h4>保護者の方も一緒に</h4><p>カメラをオンにして、基本的に一緒にいていただきます。</p></li>
+        <li><h4>嫌がる日は、ママが受けても大丈夫</h4><p>ママが楽しそうに色を選ぶのを、少し離れたところから見ている。それも、立派な参加のかたちです。</p></li>
+        <li><h4>ごきょうだいで参加できます</h4><p>年少さんから小学6年生まで参加できます。</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 体験レッスンの内容 -->
+<section class="lesson-section">
+  <div class="section-inner">
+    <h2 class="section-title">体験レッスンで<br>つくるもの</h2>
+    <div class="lesson-box reveal">
+      <img class="lesson-photo" src="images/flower.jpg" alt="カラフルフラワーの作品例">
+      <div>
+        <h3>色の仲間でつくる<br>カラフルフラワー</h3>
+        <p>似た色や柄を見くらべて、どの色の仲間かを考えながら貼っていく、お花づくりのワークです。</p>
+        <div class="lesson-point"><p>大切なのは、お子さんが自分で考えて決めたこと。「そう見えたんだね」と受け止めると、自分で決めて大丈夫と思える気持ちが育ちます。</p></div>
+      </div>
+    </div>
+    <h3 class="sub-title">脳と心に負担をかけない4つのステップ</h3>
+    <div class="steps-grid reveal">
+      <div class="step-card"><img src="images/step1.png" alt="Step1 ハミング呼吸"></div>
+      <div class="step-card"><img src="images/step2.png" alt="Step2 インプット"></div>
+      <div class="step-card"><img src="images/step3.png" alt="Step3 アウトプット"></div>
+      <div class="step-card"><img src="images/step4.png" alt="Step4 ふりかえり"></div>
+    </div>
+    <div class="scene reveal">
+      <h3 class="sub-title">レッスンの様子</h3>
+      <p class="swipe-hint lead">横にスワイプしてご覧ください →</p>
+      <div class="scene-grid">
+        <figure><img src="images/lp/work-hands.jpg" alt="色の仲間を考えながら貼っていく様子"><figcaption>色の仲間を考えて貼ります</figcaption></figure>
+        <figure><img src="images/lp/work-together.jpg" alt="親子でワークに取り組む様子"><figcaption>親子でいっしょに</figcaption></figure>
+        <figure><img src="images/lp/work-table.jpg" alt="完成したカラフルフラワー"><figcaption>色も場所も自分で決めます</figcaption></figure>
+        <figure><img src="images/lp/work-done.jpg" alt="完成した作品を持つ子ども"><figcaption>「できた！」の作品を手に</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. メソッド -->
+<section class="answer-section">
+  <div class="section-inner">
+    <h2 class="section-title">kashiko®メソッドとは</h2>
+    <p class="method-intro">脳科学や心理学、発達の視点を取り入れた教育メソッドです。年齢や発達の特性に関係なく、すべての人が自分らしく成長できるように、「3つのアプローチ」で脳と心にそっと働きかけます。</p>
+    <div class="approach-grid">
+      <div class="approach-card"><img src="images/Approach1.png" alt="Approach1 色彩法"></div>
+      <div class="approach-card"><img src="images/Approach2.png" alt="Approach2 言葉がけ法"></div>
+      <div class="approach-card"><img src="images/Approach3.png" alt="Approach3 学習法"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 受講後に得られる未来 -->
+<section class="pyramid-section">
+  <div class="section-inner">
+    <h2 class="section-title">感性を育むことで、<br>お子さんが本来持つ<br>「7つの力」が育ちます</h2>
+    <div class="pyramid-wrap reveal">
+      <img class="pyramid-img" src="images/pyramid.png" alt="7つの力ピラミッド図">
+      <p class="pyramid-desc">まず「感性」という土台を丁寧に耕すことで、創造力・知性・プレゼン力・主体性・多様性・協働性が、のびのびと育まれます。</p>
+    </div>
+    <div class="pyramid-quote reveal">誰かの引いたレールの上ではなく<br><span class="accent">「自分で自分の人生のレールを<br>敷いていける力」</span>に。</div>
+  </div>
+</section>
+
+
+<!-- 7. お客様の声 -->
+<section class="voice-section">
+  <div class="section-inner">
+    <h2 class="section-title">レッスンに参加した親子の声</h2>
+    <p class="swipe-hint lead">横にスワイプしてご覧ください →</p>
+    <div class="voice-grid reveal">
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👦</div><p class="lead">年中の男の子のママ</p></div>
+        <p class="voice-before lead">「“待てる”わが子の姿に、びっくりしました」</p>
+        <p>家では待つことができずに先にやってしまい、うまくいかなくて泣いて怒ることもよくあります。でもレッスンでは、折り紙を渡されても、ちゃんと待つことができていました。ふだんとちがう姿が見られて、本当にびっくりしました。</p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-head"><div class="voice-icon">👧</div><p class="lead">小学1年生の女の子のママ</p></div>
+        <p class="voice-before lead">「気づいたことを、自分の言葉で教えてくれるように」</p>
+        <p>お風呂に入っているときも、ずっと色の名前をつぶやいていたり、お買い物中に服の柄や色を見つけては、うれしそうに教えてくれたり。まわりのものをよく見て、気づいたことを自分の言葉で話してくれることが増えました。毎日の会話が、前よりも楽しくなっています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 8. 講師紹介（体験談を含む） -->
+<section class="profile-section">
+  <div class="section-inner">
+    <h2 class="section-title">いつも、わたしが<br>担当します</h2>
+    <div class="profile-card reveal">
+      <img class="profile-hero" src="images/lp/lemon-profile.jpg" alt="カラーカードを手に笑顔の藤本れもん">
+      <div class="profile-top">
+        <div>
+          <p class="profile-role lead">kashiko®メソッド講師</p>
+          <p class="profile-name lead">藤本れもん</p>
+        </div>
+      </div>
+      <div class="story-box">
+        <h3>あのころの私</h3>
+        <p>長男が学校に行けなくなったのは、小学1年生の6月ごろ。そこから2年生の1年間は、まるごと学校に行かない日々が続きました。「このままで、本当に大丈夫なのかな」という心配が、いつも心のどこかにありました。</p>
+        <h3>kashiko®メソッドを取り入れて</h3>
+        <p>メソッドを取り入れたのは6年前、長男がまだ幼稚園のころ。変化を感じたのは、ワークを意識して取り入れるようになってからです。作品で自分を表現し、「発表」の時間に自分の言葉で伝える。そのくり返しの中で、長男が内側に持っているものが、ずっと見えるようになりました。長男自身も「自分の気持ちを伝えていいんだ」と、それまで以上に感じてくれたのだと思います。</p>
+        <h3>いま</h3>
+        <p>3年生で学校に戻り、いまは4年生。学校ではまだ声に出して話すことはありませんが、自分なりの伝え方で意思を示しています。それを恥ずかしがらず、「これが自分なんだ」と受け入れている長男が、私は誇らしいです。長男が自分を受け入れているように、私も長男をそのまま受け入れて見守っていきたい。いまは、そう思えるようになりました。</p>
+        <p class="profile-message lead">学校に行っていても、行っていなくても。<br>“安心して自分を出せる時間”を<br>届けたいと思っています。</p>
+      </div>
+      <dl class="profile-dl">
+        <dt>経歴</dt><dd><p>嵯峨美術短期大学グラフィックデザイン学科卒業。同大学専攻科に進み、4年間デザインと色を学ぶ。</p><p>2020年9月から、わが子の子育てにkashiko®メソッドを取り入れて6年以上。2023年からは講師としても活動。</p></dd>
+        <dt>資格</dt><dd class="cert-list"><span class="cert-row"><span class="cert-year">2019年</span><span>ICD認定カラーアナリスト</span></span><span class="cert-row"><span class="cert-year">2020年</span><span>kashiko®ファシリテーター</span></span><span class="cert-row"><span class="cert-year"></span><span>kashiko®上級ファシリテーター</span></span><span class="cert-row"><span class="cert-year">2023年</span><span>kashiko®トレーナー</span></span><span class="cert-row"><span class="cert-year">2026年</span><span>kashiko®色彩インストラクター</span></span></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+
+<!-- 9. 体験レッスンの申し込み -->
+<section class="price-section" id="trial">
+  <div class="section-inner">
+    <h2 class="section-title">まずは親子で、<br>体験レッスンから</h2>
+    <div class="price-line">60分・¥1,100（税込）</div>
+    <div class="class-grid">
+      <div class="how is-home">
+        <h3>ホーム色彩クラスの体験</h3>
+        <p>平日の午前中で、ご希望の日時をお知らせください。1回1家族だけのレッスンです。</p>
+        <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">フォームで申し込む</a>
+      </div>
+      <div class="how is-after">
+        <h3>ほうかご色彩クラスの体験</h3>
+        <p>体験できる日は月ごとに変わります。公式LINEのトークに「ほうかごの体験希望」と送ってください。</p>
+        <a class="btn-cta" href="https://lin.ee/83sxyRV" target="_blank" rel="noopener">公式LINEで申し込む</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. よくある質問 -->
+<section class="faq-section">
+  <div class="section-inner">
+    <h2 class="section-title">よくあるご質問</h2>
+    <div class="faq-list reveal">
+      <details class="faq-item"><summary>どちらのクラスが合うか、迷っています</summary><p>公式LINEのトークに、お子さんの様子をそのまま送ってください。一緒に考えますね。</p></details>
+      <details class="faq-item"><summary>子どもが当日、嫌がったら？</summary><p>ママが代わりにレッスンを受けてもらって大丈夫です。kashiko®教室では、よくあることなんです。</p></details>
+      <details class="faq-item"><summary>カメラはオンですか？</summary><p>はい、カメラはオンでお願いしています。保護者の方にも、基本的に一緒にいていただいています。</p></details>
+      <details class="faq-item"><summary>何歳から参加できますか？</summary><p>年少さんから小学6年生までのお子さんが対象です。</p></details>
+      <details class="faq-item"><summary>きょうだいで参加できますか？</summary><p>はい、どちらのクラスも、ごきょうだいで参加できます。</p></details>
+      <details class="faq-item"><summary>途中でクラスを移ることはできますか？</summary><p>ホーム色彩クラスに慣れてきたら、ほうかご色彩クラスへ移ることもできます。</p></details>
+      <details class="faq-item"><summary>午前中は都合がつきません</summary><p>ホーム色彩クラスは、午後もご相談いただけます。公式LINEからお声がけください。</p></details>
+      <details class="faq-item"><summary>用意するものはありますか？</summary><p>教材は事前にご自宅へお送りします。スティックのりだけご用意ください。</p></details>
+      <details class="faq-item"><summary>お支払い方法を教えてください</summary><p>銀行振込とクレジットカードに対応しています。教材をお送りするため、開催日の7日前までにお支払いをお願いしています。</p></details>
+      <details class="faq-item"><summary>急に体調をくずしたときは？</summary><p>日程の変更ができます。公式LINEからご連絡ください。キャンセルの場合、ご返金はできませんので、ご了承ください。</p></details>
+    </div>
+    <div class="lost">
+      <div class="contact-title">ほかにも気になることがあれば、お気軽にどうぞ</div>
+      <a class="contact-link" href="https://lin.ee/83sxyRV" target="_blank" rel="noopener">公式LINEで聞いてみる</a>
+    </div>
+  </div>
+</section>
+
+<!-- 11. 最後のメッセージ -->
+<section class="message-section">
+  <div class="section-inner">
+    <div class="final-message reveal">
+      <img class="final-avatar" src="images/lp/lemon-message.jpg" alt="藤本れもんと長男">
+      <p class="final-text">わたしがいちばん伝えたいのは、大人も子どもも、自由に自己表現して生きていくこと。</p>
+      <p class="final-text">色には、正解も不正解もないから、その子の「今」を、安心して出せる気がするんです。</p>
+      <p class="final-text">お家で、色の時間を感じてみてください。</p>
+      <div class="final-sign">kashiko®メソッド講師　藤本れもん</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-inner">
+    <div class="cta-title">お家から、<br>親子で色の時間を</div>
+    <div class="cta-info">体験レッスン 60分・¥1,100（税込）・オンライン</div>
+    <div class="cta-pair">
+      <a class="btn-cta" href="https://ssl.form-mailer.jp/fms/94646c59882318" target="_blank" rel="noopener">ホーム色彩クラス<small>フォームで申し込む</small></a>
+      <a class="btn-cta" href="https://lin.ee/83sxyRV" target="_blank" rel="noopener">ほうかご色彩クラス<small>公式LINEで申し込む</small></a>
+    </div>
+  </div>
+</section>
+
+<footer><div>© kashiko® 藤本れもん | kashiko®メソッド講師</div></footer>
+
+<script src="shindan/breaks.js"></script>
+<script>
+const observer = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); observer.unobserve(e.target); } }), { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+/* 見出しや中央の文：文節の切れ目で折り返す */
+if (window.jaBreaks) document.querySelectorAll("h1,h2,h3,h4,.lead,.btn-cta,.pain-message-text,.cta-title,.cta-info,.contact-title,summary,.pick span,.pyramid-quote,.class-dl dd,.price-line").forEach(e => jaBreaks(e));
+/* 本文：単語の途中では折り返さず、左右の端をそろえる */
+if (window.Intl && Intl.Segmenter) {
+  const seg = new Intl.Segmenter("ja", { granularity: "word" });
+  const TAIL = /^([ぁ-ん]$|[。、？！」』）”・ー®]|てい|てく|ませ|んだ|んで|って|しめ|しく|づく|込)/, HEAD = /([「『（“]|^お|^ご|公式|小学|Google |[0-9０-９])$/;
+  document.querySelectorAll("p:not(.lead)").forEach(p => {
+    p.classList.add("body");
+    [...p.childNodes].filter(n => n.nodeType === 3).forEach(n => {
+      const u = [];
+      for (const { segment: w } of seg.segment(n.data.trim())) (u.length && (TAIL.test(w) || HEAD.test(u.at(-1)))) ? u[u.length - 1] += w : u.push(w);
+      const f = document.createDocumentFragment();
+      u.forEach((w, i) => { if (i) f.append(document.createElement("wbr")); const s = document.createElement("span"); s.className = "w"; s.textContent = w; f.append(s); });
+      n.replaceWith(f);
+    });
+  });
+}
+</script>
+</body>
+</html>
