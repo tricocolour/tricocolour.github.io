@@ -5,18 +5,34 @@ let T=0;for(const g of Object.values(M))for(const v of Object.values(g))T+=v;
 const F=[['UW1',-3,1],['UW2',-2,1],['UW3',-1,1],['UW4',0,1],['UW5',1,1],['UW6',2,1],['BW1',-2,2],['BW2',-1,2],['BW3',0,2],['TW1',-3,3],['TW2',-2,3],['TW3',-1,3],['TW4',0,3]];
 /* 手直し: | の位置で切る／JOINの言葉は途中で切らない */
 const CUT=['育って|きている|のかも|しれません','受講生専用|コミュニティ','積み重なって|いきます','関わろうと|しなくて','伝えやすく|なります','自分の|ペースで','全国|どこからでも','見つけて|いけたら','一歩を、|一緒に'];
-const JOIN=['ワーク動画','しにくい','どこからでも','思いついた','お子さん'];
+const JOIN=['さがす','ほうかご','色あそび','たからもの','思いついたこと','7つの力は','ワーク動画','しにくい','どこからでも','思いついた','お子さん'];
 const fix=c=>{let t=c.join('\u200b');const z='\u200b*';
 for(const w of JOIN)t=t.replace(new RegExp([...w].join(z),'g'),w);
 for(const w of CUT)t=t.replace(new RegExp([...w.replace(/\|/g,'')].join(z),'g'),w.replace(/\|/g,'\u200b'));
 return t.split('\u200b')};
 const split=s=>{const out=[];let a=0;for(let i=1;i<s.length;i++){let n=-T;for(const [k,o,l] of F){const p=i+o;if(p>=0&&p+l<=s.length)n+=2*((M[k]||{})[s.substr(p,l)]||0)}if(n>0){out.push(s.slice(a,i));a=i}}out.push(s.slice(a));return fix(out)};
-window.jaBreaks=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode())if(w.currentNode.data.trim().length>3)t.push(w.currentNode);
-for(const n of t){const c=split(n.data);if(c.length<2)continue;const f=document.createDocumentFragment();c.forEach((x,i)=>{if(i)f.append(document.createElement('wbr'));f.append(x)});n.replaceWith(f)}
+/* 文節の中でも言葉の区切りとして切ってよい位置（ほかに良い位置がないときだけ使う） */
+const SOFT=['参加|できます','受け止めて|いきます','場所でも|ありません','たからものに|しませんか','言葉にしにくい|気持ちは','ある|かもしれません','大丈夫|なんです','大丈夫|です','ワーク|動画|などです','平日|午前の','ママ|自身の','あなたと|お子さんに','順番|なんです','気持ち|だけでなく','いけたら|うれしいです','1回|1家族|だけなので','1回|最大|5家族で','ほうかご|色彩|クラスへ','受講生|専用','ご参加|ください','学ぶ|講座です','なるんだと','LINEから|だけ','気づき|やすく|なります','どこから|でも','何か|してあげたい','また|がんばる','所要|時間は','全国|オンラインです','思いついた|ことを'].map(x=>x.split('|'));
+const soften=u=>{const s=u.join(''),hard=new Set,sf=new Set;let k=0;for(const v of u)hard.add(k+=v.length);
+for(const w of SOFT){const j=w.join('');for(let p=s.indexOf(j);p>=0;p=s.indexOf(j,p+1)){let q=p;for(const v of w.slice(0,-1)){q+=v.length;if(!hard.has(q))sf.add(q)}}}
+const c=[...hard,...sf].sort((a,b)=>a-b);let a=0;return c.map(e=>{const o={t:s.slice(a,e),soft:sf.has(e)};a=e;return o})};
+/* 見出し・ボタン：文節の切れ目だけで折り返す（行の長さはCSSのtext-wrap:balanceでそろえる） */
+const soft=n=>{if(n.parentElement.matches('.opt,#qt')&&/、./.test(n.data)){ /* 質問と選択肢は、まず読点の位置で折り返す */
+const f=document.createDocumentFragment();for(const x of n.data.match(/[^、]+、?/g)){const e=document.createElement('span');e.style.display='inline-block';split(x).forEach((y,i)=>{if(i)e.append(document.createElement('wbr'));e.append(y)});f.append(e)}n.replaceWith(f);return}
+const c=split(n.data);if(c.length<2)return;const f=document.createDocumentFragment();c.forEach((x,i)=>{if(i)f.append(document.createElement('wbr'));f.append(x)});n.replaceWith(f)};
+/* 本文：段落全体で字間がいちばんそろう改行位置を選び、最終行以外を枠の左右にぴったり合わせる */
+const runs=[];
+const lay=o=>{const {el}=o,u=o.u.map(v=>v.t);el.textContent='';const m=document.createElement('span');m.style.cssText='white-space:nowrap;position:absolute;visibility:hidden';m.textContent=u.join('');el.append(m);
+const W=el.getBoundingClientRect().width;if(!W)return;const r=document.createRange(),t=m.firstChild,x=[0],x0=m.getBoundingClientRect().left;let k=0;for(const v of u){k+=v.length;r.setStart(t,k-1);r.setEnd(t,k);x.push(r.getBoundingClientRect().right-x0)}
+const N=u.length,em=parseFloat(getComputedStyle(el).fontSize),best=Array(N+1).fill(Infinity),to=Array(N+1).fill(N);best[N]=0;
+for(let i=N-1;i>=0;i--)for(let j=i+1;j<=N;j++){const w=x[j]-x[i],g=(W-w)/W;if(g<-.035&&j>i+1)break;let c;
+if(j===N)c=g<-.001?(g>-.035?.002:Infinity):(w<em*4.5&&i>0?.03:0);else{c=g*g*(g<0?4:1)+(g>.1?(g-.1)*3:0)+(o.u[j-1].soft?.02:0)-(/[。、]$/.test(u[j-1])?.0015:0)}
+c+=best[j]+.002;if(c<best[i]){best[i]=c;to[i]=j}}
+el.textContent='';for(let i=0;i<N;){const j=best[i]<Infinity?to[i]:N,s=document.createElement('span'),q=u.slice(i,j).join('');s.className='ln';s.textContent=q;const g=W-(x[j]-x[i]);if(j<N&&g/W<.2||g<0){s.style.letterSpacing=g/Math.max([...q].length-1,1)+'px';s.dataset.g=(g/W).toFixed(3)}else if(best[i]===Infinity)s.style.whiteSpace='normal';el.append(s);i=j}};
+const fit=()=>{for(let i=runs.length;i--;)if(!runs[i].el.isConnected)runs.splice(i,1);runs.forEach(lay)};
+window.jaBreaks=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode())if(w.currentNode.data.trim().length>3&&!w.currentNode.parentElement.closest('.ln'))t.push(w.currentNode);
+for(const n of t){const p=n.parentElement;if(!p.matches('p:not(.qn,.lead),li')){soft(n);continue}
+const el=document.createElement('span');el.className='run';if(n.nextSibling&&n.nextSibling.nodeName==='BR')n.nextSibling.remove();n.replaceWith(el);runs.push({el,u:soften(split(n.data))})}
 root.classList.add('bk');fit()};
-/* 両端揃えで字間が空きすぎる段落だけ、左揃えに戻す */
-const fit=()=>{for(const p of document.querySelectorAll('.bk p,.bk li')){p.style.textAlign='left';const W=p.getBoundingClientRect(),cs=getComputedStyle(p),R=W.right-parseFloat(cs.paddingRight),w=R-W.left-parseFloat(cs.paddingLeft);
-const L=[];const r=document.createRange();r.selectNodeContents(p);for(const q of r.getClientRects()){if(!q.width)continue;const l=L[L.length-1];if(l&&Math.abs(l.y-(q.top+q.bottom)/2)<9)l.r=Math.max(l.r,q.right);else L.push({y:(q.top+q.bottom)/2,r:q.right})}
-if(!p.querySelector('br,b')&&L.slice(0,-1).some(l=>(R-l.r)/w>.16)||p.querySelector('b')&&L.slice(1,-2).some(l=>(R-l.r)/w>.16))continue;p.style.textAlign=''}};
-document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
+document.fonts&&(document.fonts.ready.then(fit),document.fonts.addEventListener('loadingdone',fit));addEventListener('resize',fit);
 }
