@@ -854,7 +854,7 @@ if (window.Intl && Intl.Segmenter) {
     p.classList.add("body");
     [...p.childNodes].filter(n => n.nodeType === 3).forEach(n => {
       const u = [];
-      for (const { segment: w } of seg.segment(n.data.trim())) (u.length && (TAIL.test(w) || HEAD.test(u.at(-1)))) ? u[u.length - 1] += w : u.push(w);
+      for (const { segment: w } of seg.segment(n.data.trim())) (u.length && !(u.at(-1).endsWith("を") && /^[ぁ-ん]/.test(w)) && (TAIL.test(w) || HEAD.test(u.at(-1)))) ? u[u.length - 1] += w : u.push(w);
       const f = document.createDocumentFragment();
       u.forEach((w, i) => { if (i) f.append(document.createElement("wbr")); const s = document.createElement("span"); s.className = "w"; s.textContent = w; f.append(s); });
       n.replaceWith(f);
