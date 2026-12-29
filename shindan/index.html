@@ -39,6 +39,15 @@ img{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{display:block;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:17px;padding:12px 20px;text-align:center;text-decoration:none}
 .btn:focus-visible,.opt:focus-visible,.back:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.line{overflow:hidden;background:var(--card);border:2px solid #f3c64f;border-radius:20px;padding:0 18px 18px;margin:0 0 18px}
+.line img{width:calc(100% + 36px);max-width:none;height:auto;margin:0 -18px 14px}
+.line p{margin:0 0 6px;font-size:15px;line-height:1.7}
+.line h3{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
+.line ul{list-style:none;margin:0 0 12px;padding:0}
+.line li{position:relative;padding-left:23px;margin:0 0 6px;font-size:15px;line-height:1.6;font-weight:500}
+@media (max-width:374px){.line li{font-size:14px}}
+.line li::before{content:"";position:absolute;left:4px;top:5px;width:6px;height:11px;border:solid var(--pink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.line .btn{margin-top:14px}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 22px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--peach),var(--sky));transition:width .3s}
@@ -64,12 +73,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .more{border:2px solid var(--line);border-radius:20px;padding:16px 18px 4px;margin:0 0 18px}
 .more h3{font:900 18px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0 0 10px}
 .more p{margin:0 0 12px;font-size:15px;line-height:1.7}
-.perk{font-size:15px;background:var(--card);border-radius:14px;padding:12px 14px;margin:0}
 .note{font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:14px;margin-top:8px}
 .stack{display:grid;gap:14px}
 .stack p{margin:0}
 .name{font-size:17px;line-height:1.5}
-.stack .btn,.stack .perk,.stack .pyr{margin-top:4px}
+.stack .pyr{margin-top:4px}
 .stack .pyr p{margin:0 0 14px}
 .lead{font-weight:700;color:var(--pink);margin:14px 0 0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
@@ -78,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .two .pic{aspect-ratio:1;border-radius:12px;margin-bottom:8px}
 .two i{font-style:normal;display:inline-block}
 .two .sub{display:block;font-size:13px;margin-top:6px}
-@media (max-width:480px){#result .res{padding:20px 16px}#result p:not(.name),.pyr li{font-size:15px}.perk,.pyr li{padding:12px}.pyr{padding:18px 12px 4px}.pyr img{width:calc(100% + 24px);margin:0 -12px}.more{padding:16px 16px 4px}}
+@media (max-width:480px){#result .res{padding:20px 16px}#result p:not(.name),.pyr li{font-size:15px}.pyr li{padding:12px}.line{padding:0 16px 16px}.line img{width:calc(100% + 32px);margin:0 -16px 12px}.pyr{padding:18px 12px 4px}.pyr img{width:calc(100% + 24px);margin:0 -12px}.more{padding:16px 16px 4px}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -147,13 +155,13 @@ const Q=[
 const R={
  h:{cls:'h',title:'親子の会話に、<br>色を借りてみる',
   body:['子どものために、何かしてあげたい。そう思いながら、どう声をかけたらいいのか迷う日もあるかもしれません。','友だちとうまくいかなかった日も、なんとなく気持ちが重たい日も。帰ってきてほっとできるお家が、外でまたがんばるエネルギーになるんだと思います。','いい、悪いを評価せずに、見たままを伝える。言葉にしにくい気持ちは、色で聞いてみる。学んだその日から、お家の会話で試せることばかりです。'],
-  card:{name:'kashiko®メソッド ファシリテーター基礎講座',what:'色で子どもとコミュニケーションを取る方法を、大人が学ぶ講座です。子どもの気持ちだけでなく、ママ自身の気持ちにも気づきやすくなります。</p><p>全国どこからでも、オンラインで受けられます。</p><p>学んで終わり、ではありません。<br>受講生専用コミュニティで続けて学べます。</p><p>お仕事で子どもに関わる方も、受講しています。',cta:'LINEで講座をのぞいてみる'}},
+  card:{name:'kashiko®メソッド ファシリテーター基礎講座',what:'色で子どもとコミュニケーションを取る方法を、大人が学ぶ講座です。子どもの気持ちだけでなく、ママ自身の気持ちにも気づきやすくなります。</p><p>全国どこからでも、オンラインで受けられます。</p><p>学んで終わり、ではありません。<br>受講生専用コミュニティで続けて学べます。</p><p>お仕事で子どもに関わる方も、受講しています。'}},
  home:{cls:'o',title:'お家から、「好き」を<br>大切にする時間を',
   body:['お家で過ごす時間も、子どもが育つ大切な時間だと思うんです。','勉強を先取りする場所でも、何かを上手にできるようにする場所でもありません。色を使って、「わたしはこれが好き」を大切にする時間です。','今のその子のままで大丈夫。お家で過ごす時間を、親子のたからものにしませんか。'],
-  card:{name:'ホーム色彩クラス（オンライン）',what:'学校に行きづらい子のためのクラスです。平日の午前中に、全国どこからでも、お家から参加できます。</p><p>1回1家族だけなので、ほかのご家族と一緒になることはありません。ごきょうだいでの参加もできます。</p><p>保護者の方にも、一緒にいていただきます。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>月2回、1回60分です。慣れてきたら、ほうかご色彩クラスへ移ることもできます。',cta:'LINEで教室をのぞいてみる'}},
+  card:{name:'ホーム色彩クラス（オンライン）',what:'学校に行きづらい子のためのクラスです。平日の午前中に、全国どこからでも、お家から参加できます。</p><p>1回1家族だけなので、ほかのご家族と一緒になることはありません。ごきょうだいでの参加もできます。</p><p>保護者の方にも、一緒にいていただきます。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>月2回、1回60分です。慣れてきたら、ほうかご色彩クラスへ移ることもできます。'}},
  after:{cls:'o',title:'学校のあとに、<br>自分を出せる時間を',
   body:['学校や園から帰ってきて、なんとなく気持ちが重たい日。うまく言葉にできないことも、あるかもしれません。','得意と苦手の差が大きい子も、感じ方が人と少し違う子も。色選びには正解がないので、そのままの自分で参加できます。','正解をさがすより、自分の好きや、今の気持ちを、色や形に。何を選んで、何にこだわったか、見たままの言葉で受け止めていきます。'],
-  card:{name:'ほうかご色彩クラス（オンライン）',what:'学校から帰ってきたあとに、全国どこからでも、お家から参加できるクラスです。</p><p>ほかのご家族と一緒に、色の時間を楽しみます。1回最大5家族で、ごきょうだいでの参加もできます。</p><p>保護者の方にも、一緒にいていただきます。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>第2・第4水曜 15:30〜16:30<br>月2回、1回60分です。',cta:'LINEで教室をのぞいてみる'}}
+  card:{name:'ほうかご色彩クラス（オンライン）',what:'学校から帰ってきたあとに、全国どこからでも、お家から参加できるクラスです。</p><p>ほかのご家族と一緒に、色の時間を楽しみます。1回最大5家族で、ごきょうだいでの参加もできます。</p><p>保護者の方にも、一緒にいていただきます。お子さんの気が乗らない日は、ママが代わりに受けても大丈夫です。</p><p>第2・第4水曜 15:30〜16:30<br>月2回、1回60分です。'}}
 };
 let i=0,ans=[];
 const $=id=>document.getElementById(id);
@@ -169,9 +177,9 @@ function ask(){
 }
 const PIC={'kashiko®メソッド ファシリテーター基礎講座':'<img class="pic" src="img/course.jpg" alt="色のカードと言葉のカードを指さす大人の手">','ホーム色彩クラス（オンライン）':'<img class="pic" src="img/class.jpg" alt="色水をコップに注ぐ子ども" style="object-position:50% 40%">','ほうかご色彩クラス（オンライン）':'<img class="pic" src="img/works.jpg" alt="粘土で作った作品を見せる3人の子ども" style="aspect-ratio:16/9">'};
 const PYR='<div class="pyr"><h3>自分を感じることから、<br>人とのつながりへ</h3><img src="img/pyramid.png" width="900" height="900" alt="身につく7つの力（成長グラデーション）。自己から対人へ、下から順に、感性、創造力、知性、プレゼン力、主体性、多様性、協働性"><p>kashiko®メソッドで育つ7つの力は、自己から対人へ、積み重なっていきます。</p><ol><li><b>まずは、自分を感じる</b>色にふれて心を動かし、思いついたことを形にして、考えてみる。<span>感性・創造力・知性</span></li><li><b>自分を、外に出してみる</b>色や言葉で伝えて、自分で選んで動く。<span>プレゼン力・主体性</span></li><li><b>そして、人とつながる</b>相手との違いを大切に、力を合わせる。<span>多様性・協働性</span></li></ol><p>だから、最初から人とうまく関わろうとしなくて大丈夫なんです。教室では、自分の色を選ぶところから始めます。</p></div>';
-const PERKS='<p class="perk">公式LINEに登録すると、毎日ひとつずつ、7日間のお便りが届きます。LINEからだけ読める限定のnoteや、お家で今日からできる色のワーク動画などです。メッセージを送らなくても大丈夫です。</p>';
+const PERKS=w=>'<div class="line"><a href="'+LINE+'" target="_blank" rel="noopener"><img src="img/line-banner.jpg" width="1400" height="622" alt="公式LINEで無料でお届け。7日間のお便り。友だち追加したら、トークに「きもち」と送ってね"></a><h3>7日間のお便りを読むと</h3><ul><li>「どうだった？」に代わる聞き方がわかる</li><li>子どもの気持ちに、色で気づきやすくなる</li><li>見たままを伝える言葉がけを、試せる</li></ul><p>色のワーク動画や、LINE限定のnoteで届きます。</p><p>'+w+'のことも、お便りでご紹介しています。</p><a class="btn" href="'+LINE+'" target="_blank" rel="noopener">LINEの友達を追加する</a></div>';
 function card(c){
- return '<div class="stack">'+(PIC[c.name]||'')+'<p class="name"><b>'+c.name.replace('メソッド ','メソッド<br>')+'</b></p><p>'+c.what+'</p>'+(c===R.h.card?'':PYR)+PERKS+'<a class="btn" href="'+LINE+'" target="_blank" rel="noopener">'+c.cta+'</a>'+'</div>';
+ return '<div class="stack">'+(PIC[c.name]||'')+'<p class="name"><b>'+c.name.replace('メソッド ','メソッド<br>')+'</b></p><p>'+c.what+'</p>'+(c===R.h.card?'':PYR)+'</div>';
 }
 const MORE={
  h:['講座','大人が、色を使った子どもとの関わり方を学ぶ'],
@@ -186,7 +194,7 @@ function finish(){
  const r=R[key];
  let html='<div class="res '+r.cls+'"><span class="tag">'+MORE[key][0]+'がおすすめ'+'</span><h2>'+r.title+'</h2><div class="lines">'+r.body.map(l=>'<p>'+l+'</p>').join('')+'</div>'+
   '<div class="meter"><span>大人が学ぶ</span><b style="width:'+Math.max(h/12*100,6)+'%;background:var(--peach)"></b><span>子どもが体験</span><b style="width:'+Math.max(o/12*100,6)+'%;background:var(--sky)"></b></div>';
- html+=card(r.card)+'</div>';
+ html+=card(r.card)+'</div>'+PERKS(key==='h'?'講座':'教室');
  html+='<div class="more"><h3>ほかの2つも、気になったら</h3>'+Object.keys(MORE).filter(k=>k!==key).map(k=>'<p><b>'+MORE[k][0]+'</b><br>'+MORE[k][1]+'</p>').join('')+'</div>';
  html+='<p>どれが正解ということはなく、そのときの順番なんです。いまのあなたとお子さんに合う一歩を、一緒に見つけていけたらうれしいです。</p>';
  html+='<button class="btn ghost" id="again">もう一度診断する</button>';
