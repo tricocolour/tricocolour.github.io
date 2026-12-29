@@ -42,6 +42,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .line{overflow:hidden;background:var(--card);border:2px solid #f3c64f;border-radius:20px;padding:0 18px 18px;margin:0 0 18px}
 .line img{width:calc(100% + 36px);max-width:none;height:auto;margin:0 -18px 14px}
 .line p{margin:0 0 6px;font-size:15px;line-height:1.7}
+.line h3{margin:0 0 8px;font-size:18px;line-height:1.4;font-weight:700}
+.line ul{list-style:none;margin:0 0 12px;padding:0}
+.line li{position:relative;padding-left:23px;margin:0 0 6px;font-size:15px;line-height:1.6;font-weight:500}
+@media (max-width:374px){.line li{font-size:14px}}
+.line li::before{content:"";position:absolute;left:4px;top:5px;width:6px;height:11px;border:solid var(--pink);border-width:0 3px 3px 0;transform:rotate(45deg)}
 .line .btn{margin-top:14px}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 22px}
@@ -172,7 +177,7 @@ function ask(){
 }
 const PIC={'kashiko®メソッド ファシリテーター基礎講座':'<img class="pic" src="img/course.jpg" alt="色のカードと言葉のカードを指さす大人の手">','ホーム色彩クラス（オンライン）':'<img class="pic" src="img/class.jpg" alt="色水をコップに注ぐ子ども" style="object-position:50% 40%">','ほうかご色彩クラス（オンライン）':'<img class="pic" src="img/works.jpg" alt="粘土で作った作品を見せる3人の子ども" style="aspect-ratio:16/9">'};
 const PYR='<div class="pyr"><h3>自分を感じることから、<br>人とのつながりへ</h3><img src="img/pyramid.png" width="900" height="900" alt="身につく7つの力（成長グラデーション）。自己から対人へ、下から順に、感性、創造力、知性、プレゼン力、主体性、多様性、協働性"><p>kashiko®メソッドで育つ7つの力は、自己から対人へ、積み重なっていきます。</p><ol><li><b>まずは、自分を感じる</b>色にふれて心を動かし、思いついたことを形にして、考えてみる。<span>感性・創造力・知性</span></li><li><b>自分を、外に出してみる</b>色や言葉で伝えて、自分で選んで動く。<span>プレゼン力・主体性</span></li><li><b>そして、人とつながる</b>相手との違いを大切に、力を合わせる。<span>多様性・協働性</span></li></ol><p>だから、最初から人とうまく関わろうとしなくて大丈夫なんです。教室では、自分の色を選ぶところから始めます。</p></div>';
-const PERKS=w=>'<div class="line"><a href="'+LINE+'" target="_blank" rel="noopener"><img src="img/line-banner.jpg" width="1400" height="622" alt="公式LINEで無料でお届け。7日間のお便り。友だち追加したら、トークに「きもち」と送ってね"></a><p>お家でできる色のワーク動画や、LINE限定のnoteなどをお届けします。</p><p>'+w+'のことも、お便りでご紹介しています。</p><a class="btn" href="'+LINE+'" target="_blank" rel="noopener">LINEの友達を追加する</a></div>';
+const PERKS=w=>'<div class="line"><a href="'+LINE+'" target="_blank" rel="noopener"><img src="img/line-banner.jpg" width="1400" height="622" alt="公式LINEで無料でお届け。7日間のお便り。友だち追加したら、トークに「きもち」と送ってね"></a><h3>7日間のお便りを読むと</h3><ul><li>「どうだった？」に代わる聞き方がわかる</li><li>子どもの気持ちに、色で気づきやすくなる</li><li>見たままを伝える言葉がけを、試せる</li></ul><p>色のワーク動画や、LINE限定のnoteで届きます。</p><p>'+w+'のことも、お便りでご紹介しています。</p><a class="btn" href="'+LINE+'" target="_blank" rel="noopener">LINEの友達を追加する</a></div>';
 function card(c){
  return '<div class="stack">'+(PIC[c.name]||'')+'<p class="name"><b>'+c.name.replace('メソッド ','メソッド<br>')+'</b></p><p>'+c.what+'</p>'+(c===R.h.card?'':PYR)+'</div>';
 }
