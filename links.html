@@ -129,6 +129,24 @@ body {
 .pair .choice-btn { margin-top: auto; padding: 9px 4px; font-size: 15px; }
 .pair .choice-btn small { font-size: 10.5px; }
 
+/* 公式LINE「きもち」の案内 */
+.choice.is-line { border-color: #06C755; margin-top: 14px; }
+.is-line .choice-body { padding: 16px 16px 16px; }
+.line-top { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin-bottom: 8px; }
+.line-top img { width: auto; height: 128px; flex: none; }
+.line-talk { padding-bottom: 6px; }
+.line-title { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 20px; font-weight: 900; line-height: 1.4; white-space: nowrap; }
+.line-title small { display: block; font-size: 13px; font-weight: 700; color: #058A40; }
+.line-guide { font-size: 13px; line-height: 1.6; color: var(--mid); margin-top: 8px; white-space: nowrap; }
+.line-word {
+  display: inline-block; position: relative; margin-right: 12px; padding: 3px 16px 4px;
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 18px; font-weight: 900;
+  color: #2D3B22; background: #8DE055; border-radius: 14px;
+}
+.line-word::after { content: ""; position: absolute; right: -8px; top: 9px; border: 6px solid transparent; border-left: 10px solid #8DE055; border-right: 0; }
+@media (max-width: 350px) { .line-top { gap: 6px; } .line-top img { height: 116px; } }
+.is-line .choice-btn { position: relative; margin-top: 0; padding: 11px 12px; background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
+
 .footer { text-align: center; font-size: 11px; color: #999; margin-top: 36px; }
 </style>
 <!-- Microsoft Clarity（ヒートマップ計測） -->
@@ -155,6 +173,19 @@ body {
     <div class="choice-body">
       <p class="shindan-text">お家での過ごし方や学び方に迷ったら。7つの質問に答えるだけで、ぴったりの選択肢がわかります。</p>
       <span class="choice-btn">無料で診断してみる<small>スマホで1分ほど</small></span>
+    </div>
+  </a>
+
+  <a class="choice is-line" id="line" href="https://lin.ee/83sxyRV">
+    <div class="choice-body">
+      <div class="line-top">
+        <img src="images/lemon-wave.png" width="259" height="520" alt="">
+        <div class="line-talk">
+          <h2 class="line-title"><small>公式LINEで、無料でお届け</small>7日間のお便り</h2>
+          <p class="line-guide">友だち追加をしたら、トークに<br><span class="line-word">きもち</span>と送ってね</p>
+        </div>
+      </div>
+      <span class="choice-btn">友だち追加する<small>「きもち」と送ると、1日目が届きます</small></span>
     </div>
   </a>
 
