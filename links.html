@@ -131,21 +131,8 @@ body {
 
 /* 公式LINE「きもち」の案内 */
 .choice.is-line { border-color: #06C755; margin-top: 14px; }
-.is-line .choice-body { padding: 16px 16px 16px; }
-.line-top { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin-bottom: 8px; }
-.line-top img { width: auto; height: 128px; flex: none; }
-.line-talk { padding-bottom: 6px; }
-.line-title { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 20px; font-weight: 900; line-height: 1.4; white-space: nowrap; }
-.line-title small { display: block; font-size: 13px; font-weight: 700; color: #058A40; }
-.line-guide { font-size: 13px; line-height: 1.6; color: var(--mid); margin-top: 8px; white-space: nowrap; }
-.line-word {
-  display: inline-block; position: relative; margin-right: 12px; padding: 3px 16px 4px;
-  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 18px; font-weight: 900;
-  color: #2D3B22; background: #8DE055; border-radius: 14px;
-}
-.line-word::after { content: ""; position: absolute; right: -8px; top: 9px; border: 6px solid transparent; border-left: 10px solid #8DE055; border-right: 0; }
-@media (max-width: 350px) { .line-top { gap: 6px; } .line-top img { height: 116px; } }
-.is-line .choice-btn { position: relative; margin-top: 0; padding: 11px 12px; background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
+.is-line .choice-body { padding: 16px 20px 20px; }
+.is-line .choice-btn { background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
 
 .footer { text-align: center; font-size: 11px; color: #999; margin-top: 36px; }
 </style>
@@ -177,14 +164,9 @@ body {
   </a>
 
   <a class="choice is-line" id="line" href="https://lin.ee/83sxyRV">
+    <img class="shindan-banner" src="images/line-banner.jpg" width="1400" height="622" alt="公式LINEで無料でお届け。7日間のお便り。友だち追加したら、トークに「きもち」と送ってね">
     <div class="choice-body">
-      <div class="line-top">
-        <img src="images/lemon-wave.png" width="259" height="520" alt="">
-        <div class="line-talk">
-          <h2 class="line-title"><small>公式LINEで、無料でお届け</small>7日間のお便り</h2>
-          <p class="line-guide">友だち追加をしたら、トークに<br><span class="line-word">きもち</span>と送ってね</p>
-        </div>
-      </div>
+      <p class="shindan-text">子どもの気持ちの受け止め方や、お家でできる色のワークを、7日間お届けします。</p>
       <span class="choice-btn">友だち追加する<small>「きもち」と送ると、1日目が届きます</small></span>
     </div>
   </a>
@@ -219,7 +201,7 @@ body {
 </main>
 
 <script src="shindan/breaks.js"></script>
-<script>window.jaBreaks && jaBreaks(document.querySelector(".is-shindan .choice-body"));</script>
+<script>window.jaBreaks && document.querySelectorAll(".is-shindan .choice-body, .is-line .choice-body").forEach(function(el){ jaBreaks(el); });</script>
 <script>
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
