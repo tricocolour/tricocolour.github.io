@@ -133,6 +133,11 @@ body {
 .choice.is-line { border-color: #06C755; }
 .choice.is-line + .choice { margin-top: 14px; }
 .is-line .choice-body { padding: 16px 20px 20px; }
+.merit-title { font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif; font-size: 18px; font-weight: 900; line-height: 1.4; margin-bottom: 8px; }
+.merits { list-style: none; margin-bottom: 10px; }
+.merits li { position: relative; padding-left: 22px; margin-bottom: 6px; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.merits li::before { content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 11px; border: solid #06A94D; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+@media (max-width: 350px) { .is-line .choice-body { padding-left: 14px; padding-right: 14px; } .merits li { font-size: 13px; padding-left: 20px; } .is-line .shindan-text { font-size: 12.5px; } }
 .is-line .choice-btn { background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
 
 .footer { text-align: center; font-size: 11px; color: #999; margin-top: 36px; }
@@ -159,8 +164,14 @@ body {
   <a class="choice is-line" id="line" href="https://lin.ee/83sxyRV">
     <img class="shindan-banner" src="images/line-banner.jpg" width="1400" height="622" alt="公式LINEで無料でお届け。7日間のお便り。友だち追加したら、トークに「きもち」と送ってね">
     <div class="choice-body">
-      <p class="shindan-text">子どもの気持ちの受け止め方や、お家でできる色のワークを、7日間お届けします。</p>
-      <span class="choice-btn">友だち追加する<small>「きもち」と送ると、1日目が届きます</small></span>
+      <h2 class="merit-title">7日間のお便りを読むと</h2>
+      <ul class="merits">
+        <li><span style="white-space:nowrap">「どうだった？」に</span>代わる<span style="white-space:nowrap">聞き方がわかる</span></li>
+        <li>子どもの気持ちに、色で気づきやすくなる</li>
+        <li>見たままを伝える言葉がけを、試せる</li>
+      </ul>
+      <div class="merit-note"><p class="shindan-text">色のワーク動画や、LINE限定のnoteで届きます。</p></div>
+      <span class="choice-btn">LINEの友達を追加する<small>「きもち」と送ると、1日目が届きます</small></span>
     </div>
   </a>
 
@@ -202,7 +213,7 @@ body {
 </main>
 
 <script src="shindan/breaks.js"></script>
-<script>window.jaBreaks && document.querySelectorAll(".is-shindan .choice-body, .is-line .choice-body").forEach(function(el){ jaBreaks(el); });</script>
+<script>window.jaBreaks && document.querySelectorAll(".is-shindan .choice-body, .is-line .merit-note").forEach(function(el){ jaBreaks(el); });</script>
 <script>
 /* 文章の最後の行が1〜3文字だけになる時、カーニング(palt)と文字間を少しずつ変えて整える */
 (function(){
