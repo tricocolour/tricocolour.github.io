@@ -130,7 +130,8 @@ body {
 .pair .choice-btn small { font-size: 10.5px; }
 
 /* 公式LINE「きもち」の案内 */
-.choice.is-line { border-color: #06C755; margin-top: 14px; }
+.choice.is-line { border-color: #06C755; }
+.choice.is-line + .choice { margin-top: 14px; }
 .is-line .choice-body { padding: 16px 20px 20px; }
 .is-line .choice-btn { background: #058A40; box-shadow: 0 5px 16px rgba(6,169,77,0.3); }
 
@@ -155,19 +156,19 @@ body {
     <p class="profile-role">kashiko®メソッド講師</p>
   </header>
 
-  <a class="choice is-shindan" id="shindan" href="shindan/">
-    <img class="shindan-banner" src="images/shindan-banner.jpg" width="1400" height="622" alt="スマホでかんたん診断！ kashiko®の講座と教室「我が家」に合うのはどれ？">
-    <div class="choice-body">
-      <p class="shindan-text">お家での過ごし方や学び方に迷ったら。7つの質問に答えるだけで、ぴったりの選択肢がわかります。</p>
-      <span class="choice-btn">無料で診断してみる<small>スマホで1分ほど</small></span>
-    </div>
-  </a>
-
   <a class="choice is-line" id="line" href="https://lin.ee/83sxyRV">
     <img class="shindan-banner" src="images/line-banner.jpg" width="1400" height="622" alt="公式LINEで無料でお届け。7日間のお便り。友だち追加したら、トークに「きもち」と送ってね">
     <div class="choice-body">
       <p class="shindan-text">子どもの気持ちの受け止め方や、お家でできる色のワークを、7日間お届けします。</p>
       <span class="choice-btn">友だち追加する<small>「きもち」と送ると、1日目が届きます</small></span>
+    </div>
+  </a>
+
+  <a class="choice is-shindan" id="shindan" href="shindan/">
+    <img class="shindan-banner" src="images/shindan-banner.jpg" width="1400" height="622" alt="スマホでかんたん診断！ kashiko®の講座と教室「我が家」に合うのはどれ？">
+    <div class="choice-body">
+      <p class="shindan-text">お家での過ごし方や学び方に迷ったら。7つの質問に答えるだけで、ぴったりの選択肢がわかります。</p>
+      <span class="choice-btn">無料で診断してみる<small>スマホで1分ほど</small></span>
     </div>
   </a>
 
